@@ -1,0 +1,20 @@
+# Nguồn chương 01 — Nguồn điện, reset và quá trình khởi động
+
+Nguồn chính thức của Espressif. Ký hiệu [n] trong chương dẫn đến các mục dưới đây; khi dàn trang toàn tập có thể chuyển sang hệ thống tham chiếu chung của Phụ lục E. Các tài liệu ESP-IDF được dùng để đối chiếu kiến trúc và cơ chế phần cứng, không phải để khóa phiên bản framework của sách.
+
+1. **ESP Hardware Design Guidelines — ESP32, Schematic Checklist.** Mục Power Supply, Chip Power-up and Reset Timing, Strapping Pins. <https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html>
+2. **ESP Hardware Design Guidelines — ESP32-S3, Schematic Checklist.** Nguồn, EN/CHIP_PU, GPIO0/GPIO46, GPIO45, setup/hold. <https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html>
+3. **ESP Hardware Design Guidelines — ESP32-C3, Schematic Checklist.** Nguồn, CHIP_EN, GPIO2/GPIO8/GPIO9, setup/hold. <https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c3/schematic-checklist.html>
+4. **ESP32-DevKitC V4 Schematic**, 25/02/2020, revision V4, 1 sheet. AMS1117-3.3, diode BAT760-7, CP2102N, auto-program Q1/Q2 SS8050-G, R21/R22 10 kΩ, C15 (NC). <https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_sch.pdf>. Sơ đồ hai transistor được vẽ lại với tên net tương đương, có pull-up và tụ EN để giải thích nguyên lý, không phải bản schematic hoàn chỉnh phục vụ sản xuất. Pull-up GPIO0 biểu diễn theo mô hình; không gán một điện trở ngoài cụ thể cho board gốc.
+5. **esptool — ESP32, Boot Mode Selection.** GPIO0/GPIO2/GPIO12, nút BOOT, DTR/RTS và ảnh hưởng của tụ EN. <https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html>
+6. **esptool — ESP32-S3, Boot Mode Selection.** GPIO0/GPIO46 và USB-to-UART auto-reset. <https://docs.espressif.com/projects/esptool/en/latest/esp32s3/advanced-topics/boot-mode-selection.html>
+7. **esptool — ESP32-C3, Boot Mode Selection.** GPIO9/GPIO8 và USB-to-UART auto-reset. <https://docs.espressif.com/projects/esptool/en/latest/esp32c3/advanced-topics/boot-mode-selection.html>
+8. **ESP-IDF — Application Startup Flow.** ROM, bootloader giai đoạn hai, Flash, ứng dụng, địa chỉ bootloader theo SoC. [ESP32](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/startup.html); [ESP32-S3](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/startup.html); [ESP32-C3](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/api-guides/startup.html).
+9. **ESP32-DevKitC V4 User Guide.** Functional Description, Power Supply Options, Note on C15. <https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html>. Ảnh overview tham chiếu: <https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/_images/esp32-devkitc-v4-functional-overview.png>. Ảnh vị trí C15 nằm trong mục Note on C15. Chưa đóng gói được hai ảnh này; hình đầu chương được thay bằng minh họa SVG khái niệm, ảnh C15 vẫn là vị trí dự kiến.
+10. **ESP-IDF — ESP32, Fatal Errors, Brownout.** <https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/fatal-errors.html>
+11. **ESP-IDF — USB Serial/JTAG Controller Console, Uploading the Application.** [ESP32-S3](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/usb-serial-jtag-console.html); [ESP32-C3](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-guides/usb-serial-jtag-console.html).
+12. **ESP32-S3-DevKitC-1 v1.1 User Guide, Power Supply Options.** <https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html>
+
+## Nguồn ảnh và sơ đồ
+
+Các SVG trong `images/` là minh họa kỹ thuật tự vẽ từ nội dung bản thảo và sơ đồ/tài liệu hãng tương ứng. Waveform mang tính nguyên lý, không phải số liệu đo. Hình board không phải ảnh chụp hay pinout. Trước khi xuất bản, bổ sung ảnh C15, cân nhắc thay minh họa đầu chương bằng ảnh thật và xác minh điều kiện sử dụng ảnh của Espressif. Không có ảnh raster được tuyên bố đã nhúng trong gói này.

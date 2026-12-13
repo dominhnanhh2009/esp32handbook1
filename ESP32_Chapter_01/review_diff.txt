@@ -1,0 +1,551 @@
+DIFF NOI DUNG v0.1 -> v0.2 (truoc khi thay so hinh, SVG va anh).
+Ban v0.1 duoc tai lap tu chat; ky hieu @@...@@ la vi tri hinh.
+Nguon URL da duoc chuan hoa thanh [n] trong ca hai ban.
+
+--- v0.1 (chat reconstructed)
++++ v0.2 (content)
+@@ -61,56 +61,9 @@
+ 
+ Một loại IC ổn áp rất phổ biến trên các development board ESP32 Classic là **AMS1117-3.3**. Chẳng hạn, schematic chính thức của ESP32-DevKitC V4, phiên bản ngày 25 tháng 2 năm 2020, sử dụng AMS1117-3.3 để tạo đường nguồn VDD33. [4]
+ 
+-### LDO — Một cách đơn giản để giảm điện áp
+-
+-AMS1117 thuộc nhóm bộ ổn áp tuyến tính, cụ thể là **LDO — Low-Dropout Regulator**.
+-
+-Có thể hình dung bên trong một bộ ổn áp tuyến tính có một transistor được điều khiển liên tục để duy trì điện áp đầu ra tại giá trị mong muốn.
+-
+-Khi tải tiêu thụ nhiều dòng điện hơn, mạch điều khiển điều chỉnh transistor để cố gắng giữ điện áp đầu ra ổn định.
+-
+-@@ldo-feedback@@
+-
+-*Hình 01.4 — Mô hình đơn giản hóa bộ ổn áp tuyến tính sử dụng hồi tiếp âm.*
+-
+-Điều gì xảy ra với phần chênh lệch 1,7 V giữa đầu vào và đầu ra?
+-
+-Năng lượng tương ứng với phần điện áp chênh lệch đó chủ yếu được chuyển thành nhiệt.
+-
+-Bỏ qua dòng tiêu thụ riêng của IC ổn áp, công suất nhiệt có thể được ước tính bằng:
+-
+-\[
+-P_{\text{loss}}\approx(V_{\text{in}}-V_{\text{out}})I
+-\]
+-
+-Giả sử bộ ổn áp nhận đúng 5 V, tạo ra 3,3 V và đang cấp dòng 300 mA.
+-
+-\[
+-P_{\text{loss}}\approx(5-3,3)\times0,3
+-=0,51\ \text{W}
+-\]
+-
+-Hơn nửa watt nhiệt được tạo ra trên một linh kiện chỉ có kích thước vài milimét.
+-
+-Đây là lý do IC ổn áp trên development board có thể ấm lên khi ESP32 hoạt động.
+-
+-Nó cũng giải thích tại sao không nên tùy tiện cấp 9 V hoặc 12 V vào một chân mang nhãn `VIN`. Ký hiệu VIN chỉ có nghĩa là *voltage input*, không tự động cho biết board chấp nhận mọi điện áp đầu vào.
+-
+-Ngay cả khi IC ổn áp chịu được điện áp đó, nhiệt lượng sinh ra hoặc giới hạn của các linh kiện khác trên board vẫn có thể trở thành vấn đề.
+-
+-### Dropout voltage
+-
+-Một bộ ổn áp tuyến tính cần có một mức chênh lệch nhất định giữa điện áp đầu vào và đầu ra để duy trì khả năng ổn áp.
+-
+-Mức chênh lệch tối thiểu này được gọi là **dropout voltage**.
+-
+-Ví dụ, nếu một bộ ổn áp cần chênh lệch ít nhất 1 V để tạo ra 3,3 V tại một dòng tải nhất định, điện áp đầu vào của nó cần đạt khoảng 4,3 V trở lên.
+-
+-Nếu điện áp đầu vào giảm xuống dưới mức cần thiết, bộ ổn áp không còn duy trì được đầu ra 3,3 V như mong muốn.
+-
+-Nói cách khác, một IC ổn áp 3,3 V không phải là một thiết bị có khả năng tạo ra 3,3 V bất kể chuyện gì xảy ra ở đầu vào.
+-
+-Điều này sẽ trở nên quan trọng khi chúng ta sử dụng cáp USB dài, nguồn pin hoặc nguồn điện không ổn định.
++AMS1117 là một bộ ổn áp tuyến tính thuộc nhóm **LDO — Low-Dropout Regulator**. Trên board, nhiệm vụ của nó là chuyển điện áp đầu vào 5 V thành nguồn 3,3 V ổn định cho ESP32.
++
++Không nên tùy tiện cấp 9 V hoặc 12 V vào chân mang nhãn `VIN`: điện áp đầu vào cho phép phụ thuộc vào thiết kế cụ thể của board.
+ 
+ ### Ba cách cấp nguồn cho development board
+ 
+@@ -218,45 +171,7 @@
+ 
+ ### Level shifting — Chuyển đổi mức logic
+ 
+-Giả sử chúng ta có một thiết bị phát tín hiệu digital 5 V và muốn ESP32 đọc tín hiệu đó.
+-
+-Một phương án đơn giản, thích hợp cho nhiều tín hiệu một chiều, là sử dụng hai điện trở tạo thành cầu chia áp.
+-
+-@@divider@@
+-
+-Điện áp tại điểm giữa được xác định gần đúng bởi:
+-
+-\[
+-V_{\text{out}}=
+-V_{\text{in}}\frac{R_2}{R_1+R_2}
+-\]
+-
+-Công thức này giả định đầu vào ESP32 có trở kháng đủ lớn để không làm thay đổi đáng kể tỷ lệ chia áp.
+-
+-Chọn:
+-
+-- \(R_1=10\ \text{k}\Omega\)
+-- \(R_2=18\ \text{k}\Omega\)
+-
+-Khi đầu vào đạt 5 V:
+-
+-\[
+-V_{\text{out}}=5\frac{18}{10+18}
+-\approx3,21\ \text{V}
+-\]
+-
+-Khi đầu vào ở 0 V, điện áp đầu ra cũng gần 0 V.
+-
+-Hai mức điện áp này phù hợp với mục đích truyền tín hiệu logic thông thường vào ESP32, miễn là các điều kiện điện áp, tải và tốc độ của mạch được đáp ứng.
+-
+-| Thiết bị phát | Sau cầu chia áp | ESP32 nhận |
+-|---:|---:|---|
+-| 0 V | 0 V | LOW |
+-| 5 V | ≈ 3,21 V | HIGH |
+-
+-Cầu chia áp là giải pháp đơn giản nhưng không phải bộ chuyển mức logic vạn năng.
+-
+-Với tín hiệu tốc độ cao, điện dung ký sinh kết hợp với điện trở có thể làm chậm cạnh xung. Với đường tín hiệu hai chiều như SDA của I²C, chúng ta thường cần một cấu trúc chuyển mức khác.
++Để đưa tín hiệu digital 5 V vào ESP32, chúng ta cần chuyển nó về mức logic phù hợp, chẳng hạn bằng cầu chia áp hoặc mạch chuyển mức logic (*level shifter*). Cách lựa chọn và sử dụng sẽ được đề cập khi tìm hiểu GPIO và các bus giao tiếp.
+ 
+ Còn theo chiều ngược lại, tín hiệu 3,3 V từ ESP32 có được thiết bị 5 V nhận thành HIGH hay không phụ thuộc vào ngưỡng logic của thiết bị nhận.
+ 
+@@ -306,35 +221,7 @@
+ 
+ @@source-resistance@@
+ 
+-Theo định luật Ohm:
+-
+-\[
+-V_{\text{drop}}=I R_s
+-\]
+-
+-Giả sử tổng điện trở tương đương của đường cấp nguồn là 1 Ω.
+-
+-Khi tải tiêu thụ 100 mA:
+-
+-\[
+-V_{\text{drop}}=0,1\ \text{V}
+-\]
+-
+-Điện áp đến board còn khoảng 4,9 V.
+-
+-Nhưng nếu dòng điện tăng lên 500 mA:
+-
+-\[
+-V_{\text{drop}}=0,5\ \text{V}
+-\]
+-
+-Điện áp đến board chỉ còn 4,5 V.
+-
+-Các con số trên là một ví dụ tính toán, không phải đặc tính cố định của cáp USB hay dòng tiêu thụ của ESP32.
+-
+-Tuy nhiên, chúng cho thấy một vấn đề quan trọng: **điện áp có thể ổn định khi tải nhẹ nhưng sụt xuống khi tải tăng.**
+-
+-Nếu điện áp đầu vào giảm quá nhiều, IC ổn áp có thể mất khả năng duy trì đường nguồn 3,3 V.
++Có thể hình dung đường cấp nguồn và tải tương đương của ESP32 như một cầu chia áp, trong đó tải thay đổi theo từng thời điểm hoạt động. **Khi ESP32 cần nhiều dòng điện hơn, phần điện áp sụt trên đường cấp nguồn tăng lên, khiến điện áp đến board có thể giảm xuống.**
+ 
+ ### Những khoảng thời gian rất ngắn
+ 
+@@ -358,26 +245,7 @@
+ 
+ *Hình 01.9 — Tụ decoupling được mắc song song giữa đường nguồn và GND, đặt gần tải.*
+ 
+-Khi nguồn điện ổn định, tụ điện được nạp đến điện áp của đường nguồn.
+-
+-Khi ESP32 đột ngột cần nhiều dòng điện hơn, tụ có thể cung cấp một phần dòng điện trong khoảng thời gian ngắn, giúp giảm độ sụt áp trong lúc bộ nguồn đáp ứng với sự thay đổi tải.
+-
+-Đối với tụ điện lý tưởng, nếu nó cung cấp dòng điện không đổi trong một khoảng thời gian ngắn, độ giảm điện áp có thể được tính gần đúng bằng:
+-
+-\[
+-\Delta V=\frac{I\Delta t}{C}
+-\]
+-
+-Giả sử một tụ 100 µF cần cung cấp thêm 100 mA trong 100 µs, bỏ qua phần dòng bổ sung từ bộ nguồn:
+-
+-\[
+-\Delta V=
+-\frac{0,1\times100\times10^{-6}}
+-{100\times10^{-6}}
+-=0,1\ \text{V}
+-\]
+-
+-Tụ điện không tạo thêm năng lượng cho hệ thống. Nó chỉ dự trữ một phần năng lượng để có thể cung cấp đúng thời điểm cần thiết.
++Khi nguồn điện ổn định, tụ điện được nạp. Khi ESP32 đột ngột cần nhiều dòng điện hơn, tụ cấp bù một phần dòng điện trong thời gian ngắn, giúp hạn chế sụt áp.
+ 
+ ### Tại sao trên PCB lại có nhiều tụ điện khác nhau?
+ 
+@@ -458,70 +326,17 @@
+ 
+ EN không phải một GPIO đa dụng. Nó là một tín hiệu điều khiển phần cứng của chip.
+ 
+-### Một mạch reset chỉ cần điện trở và nút nhấn
+-
+-Trong quá trình hoạt động bình thường, chúng ta muốn EN ở mức HIGH.
+-
+-Nhưng khi cần khởi động lại ESP32, chúng ta muốn kéo EN xuống LOW trong một khoảng thời gian ngắn.
+-
+-@@en-button@@
+-
+-*Hình 01.13 — Mạch điều khiển EN bằng điện trở pull-up và nút nhấn RESET.*
+-
+-Khi không nhấn nút, điện trở kéo EN lên 3,3 V.
+-
+-Khi nhấn nút, EN được nối xuống GND và chip bị reset.
+-
+-Khi thả nút, EN trở lại HIGH và chip bắt đầu một quá trình khởi động mới.
+-
+-Điện trở nối từ tín hiệu lên nguồn được gọi là **pull-up resistor**. Nó vừa tạo mức logic mặc định, vừa giới hạn dòng điện khi nút nhấn được đóng.
+-
+-Đây cũng là một trong những cấu trúc cơ bản mà chúng ta sẽ gặp lại trong Chương 06.
+-
+-### Tạo độ trễ bằng một tụ điện
+-
+-Mạch trên có thể điều khiển việc reset bằng nút nhấn, nhưng chưa chủ động tạo độ trễ đáng kể khi nguồn điện vừa xuất hiện.
+-
+-Hãy bổ sung một tụ điện.
+-
+-@@en-rc@@
+-
+-*Hình 01.14 — Mạch RC tạo độ trễ cho tín hiệu EN, kết hợp với nút reset.*
+-
+-Khi cấp điện, nếu tụ ban đầu chưa được nạp, điện áp trên tụ không lập tức đạt 3,3 V.
+-
+-Tụ được nạp qua điện trở, làm điện áp EN tăng dần.
+-
+-Trong mô hình RC lý tưởng với điện áp đầu vào tăng tức thời và tải không đáng kể:
+-
+-\[
+-V_{\text{EN}}(t)=V_{\text{DD}}
+-\left(1-e^{-t/RC}\right)
+-\]
+-
+-Đại lượng:
+-
+-\[
+-\tau=RC
+-\]
+-
+-được gọi là **hằng số thời gian — time constant**.
+-
+-Với điện trở 10 kΩ và tụ 1 µF:
+-
+-\[
+-\tau=10\ \text{ms}
+-\]
+-
+-Sau một hằng số thời gian, điện áp trên tụ đạt khoảng 63,2% điện áp nguồn.
+-
+-Điều đó không có nghĩa ESP32 luôn khởi động sau đúng 10 ms. Thời điểm kích hoạt thực tế phụ thuộc vào ngưỡng nhận mức HIGH của chân EN, đặc tính nguồn và các linh kiện liên quan.
++### Chờ nguồn ổn định rồi mới khởi động
++
++Development board có thể sử dụng mạch tạo trễ bằng tụ điện (RC) hoặc IC giám sát nguồn chuyên dụng (*voltage supervisor*) để giữ EN ở trạng thái LOW trong lúc nguồn chưa ổn định, rồi cho EN chuyển lên HIGH.
+ 
+ @@en-timing@@
+ 
+ *Hình 01.15 — Độ trễ của EN giúp nguồn có thêm thời gian ổn định trước khi chip được kích hoạt.*
+ 
+-Trong các hướng dẫn thiết kế của Espressif dành cho Classic, S3 và C3, thời gian tối thiểu dành cho nguồn ổn định trước khi enable chip là 50 µs. Để reset bằng chân EN, tín hiệu cần được giữ dưới ngưỡng reset ít nhất 50 µs. Mạch RC với 10 kΩ và 1 µF là một lựa chọn được khuyến nghị, nhưng cần điều chỉnh theo thiết kế nguồn thực tế. [1–3]
++Theo Espressif, trên cả Classic, S3 và C3, cần dành ít nhất 50 µs cho nguồn ổn định trước khi enable chip; khi reset bằng EN, cần giữ tín hiệu dưới ngưỡng reset ít nhất 50 µs. Đây là yêu cầu tối thiểu, không phải độ trễ cố định của mọi board. [1–3]
++
++Nút RESET thường kéo EN xuống LOW khi nhấn và cho EN trở lại HIGH khi thả.
+ 
+ ### Reset không giống với ngắt nguồn
+ 
+@@ -539,20 +354,6 @@
+ 
+ Một firmware tốt cần có khả năng khởi tạo lại giao tiếp trong tình huống này, thay vì mặc định mọi linh kiện khác cũng vừa được bật nguồn.
+ 
+-### Khi mạch RC chưa đủ
+-
+-Mạch RC đơn giản rất phù hợp với nhiều development board.
+-
+-Tuy nhiên, nếu nguồn tăng điện áp quá chậm, mất điện rồi phục hồi quá nhanh hoặc liên tục dao động, tụ điện và điện trở có thể không tạo được chuỗi reset mong muốn.
+-
+-Trong các thiết kế yêu cầu độ tin cậy cao hơn, người ta có thể sử dụng **voltage supervisor** — IC giám sát nguồn chuyên dụng.
+-
+-@@supervisor@@
+-
+-Voltage supervisor quan sát điện áp nguồn và chủ động giữ tín hiệu reset khi điện áp chưa đạt điều kiện yêu cầu.
+-
+-Thay vì chỉ dự đoán thời điểm nguồn có thể đã ổn định thông qua việc nạp một tụ điện, chúng ta trực tiếp giám sát trạng thái của nguồn.
+-
+ ---
+ 
+ ## 01.7. Strapping pins — Những chân GPIO có hai cuộc đời
+@@ -597,56 +398,21 @@
+ 
+ ### Những strapping pin trên ba dòng ESP32
+ 
+-| SoC | Strapping pins |
+-|---|---|
+-| ESP32 Classic | GPIO0, GPIO2, GPIO5, GPIO12, GPIO15 |
+-| ESP32-S3 | GPIO0, GPIO3, GPIO45, GPIO46 |
+-| ESP32-C3 | GPIO2, GPIO8, GPIO9 |
+-
+-*Bảng 01.1 — Các strapping pin của ba dòng SoC mục tiêu. Không phải mọi chân trong bảng đều được đưa ra ngoài trên tất cả development board.* [1–3]
+-
+-Chúng ta sẽ tập trung vào hai chế độ khởi động quan trọng nhất.
+-
+-- **SPI Boot:** khởi động chương trình đã được lưu trong Flash.
+-- **Download Boot:** vào chế độ hỗ trợ nạp firmware.
+-
+-| SoC | SPI Boot thông thường | Download Boot |
++Khi lựa chọn GPIO để nối thiết bị ngoài, hãy ưu tiên các chân không phải strapping pin. Nếu cần sử dụng strapping pin, tránh để mạch ngoài ép chân sang mức không mong muốn trong lúc cấp nguồn hoặc reset.
++
++| SoC | Strapping pins | Lưu ý khi boot |
+ |---|---|---|
+-| Classic | GPIO0 = HIGH | GPIO0 = LOW, GPIO2 = LOW |
+-| S3 | GPIO0 = HIGH | GPIO0 = LOW, GPIO46 = LOW |
+-| C3 | GPIO9 = HIGH | GPIO9 = LOW, GPIO8 = HIGH |
+-
+-Đối với C3, Espressif còn khuyến nghị giữ GPIO2 ở HIGH trong quá trình khởi động để tránh ảnh hưởng của glitch, mặc dù chân này không trực tiếp quyết định hai chế độ boot trên.
+-
+-Bảng trên mô tả các điều kiện lựa chọn chế độ thông thường, không bao gồm những thay đổi do cấu hình bảo mật bằng eFuse trên các thiết bị chuyên biệt. [5–7]
++| ESP32 Classic | GPIO0, GPIO2, GPIO5, GPIO12, GPIO15 | Không kéo GPIO0 xuống LOW khi muốn chạy firmware; để vào Download Mode, GPIO0 và GPIO2 phải LOW. Tránh kéo GPIO12 lên HIGH nếu board dùng cấu hình nguồn Flash 3,3 V do strap chọn. |
++| ESP32-S3 | GPIO0, GPIO3, GPIO45, GPIO46 | Không kéo GPIO0 xuống LOW khi muốn chạy firmware; để vào Download Mode thông thường, GPIO0 và GPIO46 phải LOW. Tránh ép GPIO45 HIGH nếu board dùng cấu hình nguồn bộ nhớ 3,3 V do strap chọn. |
++| ESP32-C3 | GPIO2, GPIO8, GPIO9 | Không kéo GPIO9 xuống LOW khi muốn chạy firmware; để vào Download Mode, GPIO9 phải LOW và GPIO8 HIGH. Espressif khuyến nghị GPIO2 HIGH khi boot. |
++
++*Bảng 01.1 — Các strapping pin của ba dòng SoC mục tiêu. Không phải mọi chân trong bảng đều được đưa ra ngoài trên tất cả development board.* [1–3, 5–7]
++
++Với các chân strapping còn lại, nên để nguyên trạng thái mặc định của board trong lúc khởi động nếu không có lý do cụ thể để thay đổi cấu hình. Chương 02 sẽ chỉ rõ các chân này trên từng board.
+ 
+ ### Nếu không có gì kết nối với strapping pin thì sao?
+ 
+-Các chân quyết định chế độ boot chính thường có điện trở kéo mặc định bên trong chip.
+-
+-Trên Classic và S3, GPIO0 có pull-up nội bộ. Trên C3, GPIO9 cũng có pull-up nội bộ.
+-
+-Giá trị điển hình của những điện trở kéo này ở khoảng 45 kΩ.
+-
+-Nhờ đó, nếu không có mạch bên ngoài tác động, chân có xu hướng ở HIGH và ESP32 chọn chế độ khởi động thông thường, với điều kiện các cấu hình khác phù hợp.
+-
+-Nhưng điện trở kéo nội bộ tương đối yếu.
+-
+-Giả sử một GPIO có điện trở pull-up nội bộ 45 kΩ và chúng ta kết nối một điện trở pull-down 4,7 kΩ vào chân đó.
+-
+-@@strap-divider@@
+-
+-Điện áp tại chân, trong mô hình chia áp đơn giản, là:
+-
+-\[
+-V_{\text{GPIO}}=
+-3,3\frac{4,7}{45+4,7}
+-\approx0,31\ \text{V}
+-\]
+-
+-Mặc dù chip đã có pull-up bên trong, mạch bên ngoài vẫn có thể kéo chân về mức LOW.
+-
+-Đây là cách một linh kiện bên ngoài có thể thay đổi chế độ khởi động của ESP32.
++Một số strapping pin đã có pull-up hoặc pull-down nội bộ để xác định mức logic mặc định. Chẳng hạn, GPIO0 trên Classic và S3, GPIO9 trên C3 có pull-up nội. Mạch ngoài vẫn có thể lấn át các điện trở kéo yếu này và làm thay đổi cấu hình khởi động.
+ 
+ ### Tại sao mạch chạy tốt sau khi nối dây, nhưng không khởi động được nếu nối dây trước?
+ 
+@@ -663,27 +429,6 @@
+ Không có lỗi nào trong hàm đọc GPIO của chương trình.
+ 
+ Vấn đề là chương trình có thể chưa bao giờ được thực thi.
+-
+-### Strapping pins không chỉ dùng để chọn boot mode
+-
+-Trên ESP32 Classic, GPIO12 còn có thể tham gia lựa chọn điện áp của đường cấp nguồn cho bộ nhớ Flash, thường được gọi là `VDD_SDIO`.
+-
+-Trong cấu hình mặc định tương ứng:
+-
+-| GPIO12 lúc khởi động | Điện áp được lựa chọn |
+-|---|---:|
+-| LOW | 3,3 V |
+-| HIGH | 1,8 V |
+-
+-Nếu bộ nhớ Flash cần nguồn 3,3 V nhưng GPIO12 bị kéo HIGH khi khởi động, bộ nhớ có thể không hoạt động đúng.
+-
+-ESP32-S3 có chức năng lựa chọn điện áp bộ nhớ tương tự liên quan đến GPIO45 và đường `VDD_SPI`.
+-
+-Các cấu hình bằng eFuse có thể cố định điện áp bộ nhớ và ghi đè lựa chọn từ strapping pin, vì vậy tác động chính xác còn phụ thuộc vào biến thể chip và module. [5]
+-
+-Đây là một ví dụ khá đặc biệt về mức độ ảnh hưởng của một GPIO:
+-
+-**Một chân digital có thể quyết định điện áp cấp cho một linh kiện khác bên trong hệ thống, ngay trước khi chương trình bắt đầu chạy.**
+ 
+ ### Setup time và hold time
+ 
+@@ -888,86 +633,7 @@
+ 
+ *Hình 01.25 — USB-to-UART bridge vừa truyền dữ liệu, vừa điều khiển quá trình khởi động thông qua mạch auto-reset.*
+ 
+-### Tại sao không nối trực tiếp?
+-
+-Có thể nghĩ đến một thiết kế đơn giản hơn:
+-
+-@@autoreset-direct@@
+-
+-Về nguyên tắc, cách này có thể cho phép máy tính điều khiển hai đường tín hiệu.
+-
+-Tuy nhiên, DTR và RTS không được tạo ra chỉ để nạp firmware cho ESP32. Một số chương trình hoặc driver giao tiếp nối tiếp có thể tự động kích hoạt cả hai khi mở cổng serial.
+-
+-Hai tín hiệu này thường là active LOW. Nếu RTS nối trực tiếp với EN và bị giữ LOW, ESP32 sẽ bị giữ trong trạng thái reset.
+-
+-Chúng ta cần một mạch có hành vi thông minh hơn.
+-
+-### Hai transistor và một bảng chân trị
+-
+-Hãy quan sát schematic của ESP32-DevKitC V4 do Espressif công bố năm 2020.
+-
+-Trong phần *Micro USB 5V & USB-UART*, hai transistor NPN SS8050-G cùng hai điện trở 10 kΩ được sử dụng để tạo mạch auto-program. [4]
+-
+-@@autoreset-schematic@@
+-
+-*Hình 01.26 — Ví dụ về cấu trúc auto-reset sử dụng hai transistor NPN điều khiển tín hiệu reset và GPIO0 trên một thiết kế ESP32.*
+-
+-Thay vì nối emitter của cả hai transistor xuống GND, mạch sử dụng chính DTR và RTS làm các mức điện áp tại emitter.
+-
+-Cấu trúc tương đương của hai nhánh có thể được mô tả như sau:
+-
+-@@autoreset-branches@@
+-
+-*Hình 01.27 — Hai nhánh transistor của mạch auto-reset. Các điện trở pull-up trên EN và GPIO0 không được vẽ trong hình để tập trung vào cơ chế điều khiển transistor.*
+-
+-Xét Q1.
+-
+-Nếu DTR ở HIGH và RTS ở LOW, base của Q1 có thể nhận dòng điện qua điện trở, trong khi emitter ở mức thấp.
+-
+-Q1 dẫn điện và kéo EN xuống gần mức LOW của RTS.
+-
+-Ngược lại, nếu DTR và RTS cùng ở LOW, base và emitter không có chênh lệch điện áp đủ để mở Q1.
+-
+-Q1 ngắt.
+-
+-Q2 hoạt động theo nguyên tắc tương tự nhưng hai tín hiệu điều khiển được hoán đổi vị trí.
+-
+-Kết quả là mạch có bảng chân trị ở trạng thái ổn định như sau.
+-
+-| DTR | RTS | EN | GPIO0 |
+-|:---:|:---:|:---:|:---:|
+-| HIGH | HIGH | HIGH | HIGH |
+-| LOW | LOW | HIGH | HIGH |
+-| HIGH | LOW | LOW | HIGH |
+-| LOW | HIGH | HIGH | LOW |
+-
+-*Bảng 01.2 — Bảng chân trị của mạch auto-reset tham chiếu, với mức điện áp vật lý HIGH/LOW và giả định các đường đầu ra có pull-up thích hợp. Các trạng thái quá độ còn phụ thuộc vào tụ điện và timing.*
+-
+-Điểm đáng chú ý nhất nằm ở hàng thứ hai.
+-
+-Khi DTR và RTS cùng ở LOW, cả EN lẫn GPIO0 đều được nhả ra và trở về HIGH.
+-
+-Mạch không vô tình giữ ESP32 trong trạng thái reset chỉ vì phần mềm giao tiếp nối tiếp kích hoạt đồng thời hai đường điều khiển.
+-
+-### Tụ điện trên EN có thêm một công việc
+-
+-Hãy xem hai trạng thái mà mạch auto-reset có thể tạo ra.
+-
+-@@autoreset-states@@
+-
+-Khi chuyển từ trạng thái A sang trạng thái B, chúng ta muốn GPIO0 đã đạt LOW trước khi EN thực sự giải phóng reset.
+-
+-Nhưng thời điểm thay đổi của hai tín hiệu không nhất thiết hoàn toàn đồng thời. Transistor, chip USB-to-UART và phần mềm điều khiển đều có đặc tính thời gian riêng.
+-
+-Tụ điện trên EN giúp kéo dài quá trình chuyển từ LOW lên HIGH.
+-
+-@@autoreset-timing@@
+-
+-*Hình 01.28 — Tụ điện trên EN có thể hỗ trợ việc thiết lập GPIO0 trước khi chip được giải phóng khỏi reset. Waveform minh họa một trình tự chuyển trạng thái thích hợp, không phải dạng sóng đo thực tế.*
+-
+-Đây là một ứng dụng rất thú vị của mạch RC: hỗ trợ bảo đảm thứ tự xuất hiện của các sự kiện trong hệ thống digital.
+-
+-Espressif cũng lưu ý rằng một số development board của nhà sản xuất khác có mạch auto-reset nhưng thiếu tụ điện thích hợp trên EN, khiến quá trình tự động vào Download Mode kém tin cậy. [5]
++Trên ESP32 Classic, khối **auto-reset** nhận hai tín hiệu DTR/RTS và điều khiển EN cùng GPIO0 theo trình tự thích hợp để chip vào Download Mode. Sau khi nạp firmware, nó có thể đưa ESP32 trở lại chế độ khởi động thông thường. Các board S3/C3 sử dụng USB-to-UART bridge cũng có thể dùng mạch tương tự. Cấu trúc mạch thực tế của ESP32 Classic được phân tích trong phần Đọc thêm ở cuối chương. [5–7]
+ 
+ ### Nếu board không có USB-to-UART bridge thì sao?
+ 
+@@ -1202,3 +868,90 @@
+ Bây giờ là lúc tìm hiểu những development board mà chúng ta sẽ thực sự sử dụng trong suốt cuốn sách.
+ 
+ **Chương 02 — Board Atlas: Pinout và cấu hình bốn board.**
++
++---
++
++## Đọc thêm — Bên trong mạch auto-reset của ESP32 Classic
++
++Phần này phân tích mạch auto-reset trên ESP32-DevKitC V4 sử dụng ESP32 Classic và USB-to-UART bridge. Các board S3/C3 có USB-to-UART bridge cũng có thể dùng mạch tương tự; đây không phải mạch cần thiết cho đường USB Serial/JTAG tích hợp. [4–7]
++
++### Tại sao không nối trực tiếp?
++
++Có thể nghĩ đến một thiết kế đơn giản hơn:
++
++@@autoreset-direct@@
++
++Về nguyên tắc, cách này có thể cho phép máy tính điều khiển hai đường tín hiệu.
++
++Tuy nhiên, DTR và RTS không được tạo ra chỉ để nạp firmware cho ESP32. Một số chương trình hoặc driver giao tiếp nối tiếp có thể tự động kích hoạt cả hai khi mở cổng serial.
++
++Hai tín hiệu này thường là active LOW. Nếu RTS nối trực tiếp với EN và bị giữ LOW, ESP32 sẽ bị giữ trong trạng thái reset.
++
++Chúng ta cần một mạch có hành vi thông minh hơn.
++
++### Hai transistor và một bảng chân trị
++
++Hãy quan sát schematic của ESP32-DevKitC V4 do Espressif công bố năm 2020.
++
++Trong phần *Micro USB 5V & USB-UART*, hai transistor NPN SS8050-G cùng hai điện trở 10 kΩ được sử dụng để tạo mạch auto-program. [4]
++
++@@autoreset-schematic@@
++
++*Hình 01.26 — Ví dụ về cấu trúc auto-reset sử dụng hai transistor NPN điều khiển tín hiệu reset và GPIO0 trên một thiết kế ESP32.*
++
++Thay vì nối emitter của cả hai transistor xuống GND, mạch sử dụng chính DTR và RTS làm các mức điện áp tại emitter.
++
++Cấu trúc tương đương của hai nhánh có thể được mô tả như sau:
++
++@@autoreset-branches@@
++
++*Hình 01.27 — Hai nhánh transistor của mạch auto-reset. Các điện trở pull-up trên EN và GPIO0 không được vẽ trong hình để tập trung vào cơ chế điều khiển transistor.*
++
++Xét Q1.
++
++Nếu DTR ở HIGH và RTS ở LOW, base của Q1 có thể nhận dòng điện qua điện trở, trong khi emitter ở mức thấp.
++
++Q1 dẫn điện và kéo EN xuống gần mức LOW của RTS.
++
++Ngược lại, nếu DTR và RTS cùng ở LOW, base và emitter không có chênh lệch điện áp đủ để mở Q1.
++
++Q1 ngắt.
++
++Q2 hoạt động theo nguyên tắc tương tự nhưng hai tín hiệu điều khiển được hoán đổi vị trí.
++
++Kết quả là mạch có bảng chân trị ở trạng thái ổn định như sau.
++
++| DTR | RTS | EN | GPIO0 |
++|:---:|:---:|:---:|:---:|
++| HIGH | HIGH | HIGH | HIGH |
++| LOW | LOW | HIGH | HIGH |
++| HIGH | LOW | LOW | HIGH |
++| LOW | HIGH | HIGH | LOW |
++
++*Bảng 01.2 — Bảng chân trị của mạch auto-reset tham chiếu, với mức điện áp vật lý HIGH/LOW và giả định các đường đầu ra có pull-up thích hợp. Các trạng thái quá độ còn phụ thuộc vào tụ điện và timing.*
++
++Điểm đáng chú ý nhất nằm ở hàng thứ hai.
++
++Khi DTR và RTS cùng ở LOW, cả EN lẫn GPIO0 đều được nhả ra và trở về HIGH.
++
++Mạch không vô tình giữ ESP32 trong trạng thái reset chỉ vì phần mềm giao tiếp nối tiếp kích hoạt đồng thời hai đường điều khiển.
++
++### Tụ điện trên EN có thêm một công việc
++
++Hãy xem hai trạng thái mà mạch auto-reset có thể tạo ra.
++
++@@autoreset-states@@
++
++Khi chuyển từ trạng thái A sang trạng thái B, chúng ta muốn GPIO0 đã đạt LOW trước khi EN thực sự giải phóng reset.
++
++Nhưng thời điểm thay đổi của hai tín hiệu không nhất thiết hoàn toàn đồng thời. Transistor, chip USB-to-UART và phần mềm điều khiển đều có đặc tính thời gian riêng.
++
++Tụ điện trên EN giúp kéo dài quá trình chuyển từ LOW lên HIGH.
++
++@@autoreset-timing@@
++
++*Hình 01.28 — Tụ điện trên EN có thể hỗ trợ việc thiết lập GPIO0 trước khi chip được giải phóng khỏi reset. Waveform minh họa một trình tự chuyển trạng thái thích hợp, không phải dạng sóng đo thực tế.*
++
++Đây là một ứng dụng rất thú vị của mạch RC: hỗ trợ bảo đảm thứ tự xuất hiện của các sự kiện trong hệ thống digital.
++
++Espressif cũng lưu ý rằng một số development board của nhà sản xuất khác có mạch auto-reset nhưng thiếu tụ điện thích hợp trên EN, khiến quá trình tự động vào Download Mode kém tin cậy. [5]
