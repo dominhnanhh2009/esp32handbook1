@@ -1,6 +1,6 @@
-# ESP32 Handbook — Book Style Specification v1.2
+# ESP32 Handbook — Book Style Specification v1.3
 
-**Trạng thái:** Bản đặc tả phong cách dựa trên mô tả trực tiếp của tác giả, cập nhật sau khi tác giả đọc thử và đánh giá tích cực chương GPIO Digital. Dùng làm chuẩn cho AI biên soạn và tiếp tục hiệu chỉnh qua từng chương.  
+**Trạng thái:** Bản đặc tả phong cách dựa trên mô tả trực tiếp của tác giả, cập nhật sau khi tác giả đọc thử và đánh giá tích cực chương GPIO Digital. Phiên bản v1.3 bổ sung chính sách cảnh báo và disclaimer sau khi duyệt Chương 02 (13/12/2026). Dùng làm chuẩn cho AI biên soạn và tiếp tục hiệu chỉnh qua từng chương.  
 **Đối tượng sử dụng:** Codex/AI biên soạn, AI phản biện, tác giả/tổng biên tập.  
 **Ngôn ngữ sách:** Tiếng Việt tự nhiên, giữ thuật ngữ tiếng Anh cần thiết và tên API nguyên bản.
 
@@ -19,7 +19,7 @@ Sách phục vụ người đọc bản in, không phục vụ quy trình nội 
 - Hướng tới cảm giác sách bỏ túi khổ A6: gọn, gần gũi, dễ cầm đọc. Điều này là định hướng thị giác, chưa khóa kích thước vật lý; giấy in thực tế có thể là A4. Nếu dàn trang A6 để in nhiều trang trên A4 thì phải kiểm tra khả năng đọc ở kích thước thật.
 - Ưu tiên **một cột** cho văn xuôi, sơ đồ và code. Chỉ dùng bố cục khác khi bảng hoặc nội dung tra cứu thực sự hưởng lợi; một cột là mặc định đang được thử nghiệm, không phải quy tắc bất biến.
 - Code phải là code block rõ ràng, có font monospace dễ đọc khi in, phân biệt với văn xuôi. Không bắt buộc một kiểu nền hay màu cụ thể trước khi duyệt trang mẫu.
-- Bố cục phải cho người đọc theo dõi được mạch suy nghĩ. Tránh các hộp cảnh báo, disclaimer, bảng và danh sách xuất hiện dày đặc chỉ vì template yêu cầu.
+- Bố cục phải cho người đọc theo dõi được mạch suy nghĩ. Không đưa disclaimer về quá trình biên tập hoặc trạng thái kiểm thử vào nội dung sách. Chỉ giữ cảnh báo và lưu ý có giá trị sử dụng hoặc kiến thức theo mục 7.3; tránh các hộp cảnh báo, bảng và danh sách xuất hiện dày đặc chỉ vì template yêu cầu.
 - Chú thích hình, số mục, tham chiếu trang, mục lục và chỉ mục có ích cho sách giấy. Không nhắc đến file nội bộ, build pipeline hay hướng dẫn dùng repo trong nội dung chính nếu người đọc không cần.
 - Kiểm tra code không bị cắt ở lề, không giảm cỡ chữ đến mức khó đọc; ưu tiên dòng ngắn, cách xuống dòng hợp lệ và phân đoạn có nghĩa. Không ép ảnh/code vào trang làm hỏng luồng đọc.
 
@@ -143,6 +143,17 @@ Nokia là gợi ý tìm kiếm của tác giả, không phải giới hạn về
 - Nêu phần cứng giả định, phạm vi board, version API khi chúng ảnh hưởng đến kết quả. Phân biệt chip, module, dev board, board variant và mặc định của framework.
 - Tập trung giải thích cơ chế thực sự có ích. Cảnh báo an toàn hoặc ràng buộc quan trọng đặt ngay nơi người đọc cần, không xóa cảnh báo thiết yếu chỉ để tăng mật độ chữ.
 
+### 7.3. Cảnh báo và disclaimer phục vụ người đọc
+
+**Sách là handbook kỹ thuật dành cho người đọc bản in, không phải báo cáo kiểm định hay nhật ký làm việc của AI.** Mọi cảnh báo, lưu ý hoặc điều kiện kèm theo phải có giá trị kiến thức hoặc giúp người đọc đưa ra quyết định kỹ thuật đúng.
+
+- Không chèn vào bản sách các thông báo về trạng thái kiểm thử hoặc biên tập như code chưa được build, chưa thử trên phần cứng thật, chưa kiểm chứng bằng phép đo, hoặc một kết nối mới được xác định qua ảnh PCB hay schematic tham chiếu. Trao đổi những thông tin này với tác giả trong chat khi bàn giao; không lặp lại chúng trong văn xuôi, bảng, chú thích hình hay hộp cảnh báo dành cho độc giả.
+- Không vì bỏ disclaimer mà giảm tiêu chuẩn kiểm chứng. Đối chiếu nguồn, rà soát code, kiểm tra build và thử nghiệm khi có điều kiện. Không tuyên bố hoặc ngụ ý đã thực hiện phép đo, build hay thử nghiệm nếu chưa làm. Nếu một điểm chưa xác minh có khả năng ảnh hưởng đến độ đúng, an toàn hoặc khả năng thực hành, báo tác giả để xử lý trước khi xuất bản; không biến giả định chưa đủ căn cứ thành sự thật.
+- Giữ các lưu ý mang lại kiến thức: khác biệt giữa chip, module và các biến thể board; chân hoặc ngoại vi không có sẵn; xung đột GPIO với USB, Flash, PSRAM hoặc linh kiện trên PCB; khác biệt API, cấu hình và hành vi thực tế có ảnh hưởng đến ví dụ.
+- Giữ các cảnh báo cần thiết về phần cứng: giới hạn điện áp và dòng điện, cách cấp nguồn, nối dây, strapping pin, trạng thái khởi động và những điều kiện có thể gây lỗi hoặc hư hỏng. Nêu rõ nguyên nhân và cách xử lý khi phù hợp.
+- Giải thích phạm vi áp dụng của mô hình, sơ đồ hoặc số liệu khi điều đó cần thiết để hiểu đúng (ví dụ: waveform minh họa không phải dữ liệu đo, pinout chỉ áp dụng cho một biến thể cụ thể). Đây là thông tin kỹ thuật, không phải báo cáo trạng thái kiểm định.
+- Đặt lưu ý đúng chỗ người đọc cần, ưu tiên lồng vào mạch giải thích; chỉ dùng hộp cảnh báo riêng khi mức độ quan trọng thực sự đòi hỏi. Không lặp lại cảnh báo đã được giải thích đầy đủ ở nơi khác nếu một tham chiếu ngắn là đủ.
+
 ## 8. Quy trình cộng tác với AI
 
 - Tác giả là người quyết định phong cách và phê duyệt từng chương. AI không tự suy ra đã được phép viết hoặc viết lại toàn bộ tập sách.
@@ -167,7 +178,7 @@ Giữ chất lượng mạch kể, chiều sâu và khả năng tra cứu, nhưn
 - Code và phần cứng có đủ để sử dụng mà không phụ thuộc repo không? API có xuất hiện đúng lúc và được nối vào cơ chế thực tế không?
 - Chương có ví dụ thực tế hoặc câu chuyện công nghệ đáng nhớ khi thích hợp không?
 - Cuối chương có phần tổng kết đủ gọn để tra cứu? Có liên kết đến chương khác khi thực sự hữu ích?
-- Nội dung nào thừa vì chỉ phục vụ template, pipeline hoặc quá trình tự kiểm tra của AI?
+- Nội dung nào thừa vì chỉ phục vụ template, pipeline hoặc quá trình tự kiểm tra của AI? Đã chuyển các ghi chú trạng thái kiểm thử/biên tập sang trao đổi với tác giả, đồng thời giữ đầy đủ cảnh báo kỹ thuật cần thiết theo mục 7.3 chưa?
 
 ## 10. Những điểm còn cần tác giả duyệt
 
