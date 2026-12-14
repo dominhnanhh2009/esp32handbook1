@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="372" viewBox="0 0 620 372" role="img" aria-labelledby="title desc">
+  <title id="title">Cấu trúc một project PlatformIO</title><desc id="desc">Tệp cấu hình và mã nguồn bắt buộc cho ví dụ, các thư mục hỗ trợ và thư mục build được sinh tự động.</desc>
+  <rect width="620" height="372" fill="white"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#17313b">
+    <text x="22" y="31" font-size="24" font-weight="700">FirstESP32/</text>
+    <text x="22" y="55" font-size="17" fill="#51656d">Thư mục gốc của project</text>
+    <rect x="19" y="73" width="582" height="111" rx="9" fill="#e2efef" stroke="#236179" stroke-width="2"/>
+    <rect x="19" y="194" width="582" height="110" rx="9" fill="#f5f7f6" stroke="#a5b4b5" stroke-width="1.5"/>
+    <rect x="19" y="314" width="582" height="43" rx="8" fill="#fff" stroke="#87999d" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <g stroke="#667c84" stroke-width="2" fill="none"><path d="M37 91 V337 M37 97 H55 M37 132 H55 M37 218 H55 M37 249 H55 M37 280 H55 M37 335 H55 M65 142 V160 H83"/></g>
+    <g font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700">
+      <text x="63" y="104">platformio.ini</text><text x="63" y="139">src/</text><text x="91" y="170">main.cpp</text>
+      <text x="63" y="225">include/</text><text x="63" y="256">lib/</text><text x="63" y="287">test/</text><text x="63" y="342">.pio/</text>
+    </g>
+    <g font-size="18" fill="#344f58"><text x="325" y="104">Cấu hình môi trường</text><text x="325" y="139">Mã nguồn ứng dụng</text><text x="325" y="170">Chương trình đầu tiên</text><text x="325" y="225">Header dùng chung</text><text x="325" y="256">Thư viện của project</text><text x="325" y="287">Mã kiểm thử</text><text x="325" y="342">Dữ liệu do PIO sinh ra</text></g>
+  </g>
+</svg>

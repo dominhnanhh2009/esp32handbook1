@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="535" viewBox="0 0 620 535" role="img" aria-labelledby="title desc">
+  <title id="title">Build, Upload và Serial Monitor</title><desc id="desc">Build tạo firmware trên máy tính, Upload ghi firmware vào Flash ESP32 qua USB, chương trình chạy và gửi dữ liệu Serial về Serial Monitor.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#236179"/></marker><marker id="dark" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#17313b"/></marker></defs>
+  <rect width="620" height="535" fill="white"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#17313b">
+    <rect x="20" y="18" width="580" height="211" rx="12" fill="#f5f7f6" stroke="#a5b4b5" stroke-width="2"/>
+    <text x="38" y="47" font-size="18" font-weight="700" fill="#51656d">MÁY TÍNH</text>
+    <rect x="40" y="63" width="315" height="56" rx="6" fill="white" stroke="#87999d" stroke-width="1.7"/>
+    <text x="197" y="86" text-anchor="middle" font-size="19" font-weight="700">Project</text>
+    <text x="197" y="107" text-anchor="middle" font-size="16">Mã nguồn + cấu hình board</text>
+    <path d="M197 119 V160" fill="none" stroke="#236179" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <rect x="82" y="126" width="102" height="24" rx="4" fill="#f5f7f6"/><text x="92" y="144" font-size="18" font-weight="700">1. Build</text>
+    <rect x="40" y="162" width="315" height="50" rx="6" fill="#e2efef" stroke="#236179" stroke-width="2"/>
+    <text x="197" y="193" text-anchor="middle" font-size="20" font-weight="700">Firmware (.bin)</text>
+    <rect x="373" y="63" width="207" height="149" rx="7" fill="white" stroke="#17313b" stroke-width="1.7"/>
+    <rect x="374" y="64" width="205" height="37" rx="6" fill="#17313b"/>
+    <text x="476" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="white">3. Serial Monitor</text>
+    <g font-family="DejaVu Sans Mono, monospace" font-size="15"><text x="388" y="128">Hello, ESP32! #0</text><text x="388" y="152">Hello, ESP32! #1</text><text x="388" y="176">Hello, ESP32! #2</text><text x="388" y="198">...</text></g>
+    <path d="M197 212 V347" fill="none" stroke="#236179" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="68" y="248" width="116" height="28" rx="5" fill="white"/><text x="76" y="268" font-size="18" font-weight="700">2. Upload</text>
+    <rect x="245" y="249" width="130" height="43" rx="9" fill="#fff" stroke="#87999d" stroke-width="1.5"/>
+    <text x="310" y="266" text-anchor="middle" font-size="16" font-weight="700">Cáp USB</text><text x="310" y="285" text-anchor="middle" font-size="15">có dây data</text>
+    <path d="M475 429 V214" fill="none" stroke="#17313b" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#dark)"/>
+    <text x="492" y="269" font-size="16" fill="#17313b">Dữ liệu</text><text x="492" y="291" font-size="16" fill="#17313b">Serial</text>
+    <rect x="20" y="303" width="580" height="214" rx="12" fill="#f5f7f6" stroke="#a5b4b5" stroke-width="2"/>
+    <text x="220" y="331" font-size="18" font-weight="700" fill="#51656d">BOARD ESP32</text>
+    <rect x="40" y="348" width="315" height="55" rx="7" fill="#e2efef" stroke="#236179" stroke-width="2"/>
+    <text x="197" y="381" font-size="20" text-anchor="middle" font-weight="700">Flash</text>
+    <path d="M197 403 V428" fill="none" stroke="#236179" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <text x="215" y="422" font-size="16">Boot</text>
+    <rect x="40" y="430" width="315" height="69" rx="7" fill="white" stroke="#87999d" stroke-width="1.5"/>
+    <text x="197" y="458" text-anchor="middle" font-size="19" font-weight="700">ESP32 chạy firmware</text>
+    <text x="197" y="483" text-anchor="middle" font-size="16">setup() → loop() lặp lại</text>
+    <rect x="373" y="430" width="207" height="69" rx="7" fill="white" stroke="#17313b" stroke-width="1.7"/>
+    <text x="476" y="457" text-anchor="middle" font-size="17" font-weight="700">Serial</text><text x="476" y="482" text-anchor="middle" font-size="16">UART / native USB</text>
+    <path d="M355 463 H372" fill="none" stroke="#17313b" stroke-width="2" marker-end="url(#dark)"/>
+    <path d="M475 429 V214" fill="none" stroke="#17313b" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#dark)"/>
+    <path d="M197 303 V347" fill="none" stroke="#236179" stroke-width="3" marker-end="url(#arrow)"/>
+  </g>
+</svg>
