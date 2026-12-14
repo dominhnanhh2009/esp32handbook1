@@ -601,6 +601,8 @@ board = esp32dev
 framework = arduino
 
 monitor_speed = 115200
+monitor_rts = 0
+monitor_dtr = 0
 ```
 
 Cấu hình `esp32dev` sử dụng board variant `esp32`, tần số CPU 240 MHz và dung lượng Flash mặc định 4 MB. [10]
@@ -842,6 +844,8 @@ build_flags =
     -DARDUINO_USB_CDC_ON_BOOT=0
 
 monitor_speed = 115200
+monitor_rts = 0
+monitor_dtr = 0
 ```
 
 Những thiết lập bổ sung mô tả cấu hình Quad SPI Flash kết hợp với Octal SPI PSRAM, kích thước Flash và cách framework sử dụng bộ nhớ. [16]
@@ -1087,6 +1091,8 @@ build_flags =
     -DARDUINO_USB_CDC_ON_BOOT=1
 
 monitor_speed = 115200
+monitor_rts = 0
+monitor_dtr = 0
 ```
 
 So với cấu hình của ESP32-S3 DevKit N16R8, có ba khác biệt quan trọng:
@@ -1291,6 +1297,8 @@ build_flags =
     -DARDUINO_USB_CDC_ON_BOOT=1
 
 monitor_speed = 115200
+monitor_rts = 0
+monitor_dtr = 0
 ```
 
 Cấu hình `esp32-c3-devkitm-1` cung cấp môi trường tương ứng với ESP32-C3, CPU 160 MHz và Flash 4 MB. [23]
