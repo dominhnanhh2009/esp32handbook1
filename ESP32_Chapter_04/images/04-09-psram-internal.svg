@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img"><title>PSRAM — giấu việc refresh</title><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#17313b"/></marker><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#f1f1f1"/><line x1="0" y1="0" x2="0" y2="9" stroke="#a7b2b4" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="760" height="340" rx="0" fill="#fff" stroke="#fff" stroke-width="0"/>
+<text x="24" y="33" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#17313b">PSRAM — giấu việc refresh</text>
+<text x="24" y="58" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#51656d">Mảng Dynamic RAM và bộ điều khiển nằm trong chip nhớ.</text>
+<rect x="27" y="146" width="158" height="78" rx="7" fill="#f1f6f5" stroke="#17313b" stroke-width="1.6"/>
+<text x="106.0" y="191.6" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#17313b">ESP32-S3</text>
+<rect x="253" y="77" width="480" height="242" rx="8" fill="#fff" stroke="#728e92" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="273" y="107" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#166d65">PSRAM</text>
+<rect x="275" y="143" width="195" height="83" rx="7" fill="#e2efef" stroke="#166d65" stroke-width="1.6"/>
+<text x="372.5" y="179.1" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#17313b">Memory</text>
+<text x="372.5" y="203.1" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17313b">interface</text>
+<rect x="512" y="143" width="198" height="83" rx="7" fill="#f5eddb" stroke="#89622a" stroke-width="1.6"/>
+<text x="611.0" y="179.1" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#17313b">Dynamic RAM</text>
+<text x="611.0" y="203.1" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17313b">memory array</text>
+<rect x="512" y="247" width="198" height="55" rx="7" fill="#f1f6f5" stroke="#17313b" stroke-width="1.6"/>
+<text x="611.0" y="280.44" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#17313b">Refresh logic</text>
+<path d="M185 185 L275 185" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="229" y="164" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#51656d">SPI</text>
+<path d="M470 185 L512 185" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path d="M611 247 L611 226" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+</svg>

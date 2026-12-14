@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" role="img"><title>Hai cách lưu một bit</title><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#17313b"/></marker><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#f1f1f1"/><line x1="0" y1="0" x2="0" y2="9" stroke="#a7b2b4" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="760" height="430" rx="0" fill="#fff" stroke="#fff" stroke-width="0"/>
+<text x="24" y="33" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#17313b">Hai cách lưu một bit</text>
+<text x="24" y="58" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#51656d">Sơ đồ chức năng, không phải layout silicon.</text>
+<rect x="22" y="78" width="353" height="326" rx="8" fill="#fff" stroke="#9caeb0" stroke-width="1.4"/>
+<rect x="385" y="78" width="353" height="326" rx="8" fill="#fff" stroke="#9caeb0" stroke-width="1.4"/>
+<text x="198" y="109" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#166d65">SRAM · 6T</text>
+<text x="562" y="109" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#89622a">Dynamic RAM · 1T1C</text>
+<text x="55" y="139" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#17313b">BL</text>
+<text x="342" y="139" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#17313b">BL̅</text>
+<path d="M55 152 L55 323" fill="none" stroke="#236179" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M342 152 L342 323" fill="none" stroke="#236179" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M117 200 H157" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M157 180 L157 220 L207 200 Z" fill="#f1f6f5" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="214" cy="200" r="7" fill="#fff" stroke="#17313b" stroke-width="1.5"/>
+<path d="M221 200 H281 V275 H241" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M241 255 L241 295 L191 275 Z" fill="#f1f6f5" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="184" cy="275" r="7" fill="#fff" stroke="#17313b" stroke-width="1.5"/>
+<path d="M177 275 H117 V200" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="117" cy="200" r="3.5" fill="#17313b" stroke="#17313b" stroke-width="1.5"/>
+<circle cx="281" cy="275" r="3.5" fill="#17313b" stroke="#17313b" stroke-width="1.5"/>
+<text x="117" y="186" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#17313b">Q</text>
+<text x="281" y="297" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#17313b">Q̅</text>
+<path d="M55 200 L74 200" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M98 200 L117 200" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="75" cy="200" r="3" fill="#fff" stroke="#17313b" stroke-width="1.5"/>
+<circle cx="97" cy="200" r="3" fill="#fff" stroke="#17313b" stroke-width="1.5"/>
+<path d="M78 199 L96 188" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M86 175 V184" fill="none" stroke="#51656d" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="86" y="170" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#51656d">WL</text>
+<path d="M281 275 L300 275" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M324 275 L342 275" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="301" cy="275" r="3" fill="#fff" stroke="#17313b" stroke-width="1.5"/>
+<circle cx="323" cy="275" r="3" fill="#fff" stroke="#17313b" stroke-width="1.5"/>
+<path d="M304 274 L322 263" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M312 250 V259" fill="none" stroke="#51656d" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="312" y="244" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#51656d">WL</text>
+<text x="198" y="353" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#17313b">Hai inverter hồi tiếp</text>
+<text x="198" y="379" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#51656d">2 transistor truy cập</text>
+<text x="458" y="143" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#17313b">BL</text>
+<path d="M458 156 L458 322" fill="none" stroke="#236179" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M458 213 L501 213" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="503" cy="213" r="4" fill="#fff" stroke="#17313b" stroke-width="1.5"/>
+<circle cx="537" cy="213" r="4" fill="#fff" stroke="#17313b" stroke-width="1.5"/>
+<path d="M507 212 L536 194" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M520 171 V189" fill="none" stroke="#51656d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="520" y="165" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#51656d">WL</text>
+<path d="M541 213 H628 V258" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="628" cy="213" r="4" fill="#17313b" stroke="#17313b" stroke-width="1.5"/>
+<path d="M605 258 L651 258" fill="none" stroke="#17313b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M605 270 L651 270" fill="none" stroke="#17313b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M628 270 L628 298" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M612 298 L644 298" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M618 304 L638 304" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M624 310 L632 310" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="653" y="236" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#17313b">Q</text>
+<text x="663" y="269" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#89622a">C</text>
+<text x="562" y="353" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#17313b">Điện tích trên tụ</text>
+<text x="562" y="379" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#51656d">Refresh định kỳ</text>
+</svg>

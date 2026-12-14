@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="343" viewBox="0 0 760 343" role="img"><title>Quad SPI / Octal SPI</title><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#17313b"/></marker><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#f1f1f1"/><line x1="0" y1="0" x2="0" y2="9" stroke="#a7b2b4" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="760" height="343" rx="0" fill="#fff" stroke="#fff" stroke-width="0"/>
+<text x="24" y="33" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#17313b">Quad SPI / Octal SPI</text>
+<text x="24" y="58" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#51656d">Chỉ biểu diễn các đường dữ liệu hai chiều.</text>
+<rect x="25" y="83" width="160" height="102" rx="7" fill="#f1f6f5" stroke="#17313b" stroke-width="1.6"/>
+<text x="105.0" y="128.6" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#17313b">ESP32-S3</text>
+<text x="105.0" y="152.6" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17313b">N4R2</text>
+<rect x="575" y="83" width="160" height="102" rx="7" fill="#e2efef" stroke="#166d65" stroke-width="1.6"/>
+<text x="655.0" y="128.6" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#17313b">PSRAM</text>
+<text x="655.0" y="152.6" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17313b">4 đường</text>
+<path d="M185 93.0 L575 93.0" fill="none" stroke="#166d65" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M185 120.33333333333333 L575 120.33333333333333" fill="none" stroke="#166d65" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M185 147.66666666666666 L575 147.66666666666666" fill="none" stroke="#166d65" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M185 175.0 L575 175.0" fill="none" stroke="#166d65" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="276" y="117" width="208" height="34" rx="5" fill="#fff" stroke="#166d65" stroke-width="1.3"/>
+<text x="380" y="140" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#17313b">4 đường dữ liệu</text>
+<rect x="25" y="211" width="160" height="102" rx="7" fill="#f1f6f5" stroke="#17313b" stroke-width="1.6"/>
+<text x="105.0" y="256.6" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#17313b">ESP32-S3</text>
+<text x="105.0" y="280.6" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17313b">N16R8</text>
+<rect x="575" y="211" width="160" height="102" rx="7" fill="#e2efef" stroke="#236179" stroke-width="1.6"/>
+<text x="655.0" y="256.6" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#17313b">PSRAM</text>
+<text x="655.0" y="280.6" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17313b">8 đường</text>
+<path d="M185 221.0 L575 221.0" fill="none" stroke="#236179" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M185 232.71428571428572 L575 232.71428571428572" fill="none" stroke="#236179" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M185 244.42857142857142 L575 244.42857142857142" fill="none" stroke="#236179" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M185 256.14285714285717 L575 256.14285714285717" fill="none" stroke="#236179" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M185 267.85714285714283 L575 267.85714285714283" fill="none" stroke="#236179" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M185 279.57142857142856 L575 279.57142857142856" fill="none" stroke="#236179" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M185 291.2857142857143 L575 291.2857142857143" fill="none" stroke="#236179" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M185 303.0 L575 303.0" fill="none" stroke="#236179" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="276" y="245" width="208" height="34" rx="5" fill="#fff" stroke="#236179" stroke-width="1.3"/>
+<text x="380" y="268" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#17313b">8 đường dữ liệu</text>
+</svg>

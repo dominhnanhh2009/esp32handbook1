@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="296" viewBox="0 0 760 296" role="img"><title>Heap trống nhưng không liền nhau</title><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#17313b"/></marker><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#f1f1f1"/><line x1="0" y1="0" x2="0" y2="9" stroke="#a7b2b4" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="760" height="296" rx="0" fill="#fff" stroke="#fff" stroke-width="0"/>
+<text x="24" y="33" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#17313b">Heap trống nhưng không liền nhau</text>
+<text x="24" y="58" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#51656d">Một heap minh họa có tổng dung lượng 300 KiB.</text>
+<rect x="30" y="100" width="140.0" height="81" rx="1" fill="#e2efef" stroke="#17313b" stroke-width="1.6"/>
+<text x="100.0" y="132" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#17313b">Free</text>
+<text x="100.0" y="157" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#51656d">60 KiB</text>
+<rect x="170.0" y="100" width="116.66666666666667" height="81" rx="1" fill="url(#hatch)" stroke="#17313b" stroke-width="1.6"/>
+<text x="228.33333333333334" y="132" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#17313b">Used</text>
+<text x="228.33333333333334" y="157" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#51656d">50 KiB</text>
+<rect x="286.6666666666667" y="100" width="186.66666666666669" height="81" rx="1" fill="#e2efef" stroke="#17313b" stroke-width="1.6"/>
+<text x="380.0" y="132" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#17313b">Free</text>
+<text x="380.0" y="157" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#51656d">80 KiB</text>
+<rect x="473.33333333333337" y="100" width="116.66666666666667" height="81" rx="1" fill="url(#hatch)" stroke="#17313b" stroke-width="1.6"/>
+<text x="531.6666666666667" y="132" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#17313b">Used</text>
+<text x="531.6666666666667" y="157" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#51656d">50 KiB</text>
+<rect x="590.0" y="100" width="140.0" height="81" rx="1" fill="#e2efef" stroke="#17313b" stroke-width="1.6"/>
+<text x="660.0" y="132" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#17313b">Free</text>
+<text x="660.0" y="157" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#51656d">60 KiB</text>
+<path d="M286.6666666666667 188 V198 H473.33333333333337 V188" fill="none" stroke="#17313b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="380" y="223" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#166d65">Khối lớn nhất: 80 KiB</text>
+<text x="380" y="264" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#17313b">Tổng trống: 200 KiB  ≠  một khối 200 KiB</text>
+</svg>
