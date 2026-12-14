@@ -1,6 +1,6 @@
-# ESP32 Handbook — Book Style Specification v1.3
+# ESP32 Handbook — Book Style Specification v1.4
 
-**Trạng thái:** Bản đặc tả phong cách dựa trên mô tả trực tiếp của tác giả, cập nhật sau khi tác giả đọc thử và đánh giá tích cực chương GPIO Digital. Phiên bản v1.3 bổ sung chính sách cảnh báo và disclaimer sau khi duyệt Chương 02 (13/12/2026). Dùng làm chuẩn cho AI biên soạn và tiếp tục hiệu chỉnh qua từng chương.  
+**Trạng thái:** Bản đặc tả phong cách dựa trên mô tả trực tiếp của tác giả, cập nhật sau khi tác giả đọc thử và đánh giá tích cực chương GPIO Digital. Phiên bản v1.3 bổ sung chính sách cảnh báo và disclaimer sau khi duyệt Chương 02 (13/12/2026). Phiên bản v1.4 xác định kiến thức đầu vào của độc giả và nguyên tắc giới hạn phạm vi, độ dài chương (14/12/2026). Dùng làm chuẩn cho AI biên soạn và tiếp tục hiệu chỉnh qua từng chương.  
 **Đối tượng sử dụng:** Codex/AI biên soạn, AI phản biện, tác giả/tổng biên tập.  
 **Ngôn ngữ sách:** Tiếng Việt tự nhiên, giữ thuật ngữ tiếng Anh cần thiết và tên API nguyên bản.
 
@@ -13,6 +13,15 @@ Người đọc phải thấy vì sao một công nghệ cần tồn tại, nó 
 Sách phục vụ người đọc bản in, không phục vụ quy trình nội bộ của AI hay repository. Các ví dụ, sơ đồ, cấu hình cần thiết để hiểu và thực hiện phải nằm trong sách. Link đến repo hoặc nguồn ngoài chỉ là bổ sung, không phải điều kiện để dùng nội dung cốt lõi.
 
 **Simple API, deep understanding.** Không đánh giá độ sâu của một chương bằng số lượng API, độ phức tạp của code hay mức độ tiếp cận phần cứng cấp thấp. Một chương chỉ sử dụng vài API vẫn có thể có chiều sâu lớn nếu giúp người đọc hiểu bản chất công nghệ, khám phá những cách kết hợp API và tự thiết kế ứng dụng mới. Chiều sâu đến từ cơ chế, cách sử dụng, thiết kế hệ thống và các tình huống thực tế, không phải từ việc liệt kê thêm hàm.
+
+### 1.1. Đối tượng độc giả và phạm vi giải thích
+
+Cuốn sách hướng đến người đọc đã có nền tảng lập trình C++, nhưng không nhất thiết đã biết Arduino API, ESP32, hệ thống nhúng, vi điều khiển hoặc điện tử. Giả định người đọc có khả năng sử dụng IDE và terminal ở mức thông thường.
+
+- Không dạy lại cú pháp, biến, kiểu dữ liệu, vòng lặp, hàm, con trỏ, tham chiếu, class và các kiến thức C++ phổ thông; không dành nội dung cho cách khắc phục lỗi lập trình C++ cơ bản. Chỉ giải thích lại đặc điểm của C/C++ khi chúng có ý nghĩa kỹ thuật đối với chủ đề ESP32 hoặc hệ thống nhúng, chẳng hạn `volatile`, alignment, lifetime, atomicity và concurrency.
+- Hướng dẫn cài đặt và thao tác với công cụ phát triển ở mức ngắn gọn, thực dụng. Chỉ đi sâu khi có đặc thù của ESP32, PlatformIO, framework, board hoặc quy trình phát triển firmware mà người đọc cần biết. Phân biệt lỗi đặc thù của môi trường phát triển và phần cứng với lỗi lập trình C++ phổ thông.
+- Dành chiều sâu cho cơ chế phần cứng, kiến trúc hệ thống, API, đặc thù firmware, kỹ thuật thiết kế và ứng dụng thực tế trên ESP32. Không giả định người đọc đã biết những kiến thức này chỉ vì họ đã biết C++.
+- Không đặt độ dài, số trang hoặc số mục tối thiểu cho một chương. Một chương hướng dẫn thao tác có thể rất ngắn nếu đã đủ để người đọc thực hiện được; không kéo dài nội dung chỉ để đạt độ dài tương đương các chương chuyên sâu hoặc để hoàn thành mạch kể chuyện ở mục 3. Nếu kiến thức đã được giải thích đầy đủ ở chương khác, ưu tiên tham chiếu đúng mục và chỉ bổ sung phần mới, đồng thời giữ đủ thông tin cần thiết để thực hiện ví dụ và tra cứu theo tinh thần mục 1.
 
 ## 2. Hình thức và trải nghiệm đọc
 
