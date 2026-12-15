@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="530" viewBox="0 0 760 530" role="img">
+<title>Ai gọi setup() và loop()?</title>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9 Z" fill="#17313b"/></marker><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f1f3f3"/><path d="M0 0 V10" stroke="#aebbbc" stroke-width="2"/></pattern></defs>
+<rect width="760" height="530" fill="#fff"/>
+<text x="24" y="34" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#17313b">Ai gọi setup() và loop()?</text>
+<text x="24" y="61" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#51656d">Từ ROM bootloader đến Arduino-ESP32.</text>
+<rect x="24" y="84" width="346" height="420" rx="9" fill="#ffffff" stroke="#6b858a" stroke-width="1.8" stroke-dasharray="8 5"/>
+<rect x="400" y="84" width="336" height="420" rx="9" fill="#ffffff" stroke="#6b858a" stroke-width="1.8" stroke-dasharray="8 5"/>
+<text x="197" y="113" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#51656d">ESP-IDF startup</text>
+<text x="568" y="113" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#51656d">Arduino loopTask</text>
+<rect x="44" y="130" width="306" height="55" rx="7" fill="#e9edee" stroke="#17313b" stroke-width="1.8"/>
+<text x="197.0" y="164.85" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#17313b">ROM / Bootloader</text>
+<rect x="44" y="205" width="306" height="55" rx="7" fill="#f1f6f5" stroke="#17313b" stroke-width="1.8"/>
+<text x="197.0" y="239.85" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#17313b">Application startup</text>
+<rect x="44" y="280" width="306" height="55" rx="7" fill="#f1f6f5" stroke="#17313b" stroke-width="1.8"/>
+<text x="197.0" y="314.85" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#17313b">FreeRTOS scheduler</text>
+<rect x="44" y="355" width="306" height="112" rx="7" fill="#f1f6f5" stroke="#17313b" stroke-width="1.8"/>
+<text x="197.0" y="408.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#17313b">main_task</text>
+<text x="197.0" y="433.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#51656d">app_main() → initArduino()</text>
+<path d="M197 185 V205" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M197 260 V280" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M197 335 V355" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="425" y="130" width="285" height="67" rx="7" fill="#e2efef" stroke="#166d65" stroke-width="1.8"/>
+<text x="567.5" y="170.85" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#17313b">Task được tạo</text>
+<rect x="425" y="236" width="285" height="70" rx="7" fill="#e2efef" stroke="#166d65" stroke-width="1.8"/>
+<text x="567.5" y="268.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#17313b">setup()</text>
+<text x="567.5" y="293.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#51656d">Một lần</text>
+<rect x="425" y="348" width="285" height="70" rx="7" fill="#e2efef" stroke="#166d65" stroke-width="1.8"/>
+<text x="567.5" y="380.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#17313b">loop()</text>
+<text x="567.5" y="405.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#51656d">Lặp lại</text>
+<path d="M350 411 H386 V163 H425" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="386" y="395" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17313b"></text>
+<path d="M568 197 V236" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M568 306 V348" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M568 418 V464 H719 V330 H568 V348" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="568" y="489" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#51656d">Framework gọi lại loop()</text>
+</svg>

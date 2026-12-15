@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="432" viewBox="0 0 760 432" role="img">
+<title>Vòng đời chương trình Arduino</title>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9 Z" fill="#17313b"/></marker><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f1f3f3"/><path d="M0 0 V10" stroke="#aebbbc" stroke-width="2"/></pattern></defs>
+<rect width="760" height="432" fill="#fff"/>
+<text x="24" y="34" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#17313b">Vòng đời chương trình Arduino</text>
+<text x="24" y="61" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#51656d">Mỗi lần firmware bắt đầu chạy bình thường.</text>
+<rect x="167" y="85" width="426" height="53" rx="7" fill="#e9edee" stroke="#17313b" stroke-width="1.8"/>
+<text x="380.0" y="119.55" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#17313b">Power on / Reset</text>
+<rect x="167" y="162" width="426" height="53" rx="7" fill="#f1f6f5" stroke="#17313b" stroke-width="1.8"/>
+<text x="380.0" y="196.55" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#17313b">System initialization</text>
+<rect x="167" y="239" width="426" height="70" rx="7" fill="#e2efef" stroke="#166d65" stroke-width="1.8"/>
+<text x="380.0" y="271.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#17313b">setup()</text>
+<text x="380.0" y="296.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#51656d">Một lần</text>
+<rect x="167" y="331" width="426" height="70" rx="7" fill="#e2efef" stroke="#166d65" stroke-width="1.8"/>
+<text x="380.0" y="363.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#17313b">loop()</text>
+<text x="380.0" y="388.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#51656d">Lặp lại</text>
+<path d="M380 138 V162" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M380 215 V239" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M380 309 V331" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M593 366 H700 V321 H380 V331" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="645" y="311" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#51656d">Gọi lại</text>
+</svg>

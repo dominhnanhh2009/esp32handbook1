@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="352" viewBox="0 0 760 352" role="img">
+<title>delay() và scheduler</title>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9 Z" fill="#17313b"/></marker><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f1f3f3"/><path d="M0 0 V10" stroke="#aebbbc" stroke-width="2"/></pattern></defs>
+<rect width="760" height="352" fill="#fff"/>
+<text x="24" y="34" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#17313b">delay() và scheduler</text>
+<text x="24" y="61" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#51656d">Ví dụ trên một CPU core, không theo tỉ lệ thời gian.</text>
+<path d="M266 94 V291" fill="none" stroke="#84979b" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<path d="M460 94 V291" fill="none" stroke="#84979b" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<path d="M575 94 V291" fill="none" stroke="#84979b" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="24" y="157" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#17313b">loopTask</text>
+<text x="24" y="258" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#17313b">CPU</text>
+<rect x="151" y="118" width="114" height="63" rx="3" fill="#e2efef" stroke="#166d65" stroke-width="1.8"/>
+<text x="208.0" y="143" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#17313b">Running</text>
+<text x="208.0" y="166" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#17313b">Đang chạy</text>
+<rect x="267" y="118" width="192" height="63" rx="3" fill="url(#hatch)" stroke="#17313b" stroke-width="1.8"/>
+<text x="363.0" y="143" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#17313b">Blocked</text>
+<text x="363.0" y="166" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#17313b">Đang chờ</text>
+<rect x="461" y="118" width="113" height="63" rx="3" fill="#f5eddb" stroke="#89622a" stroke-width="1.8"/>
+<text x="517.5" y="143" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#17313b">Ready</text>
+<text x="517.5" y="166" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#17313b">Sẵn sàng</text>
+<rect x="576" y="118" width="159" height="63" rx="3" fill="#e2efef" stroke="#166d65" stroke-width="1.8"/>
+<text x="655.5" y="143" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#17313b">Running</text>
+<text x="655.5" y="166" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#17313b">Chạy tiếp</text>
+<rect x="151" y="219" width="114" height="63" rx="3" fill="#e2efef" stroke="#17313b" stroke-width="1.8"/>
+<text x="208.0" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#17313b">loopTask</text>
+<rect x="267" y="219" width="192" height="63" rx="3" fill="#e9edee" stroke="#17313b" stroke-width="1.8"/>
+<text x="363.0" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#17313b">Task khác / idle</text>
+<rect x="461" y="219" width="113" height="63" rx="3" fill="#e9edee" stroke="#17313b" stroke-width="1.8"/>
+<text x="517.5" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#17313b">Task khác</text>
+<rect x="576" y="219" width="159" height="63" rx="3" fill="#e2efef" stroke="#17313b" stroke-width="1.8"/>
+<text x="655.5" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#17313b">loopTask</text>
+<text x="266" y="94" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#51656d">delay()</text>
+<text x="460" y="94" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#51656d">Hết chờ</text>
+<text x="575" y="94" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#51656d">Được lập lịch</text>
+<path d="M150 315 H736" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="443" y="340" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#51656d">Thời gian →</text>
+</svg>

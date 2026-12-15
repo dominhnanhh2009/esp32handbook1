@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="308" viewBox="0 0 760 308" role="img">
+<title>State machine của bộ đếm ngược</title>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9 Z" fill="#17313b"/></marker><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f1f3f3"/><path d="M0 0 V10" stroke="#aebbbc" stroke-width="2"/></pattern></defs>
+<rect width="760" height="308" fill="#fff"/>
+<text x="24" y="34" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#17313b">State machine của bộ đếm ngược</text>
+<text x="24" y="61" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#51656d">Hai trạng thái, hai hướng chuyển đổi.</text>
+<rect x="35" y="131" width="235" height="91" rx="7" fill="#e9edee" stroke="#17313b" stroke-width="1.8"/>
+<text x="152.5" y="173.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#17313b">IDLE</text>
+<text x="152.5" y="198.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#51656d">Không đếm</text>
+<rect x="490" y="131" width="235" height="91" rx="7" fill="#e2efef" stroke="#166d65" stroke-width="1.8"/>
+<text x="607.5" y="173.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#17313b">RUNNING</text>
+<text x="607.5" y="198.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#51656d">Đang đếm</text>
+<path d="M270 151 H490" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="380" y="136" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#17313b">Start (s)</text>
+<path d="M490 203 H270" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="380" y="234" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#17313b">Cancel (x)</text>
+<text x="380" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#17313b">hoặc Timeout</text>
+<text x="35" y="106" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#51656d">Ban đầu</text>
+<path d="M110 113 V131" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+</svg>

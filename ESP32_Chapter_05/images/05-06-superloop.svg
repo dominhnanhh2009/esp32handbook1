@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" role="img">
+<title>Một vòng lặp, nhiều công việc</title>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9 Z" fill="#17313b"/></marker><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f1f3f3"/><path d="M0 0 V10" stroke="#aebbbc" stroke-width="2"/></pattern></defs>
+<rect width="760" height="470" fill="#fff"/>
+<text x="24" y="34" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#17313b">Một vòng lặp, nhiều công việc</text>
+<text x="24" y="61" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#51656d">Mỗi hàm hoàn thành một bước rồi trả quyền điều khiển.</text>
+<rect x="100" y="85" width="450" height="53" rx="7" fill="#e2efef" stroke="#166d65" stroke-width="1.8"/>
+<text x="325.0" y="119.2" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#17313b">serviceButtons()</text>
+<path d="M325 138 V158" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="100" y="158" width="450" height="53" rx="7" fill="#f1f6f5" stroke="#17313b" stroke-width="1.8"/>
+<text x="325.0" y="192.2" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#17313b">serviceSensors()</text>
+<path d="M325 211 V231" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="100" y="231" width="450" height="53" rx="7" fill="#f1f6f5" stroke="#17313b" stroke-width="1.8"/>
+<text x="325.0" y="265.2" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#17313b">serviceDisplay()</text>
+<path d="M325 284 V304" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="100" y="304" width="450" height="53" rx="7" fill="#f1f6f5" stroke="#17313b" stroke-width="1.8"/>
+<text x="325.0" y="338.2" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#17313b">serviceMotor()</text>
+<path d="M325 357 V377" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="100" y="377" width="450" height="53" rx="7" fill="#f1f6f5" stroke="#17313b" stroke-width="1.8"/>
+<text x="325.0" y="411.2" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#17313b">serviceCommunication()</text>
+<path d="M550 403 H687 V111 H550" fill="none" stroke="#17313b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="620" y="89" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#51656d">Lượt mới</text>
+<text x="325" y="456" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#51656d">Các hàm chạy lần lượt trong loop().</text>
+</svg>
