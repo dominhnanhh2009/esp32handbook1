@@ -36,7 +36,9 @@ Câu trả lời nằm ở cách mỗi loại bộ nhớ được chế tạo v�
 
 Flash là một loại **non-volatile memory** — bộ nhớ có khả năng giữ thông tin khi không được cấp điện. Trên các board ESP32 của cuốn sách, firmware được lưu trong SPI NOR Flash. Trong quá trình Upload ở Chương 03, dữ liệu firmware được ghi vào Flash. Sau đó, ESP32 có thể hoạt động độc lập với máy tính.
 
-<!-- PHOTO: 04-P01 — ảnh die Winbond W25Q64FW, chèn tại đây; xem sources.md. -->
+![Die của chip NOR Flash Winbond W25Q64FW](images/04-photo-flash-die.jpg)
+
+*Ảnh tư liệu — Bề mặt silicon của chip NOR Flash Winbond W25Q64FW sau khi mở vỏ. Ảnh minh họa, không xác định mã chip trên các board của sách. [Cole L, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Winbond_W25Q64FW_%2849728159473%29.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).*
 
 ### Tại sao không sử dụng Flash thay RAM?
 

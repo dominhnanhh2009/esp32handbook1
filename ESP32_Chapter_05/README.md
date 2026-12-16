@@ -8,12 +8,6 @@ Chép nguyên thư mục `ESP32_Chapter_05/` vào thư mục gốc repository, n
 - `editorial_notes.md`: ghi chú biên tập, không đưa vào sách in.
 - `fetch_photos.py`: tiện ích lấy hai ảnh gốc đã chọn và tự chèn vào Markdown.
 
-Hai ảnh tư liệu chưa tải được trong môi trường đóng gói. Để bổ sung từ máy có Internet, mở terminal trong thư mục `ESP32_Chapter_05` và chạy:
-
-```bash
-python fetch_photos.py
-```
-
-Trên Windows cũng có thể dùng `py -3 fetch_photos.py`. Nếu tải tự động thất bại, mở URL ảnh gốc trong `sources.md`, lưu JPEG theo đúng tên vào `images/` rồi chạy lại script. Script kiểm tra SHA-1 của tệp gốc trước khi chèn ảnh và giữ nguyên nội dung nếu tải thất bại. Sau khi chèn, ảnh và sơ đồ đều hiển thị offline.
+Hình 05.1 và 05.7 là hai ảnh JPEG gốc trong `images/`. Có thể đọc chương ngoại tuyến. Chạy `python fetch_photos.py` khi cần khôi phục ảnh bị thiếu hoặc đối chiếu SHA-1.
 
 Không cần sửa các chương trước, `platformio.ini`, đề cương hay style spec.

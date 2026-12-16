@@ -28,9 +28,9 @@ Ngày đối chiếu: 12/12/2026. Các hình SVG là sơ đồ minh họa đư�
 
 [12] Espressif Systems, *ESP32-S3-DevKitC-1 v1.1 User Guide*, đặc biệt Hardware Reference và Ordering Information. https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html
 
-## Ảnh tư liệu dự kiến nhúng
+## Ảnh tư liệu
 
-**Trạng thái:** các trang nguồn và giấy phép dưới đây đã được xác định, nhưng môi trường tạo gói không tải được file ảnh từ Wikimedia. Chưa có ảnh raster thật trong gói này. Các vị trí chèn được đánh dấu bằng comment HTML `PHOTO:` trong Markdown; 13 hình SVG đã có sẵn và hoạt động offline. Có thể chạy `fetch_photos.py` từ máy có Internet để thử tải bốn ảnh, xác nhận ảnh mở được và chèn đường dẫn tương đối kèm credit vào bản Markdown. Không cần script để đọc chương hiện tại.
+Bốn ảnh gốc từ Wikimedia Commons được lưu trong `images/` và nhúng bằng đường dẫn tương đối.
 
 | Vị trí | Ảnh / tác giả | Giấy phép | Trang nguồn |
 |---|---|---|---|

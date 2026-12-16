@@ -21,9 +21,9 @@ Vậy chương trình đầu tiên đến từ đâu?
 
 Câu trả lời nằm trong một chuỗi hoạt động đã được các kỹ sư thiết kế sẵn bên trong con chip và trên development board. Chuỗi hoạt động ấy bắt đầu từ một sự kiện rất đơn giản: điện áp xuất hiện trên đường cấp nguồn.
 
-![photo board](images/01-01-photo-board.svg)
+![ESP32-DevKitC V4 với module ESP32-WROOM-32E](images/01-01-devkitc-v4-photo.png)
 
-*Hình 01.1 — Development board ESP32 và các linh kiện hỗ trợ cấp nguồn, khởi động và nạp firmware (hình minh họa khái niệm, không dùng để tra pin hoặc vị trí linh kiện).* [4, 9]
+*Hình 01.1 — ESP32-DevKitC V4 với module ESP32-WROOM-32E và các linh kiện hỗ trợ cấp nguồn, khởi động và nạp firmware. Ảnh của [Espressif](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).* [9]
 
 Trước khi CPU có thể thực thi chương trình ứng dụng, một số công việc cần được thực hiện.
 
@@ -732,9 +732,9 @@ Chính các development board được thiết kế chuyên nghiệp cũng có t
 
 Trong tài liệu hướng dẫn ESP32-DevKitC V4, Espressif có một mục riêng dành cho linh kiện mang ký hiệu **C15**.
 
-<!-- PHOTO PENDING: ESP32-DevKitC V4, vị trí C15 (nguồn [9]). Xem ghi chú biên tập. -->
+![Vị trí C15 trên PCB ESP32-DevKitC V4](images/01-24-c15-location.png)
 
-<!-- Hình 01.24 (ảnh dự kiến): Vị trí linh kiện C15 trên PCB ESP32-DevKitC V4, được Espressif đánh dấu bằng màu vàng. [9] -->
+*Hình 01.24 — Vị trí C15 được tô vàng trên bản vẽ PCB của ESP32-DevKitC V4. Hình của [Espressif](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).* [9]
 
 Trên một số phiên bản board trước đây, linh kiện này có thể khiến ESP32 khởi động vào Download Mode ngoài ý muốn hoặc ảnh hưởng đến tín hiệu clock khi GPIO0 được sử dụng làm đầu ra clock.
 

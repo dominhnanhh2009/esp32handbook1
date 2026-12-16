@@ -9,7 +9,9 @@ Một chiếc máy in 3D có thể hoạt động liên tục trong hàng chục
 
 Ngay cả khi không có vật thể nào đang được in, bộ điều khiển vẫn phải hoạt động để chờ đợi những yêu cầu tiếp theo.
 
-<!-- PHOTO: 05-P01 -->
+![Máy in 3D Prusa i3 đang in một chiếc lọ](images/05-01-prusa-i3.jpg)
+
+*Hình 05.1 — Máy in 3D Prusa i3 thuộc dự án RepRap đang hoạt động, năm 2013. Ảnh: John Abella. [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). [Nguồn ảnh](https://commons.wikimedia.org/wiki/File:Prusa_i3_-_RepRap_3D_printer_printing.jpg).*
 
 Đây là một đặc điểm phổ biến của chương trình dành cho hệ thống nhúng: chương trình thường không được viết để hoàn thành một công việc rồi kết thúc, mà để duy trì hoạt động của một thiết bị.
 
@@ -448,7 +450,9 @@ Chúng ta sẽ lần lượt tìm hiểu chúng trong những phần tiếp theo
 
 ## 05.7. Chuyện thật — Bên trong firmware của một máy in 3D
 
-<!-- PHOTO: 05-P02 -->
+![Arduino Mega 2560 với board RAMPS 1.4](images/05-07-ramps-mega.jpg)
+
+*Hình 05.7 — Arduino Mega 2560 và RAMPS 1.4, một tổ hợp bo mạch điều khiển từng được sử dụng phổ biến trong cộng đồng máy in 3D RepRap. Ảnh: Adanzinho. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Nguồn ảnh](https://commons.wikimedia.org/wiki/File:RampsyArduinoMega.JPG).*
 
 Marlin là một firmware mã nguồn mở được phát triển cho máy in 3D. Nó điều khiển động cơ bước, bộ gia nhiệt, cảm biến, quạt, màn hình và nhiều thành phần khác của máy in.
 

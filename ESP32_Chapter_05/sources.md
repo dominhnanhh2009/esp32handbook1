@@ -14,9 +14,9 @@
 
 Nguồn nội bộ sách: Chương 02 (cấu hình board), Chương 03 mục 03.3 (chương trình Hello ESP32 có bộ đếm), đề cương Volume I (tham chiếu Chương 10, 13, 22).
 
-## Ảnh tư liệu đã xác minh, chờ tải tệp gốc
+## Ảnh tư liệu
 
-Đã xem cả hai ảnh và xác nhận thông tin giấy phép tại Wikimedia Commons. Tải vào môi trường đóng gói không thành công (lỗi DNS/tải), vì vậy tệp ZIP hiện không chứa hai JPEG. `chapter_05.md` có hai marker HTML không hiển thị, không có liên kết ảnh hỏng. `fetch_photos.py` tải đúng file gốc, kiểm tra SHA-1, tự chèn ảnh cục bộ và credit. Không chỉnh sửa ảnh gốc. Nếu tải thủ công, lưu đúng tên file đích và chạy lại script.
+Hai JPEG gốc từ Wikimedia Commons đã được lưu cục bộ, đối chiếu SHA-1 và nhúng vào chương cùng nguồn và giấy phép.
 
 ### 05-P01 — Prusa i3, 2013
 
@@ -26,7 +26,7 @@ Nguồn nội bộ sách: Chương 02 (cấu hình board), Chương 03 mục 03.
 - JPEG gốc: https://upload.wikimedia.org/wikipedia/commons/6/6c/Prusa_i3_-_RepRap_3D_printer_printing.jpg
 - Giấy phép CC BY 2.0: https://creativecommons.org/licenses/by/2.0/
 - Kích thước 2.448 × 3.264 px; SHA-1 `030844c68b2c895cb348572fe3376f7bfbe81a20`.
-- Tên lưu: `images/05-01-prusa-i3.jpg`. Chèn sau đoạn mở đầu thứ hai, marker `PHOTO: 05-P01`, Hình 05.1.
+- Tên lưu: `images/05-01-prusa-i3.jpg`. Chèn sau đoạn mở đầu thứ hai, Hình 05.1.
 
 ### 05-P02 — RAMPS 1.4 + Arduino Mega 2560
 
@@ -36,7 +36,7 @@ Nguồn nội bộ sách: Chương 02 (cấu hình board), Chương 03 mục 03.
 - JPEG gốc: https://upload.wikimedia.org/wikipedia/commons/7/78/RampsyArduinoMega.JPG
 - Giấy phép lựa chọn CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
 - Kích thước 800 × 600 px; SHA-1 `77632da3a0f4d250b6e77b951cfca833847b2f57`.
-- Tên lưu: `images/05-07-ramps-mega.jpg`. Chèn ngay đầu mục 05.7, marker `PHOTO: 05-P02`, Hình 05.7.
+- Tên lưu: `images/05-07-ramps-mega.jpg`. Chèn ngay đầu mục 05.7, Hình 05.7.
 
 ## Sơ đồ SVG
 

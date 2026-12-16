@@ -26,19 +26,12 @@
 
 - `images/04-photo-s3-supermini.jpg`: ảnh của tác giả, lấy từ `ESP32_Chapter_02/images/02-14-s3-mini.jpg` trong ZIP nguồn; thu nhỏ giữ nguyên tỉ lệ. Chèn ở mục 04.1, Hình 04.1. Không dùng ảnh AI làm ảnh phần cứng.
 
-## Ảnh tư liệu ngoài dự kiến bổ sung
+## Ảnh tư liệu bên ngoài
 
-**04-P01 — ảnh die chip NOR Flash Winbond W25Q64FW**. Đã xác định và xem ảnh nguồn, nhưng không tải được file ảnh vào môi trường tạo gói (lỗi DNS/tải). Không có liên kết ảnh hỏng trong Markdown; vị trí được đánh dấu bằng comment HTML `PHOTO: 04-P01` ngay sau đoạn mở đầu mục 04.2, trước tiêu đề “Tại sao không sử dụng Flash thay RAM?”. Đây là ảnh bối cảnh tùy chọn, không phải điều kiện để hiểu chương.
+**04-P01 — ảnh die chip NOR Flash Winbond W25Q64FW**. Ảnh minh họa ở đầu mục 04.2.
 
 - Tác giả: Cole L (Flickr), 29/03/2020; Wikimedia Commons, *Winbond W25Q64FW (49728159473).jpg*.
 - Trang ảnh: https://commons.wikimedia.org/wiki/File:Winbond_W25Q64FW_(49728159473).jpg
-- URL bản 960 px đã xem: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Winbond_W25Q64FW_%2849728159473%29.jpg/960px-Winbond_W25Q64FW_%2849728159473%29.jpg
+- Bản 1.920 px của Wikimedia Commons: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Winbond_W25Q64FW_%2849728159473%29.jpg/1920px-Winbond_W25Q64FW_%2849728159473%29.jpg
 - Giấy phép CC BY-SA 2.0: https://creativecommons.org/licenses/by-sa/2.0/ . Giữ credit và giấy phép cho ảnh, ghi rõ thay đổi nếu chỉnh sửa.
 - Tên lưu cục bộ: `images/04-photo-flash-die.jpg`.
-- Chèn thay comment HTML bằng đoạn sau khi đã tải và kiểm tra ảnh:
-
-```markdown
-![Ảnh die của chip NOR Flash Winbond W25Q64FW](images/04-photo-flash-die.jpg)
-
-*Ảnh tư liệu — Bề mặt silicon của chip Flash Winbond W25Q64FW sau khi mở package, quan sát dưới kính hiển vi. Ảnh: Cole L, Wikimedia Commons, CC BY-SA 2.0. Đây là chip minh họa, không xác định chip nhớ trên các board của sách.*
-```

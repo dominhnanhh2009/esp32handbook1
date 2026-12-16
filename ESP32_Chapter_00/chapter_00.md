@@ -9,7 +9,9 @@ Tháng 8 năm 2014, trang Hackaday đăng một bài viết giới thiệu một
 
 Con chip trên module ấy mang tên **ESP8266**. [1]
 
-<!-- PHOTO: ESP-01 -->
+![Module ESP-01 sử dụng ESP8266](images/esp01.jpg)
+
+*Ảnh: SparkFun Electronics, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Module ESP-01 dùng chip ESP8266. [Nguồn ảnh](https://commons.wikimedia.org/wiki/File:ESP-01.jpg).*
 
 Ở thời điểm đó, một cách sử dụng ESP8266 khá phổ biến là biến nó thành thiết bị giao tiếp mạng cho một vi điều khiển khác. Vi điều khiển chính có thể gửi lệnh qua UART, yêu cầu ESP8266 kết nối Wi-Fi, mở kết nối mạng hoặc truyền dữ liệu.
 
@@ -33,7 +35,9 @@ Một thiết bị có thể đọc cảm biến, tạo tín hiệu điều khi�
 
 ## 00.2. Bên trong ESP32 có gì?
 
-<!-- PHOTO: ESP32-Dieshot -->
+![Die silicon ESP32](images/esp32-dieshot.jpg)
+
+*Ảnh: Mikhail Svarichevsky (Zeptobars), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Die ESP32, 2017. [Nguồn ảnh](https://commons.wikimedia.org/wiki/File:ESP32-Dieshot.jpg).*
 
 Khi loại bỏ lớp vỏ đóng gói màu đen của một chip ESP32, phần còn lại là die silicon với kích thước chỉ khoảng 2,96 × 2,85 mm, theo ảnh vi điện tử được Zeptobars công bố năm 2017. [4]
 
@@ -194,7 +198,9 @@ ESP32-WROOM-32E là một ví dụ về module sử dụng chip ESP32.
 
 Thay vì yêu cầu người thiết kế tự xử lý toàn bộ những vấn đề liên quan đến bộ nhớ và mạch RF, module đã tích hợp nhiều thành phần đó lên một PCB nhỏ.
 
-<!-- PHOTO: ESP-WROOM-32 -->
+![Module ESP-WROOM-32 có lớp che chắn RF](images/esp-wroom32.jpg)
+
+*Ảnh: Ubahnverleih, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Module ESP-WROOM-32 với nắp chắn RF. [Nguồn ảnh](https://commons.wikimedia.org/wiki/File:ESP32_Espressif_ESP-WROOM-32_Shielded.jpg).*
 
 ![Bên trong module ESP32 WROOM](images/00-07-module-blocks.svg)
 
@@ -212,7 +218,9 @@ Tuy nhiên, đối với người đang học lập trình hoặc thử nghiệm
 
 Development board bổ sung các thành phần giúp người dùng cấp nguồn, nạp firmware và kết nối với linh kiện bên ngoài dễ dàng hơn.
 
-<!-- PHOTO: ESP32-Dev-Board -->
+![Development board ESP32 Classic](images/esp32-devboard.jpg)
+
+*Ảnh: Ubahnverleih, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Development board dùng module ESP-WROOM-32. [Nguồn ảnh](https://commons.wikimedia.org/wiki/File:ESP32_Espressif_ESP-WROOM-32_Dev_Board.jpg).*
 
 Một development board điển hình có thể bao gồm:
 
