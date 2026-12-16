@@ -1,7 +1,11 @@
-# ESP32 Handbook — Book Style Specification v1.5
+# ESP32 Handbook — Book Style Specification v1.6
 
 **Trạng thái:** Bản đặc tả phong cách dựa trên mô tả trực tiếp của tác giả, cập nhật sau khi tác giả đọc thử và đánh giá tích cực chương GPIO Digital. Phiên bản v1.3 bổ sung chính sách cảnh báo và disclaimer sau khi duyệt Chương 02 (13/12/2026). Phiên bản v1.4 xác định kiến thức đầu vào của độc giả và nguyên tắc giới hạn phạm vi, độ dài chương (14/12/2026). Phiên bản v1.5 chốt phạm vi ba API của Chương 06, phân biệt nội dung đã dạy với nội dung dẫn sang chương sau và quy định cách đặt cảnh báo trước thao tác có thể làm hỏng phần cứng (16/12/2026). Dùng làm chuẩn cho AI biên soạn và tiếp tục hiệu chỉnh qua từng chương.
-**Đối tượng sử dụng:** Codex/AI biên soạn, AI phản biện, tác giả/tổng biên tập.  
+
+**Phiên bản v1.6 (16/12/2026)** bổ sung nguyên tắc chắt lọc kiến thức, giảm tải cho trí nhớ làm việc và viết code có thể dùng ngay. Bản này làm rõ vai trò của SVG, thí nghiệm, hành vi thực thi của API, giới hạn kỹ thuật và cách bàn giao chương.
+
+**Đối tượng sử dụng:** Codex/AI biên soạn, AI phản biện, tác giả/tổng biên tập.
+
 **Ngôn ngữ sách:** Tiếng Việt tự nhiên, giữ thuật ngữ tiếng Anh cần thiết và tên API nguyên bản.
 
 ## 1. Tinh thần cuốn sách
@@ -14,6 +18,10 @@ Sách phục vụ người đọc bản in, không phục vụ quy trình nội 
 
 **Simple API, deep understanding.** Không đánh giá độ sâu của một chương bằng số lượng API, độ phức tạp của code hay mức độ tiếp cận phần cứng cấp thấp. Một chương chỉ sử dụng vài API vẫn có thể có chiều sâu lớn nếu giúp người đọc hiểu bản chất công nghệ, khám phá những cách kết hợp API và tự thiết kế ứng dụng mới. Chiều sâu đến từ cơ chế, cách sử dụng, thiết kế hệ thống và các tình huống thực tế, không phải từ việc liệt kê thêm hàm.
 
+**Chắt lọc kiến thức (distillation).** Tác giả có thể phải đọc hàng trăm trang datasheet, tài liệu API và mã nguồn framework để viết vài đoạn văn, một hình minh họa và năm dòng code. **Chi phí nghiên cứu thuộc về tác giả.** Người đọc cần tìm được điều mình muốn biết và dùng được kết quả ấy.
+
+Chỉ đưa một cơ chế phần cứng, chi tiết triển khai nội bộ, công thức hay thuật ngữ mới vào chương khi nó giúp người đọc dự đoán hành vi, đưa ra quyết định kỹ thuật, giải quyết vấn đề hoặc sử dụng thiết bị tốt hơn. Một kiến thức đúng về mặt kỹ thuật vẫn có thể nằm ngoài nhu cầu của cuốn sách. Khi rút gọn, giữ lại các điều kiện quyết định kết quả và những giới hạn cần biết để áp dụng đúng.
+
 ### 1.1. Đối tượng độc giả và phạm vi giải thích
 
 Cuốn sách hướng đến người đọc đã có nền tảng lập trình C++, nhưng không nhất thiết đã biết Arduino API, ESP32, hệ thống nhúng, vi điều khiển hoặc điện tử. Giả định người đọc có khả năng sử dụng IDE và terminal ở mức thông thường.
@@ -22,6 +30,17 @@ Cuốn sách hướng đến người đọc đã có nền tảng lập trình 
 - Hướng dẫn cài đặt và thao tác với công cụ phát triển ở mức ngắn gọn, thực dụng. Chỉ đi sâu khi có đặc thù của ESP32, PlatformIO, framework, board hoặc quy trình phát triển firmware mà người đọc cần biết. Phân biệt lỗi đặc thù của môi trường phát triển và phần cứng với lỗi lập trình C++ phổ thông.
 - Dành chiều sâu cho cơ chế phần cứng, kiến trúc hệ thống, API, đặc thù firmware, kỹ thuật thiết kế và ứng dụng thực tế trên ESP32. Không giả định người đọc đã biết những kiến thức này chỉ vì họ đã biết C++.
 - Không đặt độ dài, số trang hoặc số mục tối thiểu cho một chương. Một chương hướng dẫn thao tác có thể rất ngắn nếu đã đủ để người đọc thực hiện được; không kéo dài nội dung chỉ để đạt độ dài tương đương các chương chuyên sâu hoặc để hoàn thành mạch kể chuyện ở mục 3. Nếu kiến thức đã được giải thích đầy đủ ở chương khác, ưu tiên tham chiếu đúng mục và chỉ bổ sung phần mới, đồng thời giữ đủ thông tin cần thiết để thực hiện ví dụ và tra cứu theo tinh thần mục 1.
+
+### 1.2. Tải nhận thức (cognitive load) và trí nhớ làm việc (working memory)
+
+Người đọc có thể giỏi C++ mà vẫn mất dấu mạch giải thích khi phải nhớ cùng lúc nhiều khái niệm, con số hoặc trạng thái. Từng đoạn riêng lẻ có thể dễ hiểu trong khi cả mục lại khó theo dõi.
+
+- Trả lời câu hỏi đang đặt ra trước khi chuyển sang vấn đề mới. Giới thiệu thuật ngữ khi cần dùng và giải thích nó trước khi lấy làm tiền đề cho phần tiếp theo.
+- Giữ nhất quán tên biến, ký hiệu, đơn vị, chiều tín hiệu và cách gọi giữa lời văn, hình vẽ và code.
+- Khi giải thích nhiều khía cạnh của cùng một vấn đề, ưu tiên theo sát một ví dụ. Lúc so sánh, cố gắng chỉ thay đổi một yếu tố mỗi lần và chỉ rõ điều gì giữ nguyên.
+- Đặt những thông tin cần đối chiếu cạnh nhau trong hình, bảng hoặc code. Nếu phải theo dõi nhiều sự kiện, hãy cho thấy diễn tiến để người đọc khỏi phải mô phỏng cả hệ thống trong đầu.
+
+Khi một mục khó hiểu, hãy lần ngược về chỗ đầu tiên người đọc phải tự đoán. Nếu phần sau dựa vào một giả định còn mơ hồ, sửa ngay nơi giả định ấy xuất hiện.
 
 ## 2. Hình thức và trải nghiệm đọc
 
@@ -34,16 +53,28 @@ Cuốn sách hướng đến người đọc đã có nền tảng lập trình 
 
 ## 3. Mạch kể chuyện kỹ thuật
 
+Sau mỗi phần giải thích, người đọc cần có đủ dữ kiện để dự đoán điều gì sẽ xảy ra trong một tình huống cụ thể. Nêu phần cứng, cấu hình và điều kiện có ảnh hưởng, thao tác được thực hiện, kết quả quan sát được và nguyên nhân. Chỉ ra khi nào kết luận còn đúng và nó giúp người đọc quyết định điều gì. Chọn những yếu tố có liên quan đến tình huống đang xét.
+
+Mỗi lời khuyên kỹ thuật cần có lý do đủ để người đọc tự đánh giá. Chẳng hạn, câu “nên chừa khoảng dự phòng khi chọn thang đo” còn thiếu đại lượng có thể thay đổi, nguyên nhân thay đổi và hậu quả nếu hết khoảng dự phòng. Xem mục 7.6.
+
 Một chương thường đi theo tiến trình dưới đây. Đây là **mạch tư duy**, không phải template cứng bắt buộc tất cả chương có cùng số mục, độ dài hoặc tiêu đề.
 
 1. **Mở bằng bối cảnh và nhu cầu.** Bài toán xuất hiện vì sao? Trước đó làm thế nào? Giải pháp đang giới thiệu mang lại điều gì? Nếu phù hợp, dùng bối cảnh lịch sử, ảnh tư liệu hoặc minh họa retro phong cách công nghệ thế kỷ XX. Lịch sử không bắt buộc ở mọi chương.
 2. **Dẫn đến ý tưởng cốt lõi.** Trình bày cơ chế tối thiểu cần biết, mô hình hệ thống và từ khóa quan trọng; so sánh với lựa chọn liên quan khi hữu ích. Đưa hình vào ngay vị trí cần hình. Không mở rộng thành giáo trình độc lập về giao thức hoặc vi điện tử nếu không phục vụ ESP32.
 3. **Chuyển sang phần cứng thực tế.** Sơ đồ nối dây, vai trò chân, cấu hình phổ biến theo dòng chip và board, các giới hạn thật sự cần chú ý. Dẫn người đọc đến pin map và phần cấu hình phù hợp trong sách. Đề xuất lựa chọn mặc định phổ biến trong tài liệu và cộng đồng cho từng board.
-4. **Ánh xạ cơ chế sang API.** Giới thiệu các hàm đúng lúc câu chuyện kỹ thuật cần chúng. Nêu đối tượng, thư viện/header, chữ ký hoặc tham số có ích, giá trị trả về, trạng thái và luồng gọi. Giải thích mối liên hệ với hoạt động phần cứng thực tế, không gán một hàm cho một tín hiệu bus nếu không đúng.
-5. **Ví dụ tối thiểu nhưng sử dụng được.** Trước code nói rõ thiết lập và mục tiêu. Trong code có comment phân đoạn để người đọc nhận ra phần setup, gửi/nhận, xử lý lỗi, v.v. Sau code nói rõ kết quả mong đợi và vì sao. Khi cần hai ESP32 thì in chương trình của cả hai, kèm cấu hình và sơ đồ đủ để thực hiện.
+4. **Ánh xạ cơ chế sang API.** Giới thiệu các hàm đúng lúc câu chuyện kỹ thuật cần chúng. Nêu đối tượng, thư viện/header, chữ ký hoặc tham số có ích, giá trị trả về, trạng thái, luồng gọi và hành vi thực thi theo mục 7.5. Giải thích mối liên hệ với hoạt động phần cứng thực tế, không gán một hàm cho một tín hiệu bus nếu không đúng.
+5. **Ví dụ tối thiểu nhưng sử dụng được.** Trước code nói rõ thiết lập và mục tiêu. Với chương trình có nhiều bước, dùng tên hàm và chú thích để phân biệt khởi tạo, gửi/nhận và xử lý lỗi. Chọn dạng code phù hợp theo mục 7.4. Sau code nói rõ kết quả mong đợi và vì sao. Khi cần hai ESP32 thì in chương trình của cả hai, kèm cấu hình và sơ đồ đủ để thực hiện.
 6. **Ví dụ có ý nghĩa hơn.** Có thể dựng một module giả tưởng với giao diện và đặc tả rõ ràng, rồi triển khai một phần của module trên ESP32 để người đọc hiểu thiết bị thật hoạt động ở cấp giao thức. Sau đó cho ESP32 điều khiển module bằng các hàm đã học. Chỉ ra hành vi khi dữ liệu hợp lệ, sai định dạng, sai địa chỉ, lỗi giao tiếp hoặc các edge case có ý nghĩa. Phân biệt rõ mô hình giả tưởng với thiết bị có thật.
 7. **Chốt kiến thức.** Tổng kết ngắn các khái niệm, keyword, hàm, thứ tự thao tác và lỗi thiết yếu để tra cứu nhanh. Phần tra cứu nhanh chỉ liệt kê những thao tác và API đã được giải thích đủ để người đọc tự dùng. Khái niệm chỉ được nhắc để dẫn sang chương sau không đưa vào bảng API hoặc danh sách từ khóa đã học. Không kể lại toàn bộ chương.
 8. **Mở rộng và liên hệ.** Nếu có giá trị, nêu biến thể nâng cao, tiêu chuẩn kế tiếp hoặc những ứng dụng có thật. Khuyến khích tìm trên mạng một ứng dụng hoặc câu chuyện kỹ thuật có thật, ưu tiên thiết bị hay sản phẩm cụ thể của một hãng. Dùng nó để khép lại mạch kể chuyện một cách tự nhiên. Không bắt buộc phần mở rộng hoặc mục chuyện bên lề ở mọi chương.
+
+### 3.1. Hình minh họa, đoạn code và thí nghiệm
+
+Người đọc cần hiểu được nội dung cốt lõi ngay cả khi chỉ có cuốn sách trong tay. Tác giả giải thích kết quả ngay trên trang sách. Đừng để người đọc phải lắp mạch, chạy thử rồi tự tìm ra điều mà phần giải thích còn bỏ ngỏ.
+
+- **Hình minh họa** giúp người đọc nhìn thấy hiện tượng. Dùng sơ đồ, đồ thị hoặc bảng so sánh khi chúng đã đủ để giải thích điều xảy ra.
+- **Đoạn code (snippet)** cho người đọc biết cách thực hiện thao tác. Đặt code tương ứng gần hình hoặc kết quả để người đọc có thể dùng lại.
+- **Thí nghiệm** cho người đọc trực tiếp quan sát, khám phá hoặc kiểm chứng. Giữ thí nghiệm khi trải nghiệm ấy mang lại hiểu biết đáng kể, chẳng hạn sự khác nhau giữa các linh kiện thực tế. Không đặt chỉ tiêu số lượng thí nghiệm cho một chương.
 
 ## 4. Giọng văn và hài hước
 
@@ -63,6 +94,14 @@ Hình không chỉ để minh họa mà còn tạo không khí (vibe). Không co
 - **Kiểm định:** không để AI vẽ sai chân, nối sai dây, đặt sai hướng tín hiệu hoặc bịa hình sản phẩm. Sơ đồ kỹ thuật phải được kiểm tra riêng với ảnh tạo vibe. Kiểm tra khả năng đọc khi in, kể cả khi in trắng đen.
 - Không buộc mỗi chương phải có cùng số lượng hoặc loại hình. Chọn hình theo ý nghĩa của nội dung.
 - Lưu hình ảnh và sơ đồ được sử dụng trong bản thảo dưới dạng tài nguyên cục bộ, ưu tiên SVG cho sơ đồ kỹ thuật và PNG/JPEG cho ảnh raster khi phù hợp. Markdown tham chiếu ảnh bằng đường dẫn tương đối; tài nguyên phải đi cùng bản thảo để có thể xem và dựng sách không cần Internet. Không dùng URL ảnh bên ngoài làm điều kiện để hiển thị nội dung cốt lõi. Phân biệt hình đã dựng với vị trí dự kiến chèn hình; không coi một chú thích hình là hình đã hoàn thành.
+
+### 5.1. Dùng hình để giải thích kỹ thuật
+
+Ưu tiên SVG tự dựng khi người đọc cần đối chiếu nhiều đại lượng hoặc theo dõi diễn tiến theo thời gian. Có thể dùng hình để chỉ ra quan hệ giữa điện áp, mã số và kết quả API, các vùng hoạt động và giới hạn, sự khác nhau giữa các cấu hình, đường đi của dữ liệu, thời điểm hàm trả về, callback hoặc các bước chuyển trạng thái.
+
+Nếu nhiều trường hợp dễ lẫn, hãy dùng một chuỗi hình đơn giản. Giữ cùng bố cục, hệ tọa độ và quy ước ký hiệu khi có thể. Làm nổi bật yếu tố thay đổi. Nếu chính thang đo thay đổi, ghi rõ đơn vị và các mốc trên từng hình. Các hình giống nhau về bố cục vẫn có giá trị khi chúng giúp người đọc nhận ra khác biệt.
+
+Đặt lệnh hoặc cấu hình tạo ra kết quả gần hình tương ứng. Người đọc phải xác định được hình nào ứng với trường hợp nào, kể cả khi hai trường hợp cho cùng một giá trị. Với hình thời gian, có thể vẽ luồng chương trình và hoạt động của ngoại vi trên hai hàng cùng trục để thấy lúc nào mỗi bên chờ hoặc tiếp tục làm việc.
 
 ## 6. Mẫu định hướng (golden outline): chương I²C
 
@@ -164,10 +203,73 @@ Nokia là gợi ý tìm kiếm của tác giả, không phải giới hạn về
 - Nếu thao tác có thể làm hỏng phần cứng, đặt cảnh báo thành khối riêng có tiêu đề nổi bật **trước** bước thao tác hoặc sơ đồ mà người đọc có thể làm theo. Nêu cụ thể việc cần tránh, hậu quả và cách làm đúng. Cảnh báo phải nhận ra được cả khi in trắng đen. Chẳng hạn, trước khi nối hai ESP32, nhắc người đọc nạp đúng chương trình cho từng board và kiểm tra mỗi đường chỉ có một đầu ra push-pull.
 - Với lưu ý thông thường, ưu tiên lồng vào mạch giải thích. Khi tham chiếu sang chương khác, vẫn giữ chỉ dẫn thiết yếu ngay tại bước thực hành.
 
+### 7.4. Tiêu chuẩn chất lượng code
+
+#### 7.4.1. Dùng được ngay
+
+Trong điều kiện phần cứng và môi trường đã công bố, người đọc phải có thể chép hoặc gõ lại code để dùng ngay cho mục đích đã nêu. Với thao tác phổ biến, phần lớn thời gian nên dành cho việc nhập code và chỉnh các tham số đã được chỉ rõ. Nếu người đọc phải lần ngược thuật toán, tự tìm phần khai báo còn thiếu hoặc tổ chức lại chương trình mới dùng được, ví dụ chưa đạt.
+
+#### 7.4.2. Phân biệt mục đích của từng đoạn code
+
+| Dạng code | Người đọc có thể làm gì? |
+|---|---|
+| API snippet | Gọi một API hoặc thực hiện một thao tác cụ thể trong ngữ cảnh đã nêu. |
+| Reusable snippet | Chép một đoạn code hoặc một hàm vào ứng dụng và dùng qua giao diện đã chỉ rõ. |
+| Complete example | Chép chương trình hoàn chỉnh, build và chạy độc lập với cấu hình và phần cứng đã nêu. |
+| Counterexample | Nhận ra lỗi hoặc hạn chế của một cách làm. Báo trước đoạn code rằng đây là cách làm có vấn đề, sau đó giải thích hậu quả và cách xử lý. |
+| Pseudocode | Theo dõi thuật toán khi phần triển khai nằm ngoài phạm vi chương. Ghi rõ đây là mã giả. |
+
+Cho biết đoạn code đặt ở đâu, cần khai báo hoặc khởi tạo gì, nhận đầu vào nào và dùng kết quả ra sao. Với đoạn chèn vào một ví dụ, chỉ rõ vị trí chèn, phần cần thay thế và các điều kiện giữ nguyên. Không bắt buộc mọi snippet phải có cả `setup()` và `loop()`. Có thể thể hiện mục đích bằng câu dẫn tự nhiên.
+
+#### 7.4.3. Dễ đọc, dễ chỉnh sửa
+
+- Mỗi hàm nên có một nhiệm vụ rõ ràng. Đặt tên theo ý nghĩa sử dụng. Gom các tham số người đọc thường thay đổi vào chỗ dễ tìm.
+- Ưu tiên luồng điều khiển trực tiếp. Tách các công việc độc lập thành hàm hoặc đoạn có ý nghĩa. Đặt tên cho các hằng số cần giải thích. Hạn chế điều kiện nhiều tầng và phép phủ định lồng nhau.
+- Chỉ thêm lớp trừu tượng khi nó giúp người dùng bớt việc phải hiểu hoặc phải làm. Khi một thuật toán phức tạp chỉ hỗ trợ chủ đề chính, đóng gói nó sau một giao diện đơn giản và cung cấp đủ phần triển khai. Khi chính thuật toán là chủ đề cần học, giải thích bằng hình, diễn tiến từng bước và code tương ứng.
+- Giữ code gọn nhưng vẫn bảo đảm tính đúng đắn, xử lý lỗi cần thiết và an toàn phần cứng. Số dòng không phải thước đo chất lượng code.
+
+#### 7.4.4. Những chỗ người đọc dễ mất dấu
+
+| Tình huống | Thông tin cần làm rõ |
+|---|---|
+| Chỉ số và lỗi lệch một đơn vị (off-by-one) | Điểm bắt đầu, điểm kết thúc, có tính điểm cuối hay không và số phần tử. |
+| Công thức | Tên và đơn vị của từng đại lượng. Tách phép tính dài thành các bước có ý nghĩa. |
+| Máy trạng thái (state machine) | Trạng thái ban đầu, sự kiện, điều kiện chuyển và hành động tương ứng. |
+| Nhiều biến trạng thái | Giảm số tổ hợp phải theo dõi. Tránh để người đọc tự suy luận tổ hợp nào hợp lệ. |
+| Thời gian | Mốc bắt đầu, thời gian chờ, đơn vị, điều kiện hoàn thành và cách xử lý khi quá hạn. |
+| Callback | Ai gọi, khi nào, trong ngữ cảnh nào và phần việc nào được thực hiện ở đâu. |
+| Bộ đệm | Dung lượng, đơn vị, số phần tử hợp lệ, quyền sở hữu và thời gian dữ liệu còn dùng được. |
+| Nhiều board | Tách lựa chọn chân và cấu hình phần cứng khỏi logic chính khi có thể. |
+
+### 7.5. Hành vi thực thi của API
+
+Với API liên quan đến thời gian, ngoại vi, giao tiếp hoặc xử lý dữ liệu, giải thích các hành vi ảnh hưởng đến chương trình. Câu hỏi chính là **khi chương trình chạy đến dòng tiếp theo, công việc nào đã xong và công việc nào vẫn đang diễn ra?**
+
+- Phân biệt lúc gọi hàm, lúc hàm trả về và lúc công việc hoàn tất. Nêu rõ lời gọi nào có thể chặn luồng gọi (blocking), lời gọi nào trả về để chương trình tiếp tục (non-blocking) và điều kiện làm thay đổi hành vi đó. Xét riêng từng thao tác khởi động, đọc và dừng khi chúng có hành vi khác nhau.
+- Giải thích giá trị trả về biểu thị dữ liệu hay trạng thái. Làm rõ dữ liệu được thu từ trước hay lấy theo yêu cầu, điều gì xảy ra khi chưa có dữ liệu và khi nào kết quả hợp lệ.
+- Nếu có timeout, nêu đơn vị, mốc tính, ý nghĩa của giá trị đặc biệt như 0 và cách nhận biết quá hạn. Chỉ ra khi nào cần gọi lại, khi nào có callback và khi nào có thể dùng lại hoặc giải phóng tài nguyên.
+
+Không suy luận hành vi từ tên API. Đối chiếu tài liệu và khi cần, kiểm tra mã nguồn đúng phiên bản đã khóa. Chỉ trình bày các chi tiết giúp người đọc sử dụng API đúng.
+
+### 7.6. Diễn giải thông số và giới hạn kỹ thuật
+
+Mỗi con số dùng để quyết định cách mắc mạch hoặc cấu hình phải đi cùng đại lượng, đơn vị, điều kiện áp dụng và ý nghĩa của giới hạn. Nêu điều gì xảy ra dưới cận dưới và trên cận trên khi hai trường hợp có ý nghĩa khác nhau.
+
+Phân biệt các loại giới hạn liên quan đến tình huống đang xét.
+
+- **Phần cứng** — giới hạn an toàn điện và điều kiện vận hành khuyến nghị.
+- **Ngoại vi** — vùng có thể hoạt động và vùng được bảo đảm một thông số cụ thể, chẳng hạn độ chính xác.
+- **Phần mềm** — miền biểu diễn của kiểu dữ liệu, phạm vi tham số và giới hạn do framework hoặc API đặt ra.
+
+Ví dụ, khi công bố vùng đo ADC, hãy chỉ rõ lúc nào kết quả có thể bão hòa hoặc mất độ chính xác. Giải thích riêng giới hạn điện của chân để người đọc biết khi nào có nguy cơ hư hỏng. Đặt cảnh báo theo mục 7.3. Không suy ra giới hạn an toàn của chân từ bảng vùng đo.
+
+Khi khuyên chừa khoảng dự phòng, nêu nguồn gây biến thiên hoặc sai lệch trong mạch đang xét, ảnh hưởng đến kết quả và hậu quả nếu thiếu khoảng dự phòng. Nếu đề xuất một con số cụ thể, cho biết căn cứ chọn nó.
+
 ## 8. Quy trình cộng tác với AI
 
 - Tác giả là người quyết định phong cách và phê duyệt từng chương. AI không tự suy ra đã được phép viết hoặc viết lại toàn bộ tập sách.
-- Chốt kiến trúc phần/chương và phạm vi trước; biên soạn một chương tại một thời điểm. Cung cấp bản chương và ảnh trang in mẫu để tác giả đọc thật.
+- Chốt kiến trúc và phạm vi trước khi biên soạn từng chương. Mặc định bàn giao theo cấu trúc của Volume I, gồm bản thảo Markdown, thư mục `images/`, nguồn đối chiếu `sources.md` và ghi chú biên tập `editorial_notes.md`.
+- Dàn trang, dựng PDF, tạo ảnh trang in mẫu và kiểm tra bản in ở giai đoạn xuất bản hoặc khi tác giả yêu cầu. Các tiêu chí trình bày ở mục 2 vẫn định hướng cách viết và dựng hình từ bản thảo.
 - Tách việc viết, kiểm tra kỹ thuật và kiểm tra bản in; sửa lỗi có chủ đích, không thay đổi tự phát phần đã duyệt. Nếu có vấn đề liên chương, báo cáo và xin quyết định trước khi đổi phần đã khóa.
 - Duy trì golden examples, rejected examples và decision log. Phản hồi của tác giả trên đoạn văn hoặc trang thực tế quan trọng hơn mô tả chung chung; dùng chúng để hiệu chỉnh bản đặc tả.
 - Không biến toàn bộ tài liệu thành các checklist, khuôn chương cứng hoặc danh sách API vì thuận tiện cho AI. Các tiêu chuẩn là phương tiện giữ chất lượng, không phải nội dung độc giả phải đọc.
@@ -182,8 +284,22 @@ Giữ trọng tâm ở từng đường tín hiệu giữa hai thiết bị. Ch�
 
 Giữ chất lượng mạch kể, chiều sâu và khả năng tra cứu, nhưng không sao chép cấu trúc chương GPIO một cách máy móc sang chương khác. Không bắt buộc mọi chương phải có module giả tưởng, state machine, cùng số mục hoặc cùng số lượng hình. Khi dùng chương mẫu, áp dụng quy định không lặp lại `platformio.ini` ở mục 7.2.
 
+### 8.2. Đánh giá từng khía cạnh độc lập
+
+Ghi rõ chương mẫu được tác giả đánh giá cao ở điểm nào. Việc duyệt giọng văn hoặc chiều sâu của một chương không mặc nhiên xác nhận chất lượng code, hình minh họa, độ chính xác kỹ thuật hay khả năng tra cứu. Đánh giá riêng từng khía cạnh theo spec hiện hành, kể cả khi tham chiếu chương GPIO Digital ở mục 8.1.
+
 ## 9. Câu hỏi kiểm tra trước khi bàn giao chương
 
+Dùng các câu hỏi này khi biên soạn và phản biện. Chọn những câu phù hợp với chương và giai đoạn bàn giao. Không đưa bảng kiểm vào nội dung dành cho độc giả.
+
+- Có chi tiết nào được giữ lại chỉ vì tác giả đã tìm hiểu được nó? Nếu bỏ đi, người đọc còn đủ căn cứ để hiểu và quyết định đúng không?
+- Người đọc có thể hiểu nội dung cốt lõi khi không có máy tính, phần cứng hoặc dụng cụ đo bên cạnh không?
+- Đoạn nào buộc người đọc nhớ quá nhiều dữ kiện cùng lúc? Có khái niệm nào đã được dùng làm tiền đề trước khi được giải thích không?
+- Một hình hoặc một chuỗi SVG có giúp người đọc nhìn ra điều mà đoạn văn dài đang cố diễn tả không?
+- Với phần cứng, cấu hình và code đã cho, người đọc có dự đoán được kết quả và phân biệt được các trường hợp dễ nhầm không?
+- Khi mở thẳng đến một snippet, người đọc có biết chép vào đâu, cần gì để chạy, chỉnh tham số nào và dùng kết quả ra sao mà không phải tự phân tích ngược code không?
+- Với mỗi lời gọi có thể phải chờ, người đọc có biết lúc nào hàm trả về, luồng nào bị chặn và công việc nào còn tiếp diễn không?
+- Các giới hạn kỹ thuật có được phân biệt rõ không? Lời khuyên về khoảng dự phòng đã có căn cứ chưa?
 - Người đọc có hiểu tại sao cần chủ đề này trước khi gặp hàng loạt hàm không?
 - Mạch giải thích có tự nhiên, đúng bản chất và đủ sâu cho nhu cầu ESP32 không?
 - Hình ảnh vừa hữu ích vừa tạo bản sắc, có đúng kỹ thuật và đọc được khi in không?
