@@ -4,6 +4,8 @@
 
 **Phiên bản v1.6 (16/12/2026)** bổ sung nguyên tắc chắt lọc kiến thức, giảm tải cho trí nhớ làm việc và viết code có thể dùng ngay. Bản này làm rõ vai trò của SVG, thí nghiệm, hành vi thực thi của API, giới hạn kỹ thuật và cách bàn giao chương.
 
+**Cập nhật 17/12/2026.** Từ Chương 08, mặc định không compile hoặc build thử code khi biên soạn và bàn giao chương. Xem mục 7.3 và mục 8.
+
 **Đối tượng sử dụng:** Codex/AI biên soạn, AI phản biện, tác giả/tổng biên tập.
 
 **Ngôn ngữ sách:** Tiếng Việt tự nhiên, giữ thuật ngữ tiếng Anh cần thiết và tên API nguyên bản.
@@ -195,8 +197,8 @@ Nokia là gợi ý tìm kiếm của tác giả, không phải giới hạn về
 
 **Sách là handbook kỹ thuật dành cho người đọc bản in, không phải báo cáo kiểm định hay nhật ký làm việc của AI.** Mọi cảnh báo, lưu ý hoặc điều kiện kèm theo phải có giá trị kiến thức hoặc giúp người đọc đưa ra quyết định kỹ thuật đúng.
 
-- Không chèn vào bản sách các thông báo về trạng thái kiểm thử hoặc biên tập như code chưa được build, chưa thử trên phần cứng thật, chưa kiểm chứng bằng phép đo, hoặc một kết nối mới được xác định qua ảnh PCB hay schematic tham chiếu. Trao đổi những thông tin này với tác giả trong chat khi bàn giao; không lặp lại chúng trong văn xuôi, bảng, chú thích hình hay hộp cảnh báo dành cho độc giả.
-- Không vì bỏ disclaimer mà giảm tiêu chuẩn kiểm chứng. Đối chiếu nguồn, rà soát code, kiểm tra build và thử nghiệm khi có điều kiện. Không tuyên bố hoặc ngụ ý đã thực hiện phép đo, build hay thử nghiệm nếu chưa làm. Nếu một điểm chưa xác minh có khả năng ảnh hưởng đến độ đúng, an toàn hoặc khả năng thực hành, báo tác giả để xử lý trước khi xuất bản; không biến giả định chưa đủ căn cứ thành sự thật.
+- Không đưa trạng thái biên tập, compile, build hay kiểm thử vào nội dung sách, kể cả trong chú thích code, bảng, hình và hộp cảnh báo. Không thêm lời lưu ý rằng ví dụ chưa được biên dịch hoặc chưa chạy trên board thật. Khi cần trao đổi về việc kiểm tra, nói trực tiếp với tác giả trong chat.
+- Vẫn đối chiếu tài liệu và mã nguồn đúng phiên bản, rà soát code, cấu hình và sơ đồ. Không tuyên bố hoặc ngụ ý đã thực hiện phép đo, build hay thử nghiệm nếu chưa làm. Nếu một điểm chưa xác minh có thể ảnh hưởng đến độ đúng, an toàn hoặc khả năng thực hành, báo tác giả để xử lý trước khi xuất bản.
 - Giữ các lưu ý mang lại kiến thức: khác biệt giữa chip, module và các biến thể board; chân hoặc ngoại vi không có sẵn; xung đột GPIO với USB, Flash, PSRAM hoặc linh kiện trên PCB; khác biệt API, cấu hình và hành vi thực tế có ảnh hưởng đến ví dụ.
 - Giữ các cảnh báo cần thiết về phần cứng: giới hạn điện áp và dòng điện, cách cấp nguồn, nối dây, strapping pin, trạng thái khởi động và những điều kiện có thể gây lỗi hoặc hư hỏng. Nêu rõ nguyên nhân và cách xử lý khi phù hợp.
 - Giải thích phạm vi áp dụng của mô hình, sơ đồ hoặc số liệu khi điều đó cần thiết để hiểu đúng (ví dụ: waveform minh họa không phải dữ liệu đo, pinout chỉ áp dụng cho một biến thể cụ thể). Đây là thông tin kỹ thuật, không phải báo cáo trạng thái kiểm định.
@@ -269,6 +271,7 @@ Khi khuyên chừa khoảng dự phòng, nêu nguồn gây biến thiên hoặc 
 
 - Tác giả là người quyết định phong cách và phê duyệt từng chương. AI không tự suy ra đã được phép viết hoặc viết lại toàn bộ tập sách.
 - Chốt kiến trúc và phạm vi trước khi biên soạn từng chương. Mặc định bàn giao theo cấu trúc của Volume I, gồm bản thảo Markdown, thư mục `images/`, nguồn đối chiếu `sources.md` và ghi chú biên tập `editorial_notes.md`.
+- **Từ Chương 08, mặc định không compile hoặc build thử** snippet hay chương trình mẫu, kể cả trên máy tính với phần cứng giả lập. Chỉ thực hiện khi tác giả yêu cầu riêng. Khi rà soát, đọc từng đoạn trong đúng ngữ cảnh người đọc sẽ chép vào, kiểm tra khai báo, tham số, luồng thực thi và kết quả dự kiến theo mục 7.4–7.6. Giữ nguyên tiêu chuẩn code dùng được ngay và quy tắc về disclaimer ở mục 7.3.
 - Dàn trang, dựng PDF, tạo ảnh trang in mẫu và kiểm tra bản in ở giai đoạn xuất bản hoặc khi tác giả yêu cầu. Các tiêu chí trình bày ở mục 2 vẫn định hướng cách viết và dựng hình từ bản thảo.
 - Tách việc viết, kiểm tra kỹ thuật và kiểm tra bản in; sửa lỗi có chủ đích, không thay đổi tự phát phần đã duyệt. Nếu có vấn đề liên chương, báo cáo và xin quyết định trước khi đổi phần đã khóa.
 - Duy trì golden examples, rejected examples và decision log. Phản hồi của tác giả trên đoạn văn hoặc trang thực tế quan trọng hơn mô tả chung chung; dùng chúng để hiệu chỉnh bản đặc tả.
@@ -312,6 +315,6 @@ Dùng các câu hỏi này khi biên soạn và phản biện. Chọn những c�
 
 - Kích thước trang thiết kế cuối cùng, cách bình trang A4, cỡ chữ, lề, khoảng dòng và thiết kế code block.
 - Phong cách ảnh retro cụ thể, tỷ lệ ảnh bối cảnh so với sơ đồ kỹ thuật, khả năng in màu/trắng đen.
-- Kiểm định kỹ thuật, biên dịch/thử nghiệm ví dụ, hoàn thiện hình còn thiếu và duyệt các trang in mẫu của golden chapter GPIO Digital để khóa chuẩn thị giác. Giọng văn và chiều sâu nội dung đã nhận được phản hồi tích cực từ tác giả.
+- Kiểm định kỹ thuật, hoàn thiện hình còn thiếu và duyệt các trang in mẫu của golden chapter GPIO Digital để khóa chuẩn thị giác. Giọng văn và chiều sâu nội dung đã nhận được phản hồi tích cực từ tác giả.
 
 Dùng bản đặc tả này làm định hướng biên soạn. Golden outline I²C và golden chapter GPIO Digital thể hiện sở thích về mạch kể chuyện, chất lượng nội dung và hình ảnh, không phải khuôn cố định cho mọi chương.
