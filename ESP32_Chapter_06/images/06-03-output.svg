@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="324" viewBox="0 0 680 324" font-family="Arial, sans-serif"><title>Ba trạng thái của tầng xuất</title><rect width="680" height="324" fill="white"/>
+<rect x="12" y="10" width="207" height="302" rx="8" fill="#e5efeb" stroke="none" stroke-width="2"/>
+<text x="116" y="43" text-anchor="middle" font-size="22" font-weight="700" fill="#216956">HIGH</text>
+<text x="69" y="82" text-anchor="middle" font-size="20" font-weight="400" fill="#202c31">3,3 V</text>
+<path d="M69 92 V107 M69 149 V205 M69 247 V261" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="69" cy="107" r="4.8" fill="#202c31"/>
+<circle cx="69" cy="149" r="4.8" fill="#202c31"/>
+<path d="M69 149 l0 -42" stroke="#202c31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="69" cy="205" r="4.8" fill="#202c31"/>
+<circle cx="69" cy="247" r="4.8" fill="#202c31"/>
+<path d="M69 247 l24 -42" stroke="#202c31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M52 261h34 m-28 7h22 m-16 7h10" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M69 177 h117" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="69" cy="177" r="4.8" fill="#202c31"/>
+<circle cx="186" cy="177" r="4.8" fill="#202c31"/>
+<text x="152" y="164" text-anchor="middle" font-size="18" font-weight="400" fill="#202c31">GPIO</text>
+<text x="69" y="299" text-anchor="middle" font-size="17" font-weight="400" fill="#505e64">GND</text>
+<rect x="236" y="10" width="207" height="302" rx="8" fill="#e5efeb" stroke="none" stroke-width="2"/>
+<text x="340" y="43" text-anchor="middle" font-size="22" font-weight="700" fill="#216956">LOW</text>
+<text x="293" y="82" text-anchor="middle" font-size="20" font-weight="400" fill="#202c31">3,3 V</text>
+<path d="M293 92 V107 M293 149 V205 M293 247 V261" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="293" cy="107" r="4.8" fill="#202c31"/>
+<circle cx="293" cy="149" r="4.8" fill="#202c31"/>
+<path d="M293 149 l24 -42" stroke="#202c31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="293" cy="205" r="4.8" fill="#202c31"/>
+<circle cx="293" cy="247" r="4.8" fill="#202c31"/>
+<path d="M293 247 l0 -42" stroke="#202c31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M276 261h34 m-28 7h22 m-16 7h10" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M293 177 h117" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="293" cy="177" r="4.8" fill="#202c31"/>
+<circle cx="410" cy="177" r="4.8" fill="#202c31"/>
+<text x="376" y="164" text-anchor="middle" font-size="18" font-weight="400" fill="#202c31">GPIO</text>
+<text x="293" y="299" text-anchor="middle" font-size="17" font-weight="400" fill="#505e64">GND</text>
+<rect x="460" y="10" width="207" height="302" rx="8" fill="#faf0de" stroke="none" stroke-width="2"/>
+<text x="564" y="43" text-anchor="middle" font-size="22" font-weight="700" fill="#216956">Hi-Z</text>
+<text x="517" y="82" text-anchor="middle" font-size="20" font-weight="400" fill="#202c31">3,3 V</text>
+<path d="M517 92 V107 M517 149 V205 M517 247 V261" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="517" cy="107" r="4.8" fill="#202c31"/>
+<circle cx="517" cy="149" r="4.8" fill="#202c31"/>
+<path d="M517 149 l24 -42" stroke="#202c31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="517" cy="205" r="4.8" fill="#202c31"/>
+<circle cx="517" cy="247" r="4.8" fill="#202c31"/>
+<path d="M517 247 l24 -42" stroke="#202c31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M500 261h34 m-28 7h22 m-16 7h10" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M517 177 h117" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="517" cy="177" r="4.8" fill="#202c31"/>
+<circle cx="634" cy="177" r="4.8" fill="#202c31"/>
+<text x="600" y="164" text-anchor="middle" font-size="18" font-weight="400" fill="#202c31">GPIO</text>
+<text x="517" y="299" text-anchor="middle" font-size="17" font-weight="400" fill="#505e64">GND</text>
+</svg>

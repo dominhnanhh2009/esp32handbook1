@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="260" viewBox="0 0 680 260" font-family="Arial, sans-serif"><title>Nút nhấn không có điện trở kéo</title><rect width="680" height="260" fill="white"/>
+<text x="170" y="35" text-anchor="middle" font-size="22" font-weight="700" fill="#216956">Thả nút</text>
+<text x="80" y="81" text-anchor="middle" font-size="20" font-weight="400" fill="#202c31">3,3 V</text>
+<path d="M80 92 V107 M80 149 V185 h109" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="80" cy="107" r="4.8" fill="#202c31"/>
+<circle cx="80" cy="149" r="4.8" fill="#202c31"/>
+<path d="M80 149 l24 -42" stroke="#202c31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<rect x="189" y="159" width="112" height="52" rx="8" fill="#e5efeb" stroke="#202c31" stroke-width="2"/>
+<text x="245" y="192" text-anchor="middle" font-size="20" font-weight="400" fill="#202c31">GPIO in</text>
+<text x="135" y="227" text-anchor="middle" font-size="20" font-weight="700" fill="#99501d">Thả nổi</text>
+<text x="510" y="35" text-anchor="middle" font-size="22" font-weight="700" fill="#216956">Nhấn nút</text>
+<text x="420" y="81" text-anchor="middle" font-size="20" font-weight="400" fill="#202c31">3,3 V</text>
+<path d="M420 92 V107 M420 149 V185 h109" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="420" cy="107" r="4.8" fill="#202c31"/>
+<circle cx="420" cy="149" r="4.8" fill="#202c31"/>
+<path d="M420 149 l0 -42" stroke="#202c31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<rect x="529" y="159" width="112" height="52" rx="8" fill="#e5efeb" stroke="#202c31" stroke-width="2"/>
+<text x="585" y="192" text-anchor="middle" font-size="20" font-weight="400" fill="#202c31">GPIO in</text>
+<text x="475" y="227" text-anchor="middle" font-size="20" font-weight="700" fill="#216956">HIGH</text>
+<path d="M340 22 V235" stroke="#ccd5d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+</svg>

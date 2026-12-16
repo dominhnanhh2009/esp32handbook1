@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="299" viewBox="0 0 680 299" font-family="Arial, sans-serif"><title>Hai cáp USB, hai đầu cấp điện, một Serial Monitor</title><rect width="680" height="299" fill="white"/>
+<rect x="20" y="12" width="640" height="61" rx="8" fill="#f2f5f4" stroke="#505e64" stroke-width="2"/>
+<text x="340.0" y="50" text-anchor="middle" font-size="20" font-weight="700" fill="#202c31">Máy tính  ·  Hai cổng USB</text>
+<path d="M141 74 V150" stroke="#216956" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<rect x="130" y="73" width="22" height="12" rx="2" fill="#202c31" stroke="none" stroke-width="2"/>
+<rect x="130" y="140" width="22" height="12" rx="2" fill="#202c31" stroke="none" stroke-width="2"/>
+<text x="164" y="113" text-anchor="start" font-size="17" font-weight="700" fill="#216956">USB</text>
+<path d="M539 74 V150" stroke="#216956" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<rect x="528" y="73" width="22" height="12" rx="2" fill="#202c31" stroke="none" stroke-width="2"/>
+<rect x="528" y="140" width="22" height="12" rx="2" fill="#202c31" stroke="none" stroke-width="2"/>
+<text x="562" y="113" text-anchor="start" font-size="17" font-weight="700" fill="#216956">USB</text>
+<rect x="20" y="152" width="242" height="122" rx="8" fill="#e5efeb" stroke="#202c31" stroke-width="2"/>
+<text x="141" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#216956">ESP32 A</text>
+<text x="141" y="211" text-anchor="middle" font-size="18" font-weight="400" fill="#202c31">Serial Monitor</text>
+<text x="141" y="253" text-anchor="middle" font-size="19" font-weight="700" fill="#202c31">GND</text>
+<rect x="418" y="152" width="242" height="122" rx="8" fill="#faf0de" stroke="#202c31" stroke-width="2"/>
+<text x="539" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#216956">ESP32 B</text>
+<text x="539" y="211" text-anchor="middle" font-size="18" font-weight="400" fill="#202c31">LED</text>
+<text x="539" y="253" text-anchor="middle" font-size="19" font-weight="700" fill="#202c31">GND</text>
+<path d="M175 246 H505" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="175" cy="246" r="4.8" fill="#202c31"/>
+<circle cx="505" cy="246" r="4.8" fill="#202c31"/>
+</svg>

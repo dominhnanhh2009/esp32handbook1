@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="334" viewBox="0 0 680 334" font-family="Arial, sans-serif"><title>Một lần trao đổi thành công</title><rect width="680" height="334" fill="white"/>
+<path d="M150 49 V289" stroke="#a5afab" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6" fill="none"/>
+<path d="M182 49 V289" stroke="#a5afab" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6" fill="none"/>
+<path d="M427 49 V289" stroke="#a5afab" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6" fill="none"/>
+<path d="M495 49 V289" stroke="#a5afab" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6" fill="none"/>
+<path d="M552 49 V289" stroke="#a5afab" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6" fill="none"/>
+<text x="305" y="31" text-anchor="middle" font-size="20" font-weight="700" fill="#99501d">600 ms</text>
+<path d="M182 38 H427 M182 32 V44 M427 32 V44" stroke="#99501d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<text x="51" y="94" text-anchor="middle" font-size="21" font-weight="700" fill="#216956">REQ</text>
+<path d="M101 108 H150 v-46 H495 v46 H644" stroke="#216956" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<text x="90" y="67" text-anchor="middle" font-size="16" font-weight="400" fill="#505e64">1</text>
+<text x="90" y="114" text-anchor="middle" font-size="16" font-weight="400" fill="#505e64">0</text>
+<text x="51" y="177" text-anchor="middle" font-size="21" font-weight="700" fill="#99501d">LED</text>
+<path d="M101 191 H182 v-46 H427 v46 H644" stroke="#99501d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<text x="90" y="150" text-anchor="middle" font-size="16" font-weight="400" fill="#505e64">1</text>
+<text x="90" y="197" text-anchor="middle" font-size="16" font-weight="400" fill="#505e64">0</text>
+<text x="51" y="260" text-anchor="middle" font-size="21" font-weight="700" fill="#216956">ACK</text>
+<path d="M101 274 H427 v-46 H552 v46 H644" stroke="#216956" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<text x="90" y="233" text-anchor="middle" font-size="16" font-weight="400" fill="#505e64">1</text>
+<text x="90" y="280" text-anchor="middle" font-size="16" font-weight="400" fill="#505e64">0</text>
+<path d="M101 306 H644" stroke="#505e64" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M632 299 L644 306 l-12 7" stroke="#505e64" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<text x="587" y="297" text-anchor="middle" font-size="17" font-weight="400" fill="#505e64">Thời gian</text>
+</svg>

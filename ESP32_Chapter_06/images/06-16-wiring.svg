@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="382" viewBox="0 0 680 382" font-family="Arial, sans-serif"><title>Hai ESP32 Classic, mỗi đường tín hiệu chỉ có một đầu ra</title><rect width="680" height="382" fill="white"/>
+<rect x="12" y="15" width="182" height="350" rx="8" fill="#e5efeb" stroke="#202c31" stroke-width="2"/>
+<text x="103" y="52" text-anchor="middle" font-size="22" font-weight="700" fill="#216956">ESP32 A</text>
+<text x="103" y="79" text-anchor="middle" font-size="20" font-weight="400" fill="#202c31">Điều khiển</text>
+<text x="103" y="129" text-anchor="middle" font-size="20" font-weight="700" fill="#202c31">GPIO18</text>
+<text x="103" y="155" text-anchor="middle" font-size="18" font-weight="700" fill="#216956">OUTPUT</text>
+<text x="103" y="224" text-anchor="middle" font-size="20" font-weight="700" fill="#202c31">GPIO19</text>
+<text x="103" y="250" text-anchor="middle" font-size="18" font-weight="700" fill="#99501d">INPUT</text>
+<text x="103" y="335" text-anchor="middle" font-size="20" font-weight="700" fill="#202c31">GND</text>
+<rect x="486" y="15" width="182" height="350" rx="8" fill="#faf0de" stroke="#202c31" stroke-width="2"/>
+<text x="577" y="52" text-anchor="middle" font-size="22" font-weight="700" fill="#216956">ESP32 B</text>
+<text x="577" y="79" text-anchor="middle" font-size="20" font-weight="400" fill="#202c31">Module</text>
+<text x="577" y="129" text-anchor="middle" font-size="20" font-weight="700" fill="#202c31">GPIO18</text>
+<text x="577" y="155" text-anchor="middle" font-size="18" font-weight="700" fill="#99501d">INPUT</text>
+<text x="577" y="224" text-anchor="middle" font-size="20" font-weight="700" fill="#202c31">GPIO19</text>
+<text x="577" y="250" text-anchor="middle" font-size="18" font-weight="700" fill="#216956">OUTPUT</text>
+<text x="577" y="335" text-anchor="middle" font-size="20" font-weight="700" fill="#202c31">GND</text>
+<path d="M194 132 H486" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M471 125 L483 132 l-12 7" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<text x="340" y="120" text-anchor="middle" font-size="20" font-weight="700" fill="#216956">REQ</text>
+<path d="M194 227 H486" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M209 220 L197 227 l12 7" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<text x="340" y="215" text-anchor="middle" font-size="20" font-weight="700" fill="#216956">ACK</text>
+<path d="M194 328 H486" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="443" cy="132" r="4.8" fill="#202c31"/>
+<path d="M443 132 V254 M443 302 V328" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="443" cy="328" r="4.8" fill="#202c31"/>
+<rect x="434" y="254" width="18" height="48" rx="0" fill="white" stroke="#202c31" stroke-width="2"/>
+<text x="390" y="285" text-anchor="middle" font-size="18" font-weight="400" fill="#202c31">10 kΩ</text>
+<circle cx="235" cy="227" r="4.8" fill="#202c31"/>
+<path d="M235 227 V254 M235 302 V328" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="235" cy="328" r="4.8" fill="#202c31"/>
+<rect x="226" y="254" width="18" height="48" rx="0" fill="white" stroke="#202c31" stroke-width="2"/>
+<text x="288" y="285" text-anchor="middle" font-size="18" font-weight="400" fill="#202c31">10 kΩ</text>
+<path d="M443 220 V234" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M420 227 H460" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M443 214 V216 C430 217 430 237 443 238 V241" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M443 214 V216 C430 217 430 237 443 238 V241" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<text x="340" y="358" text-anchor="middle" font-size="18" font-weight="400" fill="#505e64">GND chung</text>
+</svg>

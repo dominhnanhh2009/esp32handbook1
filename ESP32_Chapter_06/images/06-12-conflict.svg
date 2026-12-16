@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="285" viewBox="0 0 680 285" font-family="Arial, sans-serif"><title>Xung đột giữa hai đầu ra push-pull</title><rect width="680" height="285" fill="white"/>
+<text x="340" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#943431">Xung đột đầu ra  •  Không đấu thử</text>
+<rect x="24" y="58" width="194" height="200" rx="8" fill="#e5efeb" stroke="#202c31" stroke-width="2"/>
+<rect x="462" y="58" width="194" height="200" rx="8" fill="#faf0de" stroke="#202c31" stroke-width="2"/>
+<text x="121" y="91" text-anchor="middle" font-size="22" font-weight="700" fill="#216956">A   ·   HIGH</text>
+<text x="559" y="91" text-anchor="middle" font-size="22" font-weight="700" fill="#99501d">B   ·   LOW</text>
+<text x="121" y="128" text-anchor="middle" font-size="20" font-weight="400" fill="#202c31">3,3 V</text>
+<path d="M121 139 V148 M121 190 V207 H334 V124 H559 V143 M559 185 V218" stroke="#943431" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="121" cy="148" r="4.8" fill="#943431"/>
+<circle cx="121" cy="190" r="4.8" fill="#943431"/>
+<path d="M121 190 l0 -42" stroke="#943431" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="559" cy="143" r="4.8" fill="#943431"/>
+<circle cx="559" cy="185" r="4.8" fill="#943431"/>
+<path d="M559 185 l0 -42" stroke="#943431" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M542 218h34 m-28 7h22 m-16 7h10" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M268 200 L280 207 l-12 7" stroke="#943431" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M396 117 L408 124 l-12 7" stroke="#943431" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<text x="338" y="91" text-anchor="middle" font-size="20" font-weight="700" fill="#943431">Dòng điện lớn</text>
+<text x="559" y="251" text-anchor="middle" font-size="17" font-weight="400" fill="#202c31">GND</text>
+</svg>

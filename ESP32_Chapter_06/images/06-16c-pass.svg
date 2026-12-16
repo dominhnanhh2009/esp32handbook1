@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300" font-family="Arial, sans-serif"><title>Một đường nguồn 5 V từ A sang B khi hai board hỗ trợ</title><rect width="680" height="300" fill="white"/>
+<rect x="20" y="12" width="242" height="61" rx="8" fill="#f2f5f4" stroke="#505e64" stroke-width="2"/>
+<text x="141.0" y="50" text-anchor="middle" font-size="20" font-weight="700" fill="#202c31">Máy tính</text>
+<path d="M141 74 V150" stroke="#216956" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<rect x="130" y="73" width="22" height="12" rx="2" fill="#202c31" stroke="none" stroke-width="2"/>
+<rect x="130" y="140" width="22" height="12" rx="2" fill="#202c31" stroke="none" stroke-width="2"/>
+<text x="164" y="113" text-anchor="start" font-size="17" font-weight="700" fill="#216956">USB</text>
+<rect x="20" y="152" width="242" height="122" rx="8" fill="#e5efeb" stroke="#202c31" stroke-width="2"/>
+<text x="141" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#216956">ESP32 A</text>
+<text x="141" y="220" text-anchor="middle" font-size="19" font-weight="700" fill="#99501d">5V ra</text>
+<text x="141" y="256" text-anchor="middle" font-size="19" font-weight="700" fill="#202c31">GND</text>
+<rect x="418" y="152" width="242" height="122" rx="8" fill="#faf0de" stroke="#202c31" stroke-width="2"/>
+<text x="539" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#216956">ESP32 B</text>
+<text x="539" y="220" text-anchor="middle" font-size="19" font-weight="700" fill="#99501d">5V vào</text>
+<text x="539" y="256" text-anchor="middle" font-size="19" font-weight="700" fill="#202c31">GND</text>
+<text x="539" y="107" text-anchor="middle" font-size="19" font-weight="700" fill="#505e64">USB để trống</text>
+<text x="340" y="42" text-anchor="start" font-size="19" font-weight="700" fill="#99501d">Chỉ khi A hỗ trợ cấp 5 V ra</text>
+<path d="M184 213 H490" stroke="#99501d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="184" cy="213" r="4.8" fill="#99501d"/>
+<path d="M478 206 L490 213 l-12 7" stroke="#99501d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M178 249 H502" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="178" cy="249" r="4.8" fill="#202c31"/>
+<circle cx="502" cy="249" r="4.8" fill="#202c31"/>
+</svg>

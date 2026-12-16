@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="218" viewBox="0 0 680 218" font-family="Arial, sans-serif"><title>Nhiệm vụ của hai ESP32</title><rect width="680" height="218" fill="white"/>
+<rect x="17" y="21" width="202" height="176" rx="8" fill="#e5efeb" stroke="#202c31" stroke-width="2"/>
+<text x="118" y="70" text-anchor="middle" font-size="22" font-weight="700" fill="#216956">ESP32 A</text>
+<text x="118" y="115" text-anchor="middle" font-size="21" font-weight="700" fill="#202c31">Bộ điều khiển</text>
+<text x="118" y="160" text-anchor="middle" font-size="19" font-weight="400" fill="#505e64">Gửi yêu cầu</text>
+<rect x="461" y="21" width="202" height="176" rx="8" fill="#faf0de" stroke="#202c31" stroke-width="2"/>
+<text x="562" y="70" text-anchor="middle" font-size="22" font-weight="700" fill="#216956">ESP32 B</text>
+<text x="562" y="115" text-anchor="middle" font-size="21" font-weight="700" fill="#202c31">DTM-01</text>
+<text x="562" y="160" text-anchor="middle" font-size="19" font-weight="400" fill="#505e64">Xử lý yêu cầu</text>
+<path d="M220 86 H460" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M447 79 L459 86 l-12 7" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<text x="340" y="72" text-anchor="middle" font-size="19" font-weight="400" fill="#202c31">REQ  ·  Bắt đầu</text>
+<path d="M220 157 H460" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M233 150 L221 157 l12 7" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<text x="340" y="143" text-anchor="middle" font-size="19" font-weight="400" fill="#202c31">ACK  ·  Đã xong</text>
+</svg>

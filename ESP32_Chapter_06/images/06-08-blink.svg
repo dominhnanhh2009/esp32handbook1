@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="236" viewBox="0 0 680 236" font-family="Arial, sans-serif"><title>Hai chu kỳ bật và tắt LED</title><rect width="680" height="236" fill="white"/>
+<path d="M100 45 V192" stroke="#9baca8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" fill="none"/>
+<path d="M235 45 V192" stroke="#9baca8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" fill="none"/>
+<path d="M370 45 V192" stroke="#9baca8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" fill="none"/>
+<path d="M505 45 V192" stroke="#9baca8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" fill="none"/>
+<path d="M640 45 V192" stroke="#9baca8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" fill="none"/>
+<rect x="100" y="65" width="135" height="83" rx="0" fill="#faf0de" stroke="none" stroke-width="2"/>
+<text x="167" y="111" text-anchor="middle" font-size="19" font-weight="700" fill="#99501d">Sáng</text>
+<text x="302" y="111" text-anchor="middle" font-size="19" font-weight="700" fill="#505e64">Tắt</text>
+<text x="235" y="215" text-anchor="middle" font-size="19" font-weight="700" fill="#202c31">1 s</text>
+<path d="M100 188 h270 M100 182v12 M370 182v12" stroke="#505e64" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<rect x="370" y="65" width="135" height="83" rx="0" fill="#faf0de" stroke="none" stroke-width="2"/>
+<text x="437" y="111" text-anchor="middle" font-size="19" font-weight="700" fill="#99501d">Sáng</text>
+<text x="572" y="111" text-anchor="middle" font-size="19" font-weight="700" fill="#505e64">Tắt</text>
+<text x="505" y="215" text-anchor="middle" font-size="19" font-weight="700" fill="#202c31">1 s</text>
+<path d="M370 188 h270 M370 182v12 M640 182v12" stroke="#505e64" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<text x="167" y="35" text-anchor="middle" font-size="18" font-weight="400" fill="#202c31">500 ms</text>
+<text x="302" y="35" text-anchor="middle" font-size="18" font-weight="400" fill="#202c31">500 ms</text>
+<text x="437" y="35" text-anchor="middle" font-size="18" font-weight="400" fill="#202c31">500 ms</text>
+<text x="572" y="35" text-anchor="middle" font-size="18" font-weight="400" fill="#202c31">500 ms</text>
+<path d="M88 148 H100 V65 H235 V148 H370 V65 H505 V148 H640 V65 H657" stroke="#216956" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<text x="46" y="72" text-anchor="middle" font-size="20" font-weight="400" fill="#202c31">HIGH</text>
+<text x="46" y="155" text-anchor="middle" font-size="20" font-weight="400" fill="#202c31">LOW</text>
+</svg>

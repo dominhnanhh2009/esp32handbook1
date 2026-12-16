@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="326" viewBox="0 0 680 326" font-family="Arial, sans-serif"><title>Một nguồn ngoài, hai nhánh 5 V song song, hai board chung GND</title><rect width="680" height="326" fill="white"/>
+<rect x="20" y="11" width="242" height="120" rx="8" fill="#e5efeb" stroke="#202c31" stroke-width="2"/>
+<text x="141" y="43" text-anchor="middle" font-size="22" font-weight="700" fill="#216956">ESP32 A</text>
+<text x="141" y="72" text-anchor="middle" font-size="18" font-weight="400" fill="#505e64">USB để trống</text>
+<text x="89" y="111" text-anchor="middle" font-size="19" font-weight="700" fill="#99501d">5V</text>
+<text x="193" y="111" text-anchor="middle" font-size="19" font-weight="700" fill="#202c31">GND</text>
+<rect x="418" y="11" width="242" height="120" rx="8" fill="#faf0de" stroke="#202c31" stroke-width="2"/>
+<text x="539" y="43" text-anchor="middle" font-size="22" font-weight="700" fill="#216956">ESP32 B</text>
+<text x="539" y="72" text-anchor="middle" font-size="18" font-weight="400" fill="#505e64">USB để trống</text>
+<text x="487" y="111" text-anchor="middle" font-size="19" font-weight="700" fill="#99501d">5V</text>
+<text x="591" y="111" text-anchor="middle" font-size="19" font-weight="700" fill="#202c31">GND</text>
+<rect x="21" y="155" width="638" height="85" rx="5" fill="#f4f5f4" stroke="none" stroke-width="2"/>
+<path d="M54 178 H630" stroke="#99501d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M54 217 H630" stroke="#202c31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M89 119 V178" stroke="#99501d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="89" cy="178" r="4.8" fill="#99501d"/>
+<path d="M193 119 V166" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M193 167 q-17 11 0 22" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M193 119 V167 q-17 11 0 22 V217" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="193" cy="217" r="4.8" fill="#202c31"/>
+<path d="M487 119 V178" stroke="#99501d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="487" cy="178" r="4.8" fill="#99501d"/>
+<path d="M591 119 V166" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M591 167 q-17 11 0 22" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M591 119 V167 q-17 11 0 22 V217" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="591" cy="217" r="4.8" fill="#202c31"/>
+<text x="348" y="145" text-anchor="middle" font-size="18" font-weight="700" fill="#505e64">Thanh nguồn</text>
+<text x="38" y="185" text-anchor="middle" font-size="23" font-weight="700" fill="#99501d">+</text>
+<text x="38" y="224" text-anchor="middle" font-size="23" font-weight="700" fill="#202c31">−</text>
+<rect x="201" y="263" width="278" height="53" rx="8" fill="#f2f5f4" stroke="#505e64" stroke-width="2"/>
+<text x="340" y="297" text-anchor="middle" font-size="20" font-weight="700" fill="#202c31">Nguồn ngoài 5 V</text>
+<path d="M252 228 q-17 -11 0 -22" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<path d="M252 263 V228 q-17 -11 0 -22 V178" stroke="#99501d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="252" cy="178" r="4.8" fill="#99501d"/>
+<path d="M428 263 V217" stroke="#202c31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/>
+<circle cx="428" cy="217" r="4.8" fill="#202c31"/>
+<text x="278" y="253" text-anchor="middle" font-size="17" font-weight="700" fill="#99501d">5V</text>
+<text x="392" y="253" text-anchor="middle" font-size="17" font-weight="700" fill="#202c31">GND</text>
+</svg>

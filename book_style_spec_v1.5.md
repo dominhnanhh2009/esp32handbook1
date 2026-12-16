@@ -1,6 +1,6 @@
-# ESP32 Handbook — Book Style Specification v1.4
+# ESP32 Handbook — Book Style Specification v1.5
 
-**Trạng thái:** Bản đặc tả phong cách dựa trên mô tả trực tiếp của tác giả, cập nhật sau khi tác giả đọc thử và đánh giá tích cực chương GPIO Digital. Phiên bản v1.3 bổ sung chính sách cảnh báo và disclaimer sau khi duyệt Chương 02 (13/12/2026). Phiên bản v1.4 xác định kiến thức đầu vào của độc giả và nguyên tắc giới hạn phạm vi, độ dài chương (14/12/2026). Dùng làm chuẩn cho AI biên soạn và tiếp tục hiệu chỉnh qua từng chương.  
+**Trạng thái:** Bản đặc tả phong cách dựa trên mô tả trực tiếp của tác giả, cập nhật sau khi tác giả đọc thử và đánh giá tích cực chương GPIO Digital. Phiên bản v1.3 bổ sung chính sách cảnh báo và disclaimer sau khi duyệt Chương 02 (13/12/2026). Phiên bản v1.4 xác định kiến thức đầu vào của độc giả và nguyên tắc giới hạn phạm vi, độ dài chương (14/12/2026). Phiên bản v1.5 chốt phạm vi ba API của Chương 06, phân biệt nội dung đã dạy với nội dung dẫn sang chương sau và quy định cách đặt cảnh báo trước thao tác có thể làm hỏng phần cứng (16/12/2026). Dùng làm chuẩn cho AI biên soạn và tiếp tục hiệu chỉnh qua từng chương.
 **Đối tượng sử dụng:** Codex/AI biên soạn, AI phản biện, tác giả/tổng biên tập.  
 **Ngôn ngữ sách:** Tiếng Việt tự nhiên, giữ thuật ngữ tiếng Anh cần thiết và tên API nguyên bản.
 
@@ -42,7 +42,7 @@ Một chương thường đi theo tiến trình dưới đây. Đây là **mạc
 4. **Ánh xạ cơ chế sang API.** Giới thiệu các hàm đúng lúc câu chuyện kỹ thuật cần chúng. Nêu đối tượng, thư viện/header, chữ ký hoặc tham số có ích, giá trị trả về, trạng thái và luồng gọi. Giải thích mối liên hệ với hoạt động phần cứng thực tế, không gán một hàm cho một tín hiệu bus nếu không đúng.
 5. **Ví dụ tối thiểu nhưng sử dụng được.** Trước code nói rõ thiết lập và mục tiêu. Trong code có comment phân đoạn để người đọc nhận ra phần setup, gửi/nhận, xử lý lỗi, v.v. Sau code nói rõ kết quả mong đợi và vì sao. Khi cần hai ESP32 thì in chương trình của cả hai, kèm cấu hình và sơ đồ đủ để thực hiện.
 6. **Ví dụ có ý nghĩa hơn.** Có thể dựng một module giả tưởng với giao diện và đặc tả rõ ràng, rồi triển khai một phần của module trên ESP32 để người đọc hiểu thiết bị thật hoạt động ở cấp giao thức. Sau đó cho ESP32 điều khiển module bằng các hàm đã học. Chỉ ra hành vi khi dữ liệu hợp lệ, sai định dạng, sai địa chỉ, lỗi giao tiếp hoặc các edge case có ý nghĩa. Phân biệt rõ mô hình giả tưởng với thiết bị có thật.
-7. **Chốt kiến thức.** Tổng kết ngắn các khái niệm, keyword, hàm, thứ tự thao tác và lỗi thiết yếu để tra cứu nhanh. Không kể lại toàn bộ chương.
+7. **Chốt kiến thức.** Tổng kết ngắn các khái niệm, keyword, hàm, thứ tự thao tác và lỗi thiết yếu để tra cứu nhanh. Phần tra cứu nhanh chỉ liệt kê những thao tác và API đã được giải thích đủ để người đọc tự dùng. Khái niệm chỉ được nhắc để dẫn sang chương sau không đưa vào bảng API hoặc danh sách từ khóa đã học. Không kể lại toàn bộ chương.
 8. **Mở rộng và liên hệ.** Nếu có giá trị, nêu biến thể nâng cao, tiêu chuẩn kế tiếp hoặc những ứng dụng có thật. Khuyến khích tìm trên mạng một ứng dụng hoặc câu chuyện kỹ thuật có thật, ưu tiên thiết bị hay sản phẩm cụ thể của một hãng. Dùng nó để khép lại mạch kể chuyện một cách tự nhiên. Không bắt buộc phần mở rộng hoặc mục chuyện bên lề ở mọi chương.
 
 ## 4. Giọng văn và hài hước
@@ -140,8 +140,8 @@ Nokia là gợi ý tìm kiếm của tác giả, không phải giới hạn về
 - Arduino-ESP32 là framework chính của cuốn sách; PlatformIO là môi trường phát triển được sử dụng. Ưu tiên API công khai của Arduino và các thư viện Arduino-ESP32 phù hợp với chủ đề. Dùng đúng header/thư viện cung cấp API.
 - Không tự mở rộng sang ESP-IDF, FreeRTOS API cấp thấp, HAL, LL hay lập trình trực tiếp thanh ghi chỉ để tăng độ sâu hoặc số lượng hàm. Có thể giải thích kiến trúc phần cứng và cơ chế bên dưới API khi điều đó giúp người đọc hiểu công nghệ.
 - Chỉ giới thiệu API cấp thấp khi chủ đề có nhu cầu thực tế mà Arduino API không đáp ứng được, hoặc khi tác giả chủ động yêu cầu. Nếu cần mở rộng phạm vi chương, nêu rõ lý do và xin quyết định trước khi đưa nội dung ngoài phạm vi vào bản chính.
-- Chọn một tập API cốt lõi đủ để giải quyết bài toán của chương. Ví dụ: GPIO Digital xoay quanh đúng năm API GPIO trong `Arduino.h`: `pinMode()`, `digitalWrite()`, `digitalRead()`, `attachInterrupt()` và `detachInterrupt()`. Các hàm hỗ trợ phổ thông như `millis()`, `delay()` và thao tác Serial có thể dùng khi cần để ví dụ chạy độc lập; không biến chúng thành chủ đề chính của chương.
-- Không áp đặt số lượng năm API lên các chương khác. Chọn API theo chủ đề, nhu cầu của người đọc và phạm vi đã được tác giả duyệt.
+- Chọn một tập API cốt lõi đủ để giải quyết bài toán của chương. Chương 06 dùng ba API GPIO trong `Arduino.h` là `pinMode()`, `digitalWrite()` và `digitalRead()`. Phần polling chỉ giới thiệu ngắt như một cách phát hiện sự kiện. Cách đăng ký, xử lý và gỡ ngắt thuộc Chương 11. Có thể dùng `millis()`, `delay()` và Serial để ví dụ chạy độc lập.
+- Số lượng API của mỗi chương phụ thuộc vào chủ đề, nhu cầu của người đọc và phạm vi đã được tác giả duyệt.
 
 ### 7.2. Cấu hình board và PlatformIO
 
@@ -161,7 +161,8 @@ Nokia là gợi ý tìm kiếm của tác giả, không phải giới hạn về
 - Giữ các lưu ý mang lại kiến thức: khác biệt giữa chip, module và các biến thể board; chân hoặc ngoại vi không có sẵn; xung đột GPIO với USB, Flash, PSRAM hoặc linh kiện trên PCB; khác biệt API, cấu hình và hành vi thực tế có ảnh hưởng đến ví dụ.
 - Giữ các cảnh báo cần thiết về phần cứng: giới hạn điện áp và dòng điện, cách cấp nguồn, nối dây, strapping pin, trạng thái khởi động và những điều kiện có thể gây lỗi hoặc hư hỏng. Nêu rõ nguyên nhân và cách xử lý khi phù hợp.
 - Giải thích phạm vi áp dụng của mô hình, sơ đồ hoặc số liệu khi điều đó cần thiết để hiểu đúng (ví dụ: waveform minh họa không phải dữ liệu đo, pinout chỉ áp dụng cho một biến thể cụ thể). Đây là thông tin kỹ thuật, không phải báo cáo trạng thái kiểm định.
-- Đặt lưu ý đúng chỗ người đọc cần, ưu tiên lồng vào mạch giải thích; chỉ dùng hộp cảnh báo riêng khi mức độ quan trọng thực sự đòi hỏi. Không lặp lại cảnh báo đã được giải thích đầy đủ ở nơi khác nếu một tham chiếu ngắn là đủ.
+- Nếu thao tác có thể làm hỏng phần cứng, đặt cảnh báo thành khối riêng có tiêu đề nổi bật **trước** bước thao tác hoặc sơ đồ mà người đọc có thể làm theo. Nêu cụ thể việc cần tránh, hậu quả và cách làm đúng. Cảnh báo phải nhận ra được cả khi in trắng đen. Chẳng hạn, trước khi nối hai ESP32, nhắc người đọc nạp đúng chương trình cho từng board và kiểm tra mỗi đường chỉ có một đầu ra push-pull.
+- Với lưu ý thông thường, ưu tiên lồng vào mạch giải thích. Khi tham chiếu sang chương khác, vẫn giữ chỉ dẫn thiết yếu ngay tại bước thực hành.
 
 ## 8. Quy trình cộng tác với AI
 
@@ -173,9 +174,11 @@ Nokia là gợi ý tìm kiếm của tác giả, không phải giới hạn về
 
 ### 8.1. Golden chapter: GPIO Digital
 
-Tác giả đã đọc đầy đủ phần đầu và đọc ngẫu nhiên một số phần khác của chương GPIO Digital, đánh giá tích cực về độ chi tiết, giọng văn, sự hấp dẫn và mức độ phù hợp với đặc tả. Chọn [GPIO Digital](golden_chapter_gpio_digital.md) làm mẫu tham chiếu chất lượng nội dung cùng với golden outline I²C ở mục 6. Đây là mẫu đã được đánh giá về trải nghiệm đọc; chưa phải bản đã kiểm định kỹ thuật, biên dịch code và duyệt bản in hoàn chỉnh.
+Tác giả đã đọc đầy đủ phần đầu và đọc ngẫu nhiên một số phần khác của chương GPIO Digital, đánh giá tích cực về độ chi tiết, giọng văn, sự hấp dẫn và mức độ phù hợp với đặc tả. Chọn [GPIO Digital](ESP32_Handbook_Style_v1.2_Golden_Chapter/golden_chapter_gpio_digital.md) làm mẫu tham chiếu chất lượng nội dung cùng với golden outline I²C ở mục 6. Đây là mẫu đã được đánh giá về trải nghiệm đọc; chưa phải bản đã kiểm định kỹ thuật, biên dịch code và duyệt bản in hoàn chỉnh.
 
-Điều cần học từ chương này là cách phát triển kiến thức từ năm API GPIO: mức logic và Hi-Z, push-pull, pull-up/down, active LOW, edge detection, debounce, polling/interrupt, open-drain, wired-AND, handshake và state machine. Ví dụ DTM-01 sử dụng những thao tác cơ bản để xây dựng một giao diện điều khiển thiết bị có đặc tả, phản hồi và timeout.
+Bản mẫu gốc được giữ để tham chiếu giọng văn và chiều sâu. [Chương 06 của Volume I](ESP32_Chapter_06/chapter_06.md) phát triển từ ba API GPIO đến mức logic, Hi-Z, push-pull, điện trở kéo, active LOW, phát hiện cạnh, debounce, polling, open-drain và wired-AND. Ví dụ DTM-01 kết hợp các thao tác đó với state machine để hai thiết bị trao đổi yêu cầu, xác nhận hoàn thành và xử lý timeout.
+
+Giữ trọng tâm ở từng đường tín hiệu giữa hai thiết bị. Chỉ dẫn ngắn sang ngắt ở Chương 11. Có thể dùng bit-banging và câu chuyện UART để minh họa vai trò của thời gian. Dành cách tổ chức bus, chia sẻ đường truyền và phân xử cho các chương giao tiếp phù hợp.
 
 Giữ chất lượng mạch kể, chiều sâu và khả năng tra cứu, nhưng không sao chép cấu trúc chương GPIO một cách máy móc sang chương khác. Không bắt buộc mọi chương phải có module giả tưởng, state machine, cùng số mục hoặc cùng số lượng hình. Khi dùng chương mẫu, áp dụng quy định không lặp lại `platformio.ini` ở mục 7.2.
 
