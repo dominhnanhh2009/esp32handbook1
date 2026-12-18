@@ -1,10 +1,12 @@
-# ESP32 Handbook — Book Style Specification v1.6
+# ESP32 Handbook — Book Style Specification v1.7
 
 **Trạng thái:** Bản đặc tả phong cách dựa trên mô tả trực tiếp của tác giả, cập nhật sau khi tác giả đọc thử và đánh giá tích cực chương GPIO Digital. Phiên bản v1.3 bổ sung chính sách cảnh báo và disclaimer sau khi duyệt Chương 02 (13/12/2026). Phiên bản v1.4 xác định kiến thức đầu vào của độc giả và nguyên tắc giới hạn phạm vi, độ dài chương (14/12/2026). Phiên bản v1.5 chốt phạm vi ba API của Chương 06, phân biệt nội dung đã dạy với nội dung dẫn sang chương sau và quy định cách đặt cảnh báo trước thao tác có thể làm hỏng phần cứng (16/12/2026). Dùng làm chuẩn cho AI biên soạn và tiếp tục hiệu chỉnh qua từng chương.
 
 **Phiên bản v1.6 (16/12/2026)** bổ sung nguyên tắc chắt lọc kiến thức, giảm tải cho trí nhớ làm việc và viết code có thể dùng ngay. Bản này làm rõ vai trò của SVG, thí nghiệm, hành vi thực thi của API, giới hạn kỹ thuật và cách bàn giao chương.
 
 **Cập nhật 17/12/2026.** Từ Chương 08, mặc định không compile hoặc build thử code khi biên soạn và bàn giao chương. Xem mục 7.3 và mục 8.
+
+**Phiên bản v1.7 (19/12/2026)** bổ sung yêu cầu tra cứu độc lập ở cuối chương. Người đọc có thể đi từ nhu cầu đến đúng API và snippet, thấy ngay các ràng buộc quan trọng và biết chép code ở đâu. Xem mục 1, mục 3.2 và mục 9.1.
 
 **Đối tượng sử dụng:** Codex/AI biên soạn, AI phản biện, tác giả/tổng biên tập.
 
@@ -23,6 +25,10 @@ Sách phục vụ người đọc bản in, không phục vụ quy trình nội 
 **Chắt lọc kiến thức (distillation).** Tác giả có thể phải đọc hàng trăm trang datasheet, tài liệu API và mã nguồn framework để viết vài đoạn văn, một hình minh họa và năm dòng code. **Chi phí nghiên cứu thuộc về tác giả.** Người đọc cần tìm được điều mình muốn biết và dùng được kết quả ấy.
 
 Chỉ đưa một cơ chế phần cứng, chi tiết triển khai nội bộ, công thức hay thuật ngữ mới vào chương khi nó giúp người đọc dự đoán hành vi, đưa ra quyết định kỹ thuật, giải quyết vấn đề hoặc sử dụng thiết bị tốt hơn. Một kiến thức đúng về mặt kỹ thuật vẫn có thể nằm ngoài nhu cầu của cuốn sách. Khi rút gọn, giữ lại các điều kiện quyết định kết quả và những giới hạn cần biết để áp dụng đúng.
+
+**Hai cách sử dụng cuốn sách.** Người đọc lần đầu có thể đọc tuần tự để hiểu và học cách sử dụng. Khi cần giải quyết một công việc cụ thể, người đọc có thể mở thẳng phần tổng kết để tìm kiến thức, chọn API và xác định đoạn code cần dùng. Đánh giá riêng chất lượng của từng chương theo cả hai cách đọc.
+
+**Chi phí tra cứu và sử dụng.** Khi người đọc đã biết mình muốn làm gì, phần lớn thời gian tiếp theo nên dành cho việc chép code, chỉnh các tham số đã được chỉ rõ và tích hợp vào ứng dụng. Giảm tối đa thời gian phải tìm kiếm, đối chiếu, suy luận và đọc lại những phần đã học.
 
 ### 1.1. Đối tượng độc giả và phạm vi giải thích
 
@@ -67,7 +73,7 @@ Một chương thường đi theo tiến trình dưới đây. Đây là **mạc
 4. **Ánh xạ cơ chế sang API.** Giới thiệu các hàm đúng lúc câu chuyện kỹ thuật cần chúng. Nêu đối tượng, thư viện/header, chữ ký hoặc tham số có ích, giá trị trả về, trạng thái, luồng gọi và hành vi thực thi theo mục 7.5. Giải thích mối liên hệ với hoạt động phần cứng thực tế, không gán một hàm cho một tín hiệu bus nếu không đúng.
 5. **Ví dụ tối thiểu nhưng sử dụng được.** Trước code nói rõ thiết lập và mục tiêu. Với chương trình có nhiều bước, dùng tên hàm và chú thích để phân biệt khởi tạo, gửi/nhận và xử lý lỗi. Chọn dạng code phù hợp theo mục 7.4. Sau code nói rõ kết quả mong đợi và vì sao. Khi cần hai ESP32 thì in chương trình của cả hai, kèm cấu hình và sơ đồ đủ để thực hiện.
 6. **Ví dụ có ý nghĩa hơn.** Có thể dựng một module giả tưởng với giao diện và đặc tả rõ ràng, rồi triển khai một phần của module trên ESP32 để người đọc hiểu thiết bị thật hoạt động ở cấp giao thức. Sau đó cho ESP32 điều khiển module bằng các hàm đã học. Chỉ ra hành vi khi dữ liệu hợp lệ, sai định dạng, sai địa chỉ, lỗi giao tiếp hoặc các edge case có ý nghĩa. Phân biệt rõ mô hình giả tưởng với thiết bị có thật.
-7. **Chốt kiến thức.** Tổng kết ngắn các khái niệm, keyword, hàm, thứ tự thao tác và lỗi thiết yếu để tra cứu nhanh. Phần tra cứu nhanh chỉ liệt kê những thao tác và API đã được giải thích đủ để người đọc tự dùng. Khái niệm chỉ được nhắc để dẫn sang chương sau không đưa vào bảng API hoặc danh sách từ khóa đã học. Không kể lại toàn bộ chương.
+7. **Chốt kiến thức.** Tổng hợp các khái niệm, từ khóa, API, thứ tự thao tác, snippet và lỗi thiết yếu để người đọc có thể tra cứu độc lập theo mục 3.2. Chỉ liệt kê những thao tác và API đã được giải thích đủ để người đọc tự dùng. Khái niệm chỉ được nhắc để dẫn sang chương sau không đưa vào bảng API hoặc danh sách từ khóa đã học.
 8. **Mở rộng và liên hệ.** Nếu có giá trị, nêu biến thể nâng cao, tiêu chuẩn kế tiếp hoặc những ứng dụng có thật. Khuyến khích tìm trên mạng một ứng dụng hoặc câu chuyện kỹ thuật có thật, ưu tiên thiết bị hay sản phẩm cụ thể của một hãng. Dùng nó để khép lại mạch kể chuyện một cách tự nhiên. Không bắt buộc phần mở rộng hoặc mục chuyện bên lề ở mọi chương.
 
 ### 3.1. Hình minh họa, đoạn code và thí nghiệm
@@ -77,6 +83,62 @@ Người đọc cần hiểu được nội dung cốt lõi ngay cả khi chỉ 
 - **Hình minh họa** giúp người đọc nhìn thấy hiện tượng. Dùng sơ đồ, đồ thị hoặc bảng so sánh khi chúng đã đủ để giải thích điều xảy ra.
 - **Đoạn code (snippet)** cho người đọc biết cách thực hiện thao tác. Đặt code tương ứng gần hình hoặc kết quả để người đọc có thể dùng lại.
 - **Thí nghiệm** cho người đọc trực tiếp quan sát, khám phá hoặc kiểm chứng. Giữ thí nghiệm khi trải nghiệm ấy mang lại hiểu biết đáng kể, chẳng hạn sự khác nhau giữa các linh kiện thực tế. Không đặt chỉ tiêu số lượng thí nghiệm cho một chương.
+
+### 3.2. Tổng kết và tra cứu nhanh
+
+#### 3.2.1. Khả năng sử dụng độc lập
+
+Phần tổng kết cuối chương phải cô đọng phần lớn kiến thức cốt lõi, API và thao tác của chương, đồng thời giúp người đọc tìm được phần lớn các snippet có giá trị sử dụng lại.
+
+Người đọc có kiến thức đầu vào theo mục 1.1 phải làm được những việc sau chỉ với phần tổng kết.
+
+- Nắm được các khái niệm và nguyên tắc kỹ thuật quan trọng.
+- Biết công nghệ giải quyết việc gì và khi nào nên dùng.
+- Chọn được API hoặc phương pháp phù hợp với nhu cầu.
+- Biết thứ tự khởi tạo, cấu hình và sử dụng.
+- Nhận biết các giới hạn, ràng buộc và lỗi thường gặp.
+- Xác định đúng đoạn code cần chép và tìm đến đoạn đó mà không phải đọc lại cả chương.
+
+Giữ những kết luận có giá trị thực hành. Không cần kể lại cơ chế, chứng minh, diễn tiến thí nghiệm hay câu chuyện ứng dụng đã dùng để đi đến các kết luận ấy.
+
+#### 3.2.2. Tra cứu API
+
+Với chương có API, phần tổng kết phải giúp người đọc lựa chọn và sử dụng đúng các API đã học. Với từng API, chọn trong danh sách dưới đây những thông tin có ảnh hưởng đến quyết định và kết quả sử dụng.
+
+- Tên hàm, công dụng và các tham số cần biết.
+- Giá trị trả về, đơn vị, ý nghĩa và cách nhận biết lỗi.
+- Điều kiện tiên quyết và thứ tự gọi.
+- Khi nào hàm có thể chặn luồng gọi (blocking), khi nào hàm không chờ (non-blocking) và ý nghĩa của timeout.
+- Giới hạn phần cứng, phần mềm và khả năng tương thích.
+- Những cấu hình có thể ghi đè lẫn nhau hoặc làm thay đổi kết quả.
+- Lựa chọn mặc định được khuyến nghị và trường hợp nên dùng phương án khác.
+
+**Nêu ngay bên cạnh API các ràng buộc dễ gây lỗi**, đặc biệt khi chương trình vẫn chạy và trả về một kết quả có vẻ hợp lý nhưng sai. Cho biết điều kiện gây lỗi, hậu quả và cách tránh. Có thể dẫn đến mục giải thích chi tiết sau khi đã nêu đủ thông tin để người đang vội quyết định có nên dùng API đó hay không.
+
+#### 3.2.3. Tra cứu snippet theo nhu cầu
+
+Với chương có nhiều đoạn code dùng lại được, lập bảng tra cứu theo **việc người đọc muốn làm**. Người đọc phải tìm được đoạn thích hợp ngay cả khi chưa biết tên hàm.
+
+Mỗi mục tra cứu cần cho biết đoạn code giải quyết việc gì, dùng API, phương pháp hoặc ngoại vi nào, cần điều kiện gì, cho kết quả gì và chép ở đâu. Mô tả đủ cụ thể để người đọc phân biệt được các đoạn gần giống nhau **trước khi mở code**.
+
+Có thể đặt trực tiếp code block trong phần tổng kết với thao tác ngắn và thường dùng. Khi không in lại code, dẫn chính xác đến số mục kèm tên hàm, số ví dụ hoặc tên biến thể. Nếu một ví dụ có nhiều phiên bản, chỉ rõ phiên bản cần chép. Tham chiếu phải dùng được trên sách giấy.
+
+Bảng sau minh họa cách chọn snippet theo nhu cầu trong chương ADC.
+
+| Tôi cần làm gì? | Dùng gì? | Điều kiện và kết quả | Chép ở đâu? |
+|---|---|---|---|
+| Đọc điện áp cảm biến | `analogReadMilliVolts(pinA)` | Chọn thang chung phù hợp. Trả về số mV đã hiệu chuẩn. | 07.4 · Ví dụ 2 |
+| Theo dõi vị trí tương đối của núm xoay | `analogRead(pinA)` | Trong vùng ADC còn phân biệt được vị trí, đọc mã thô, mặc định 12 bit. | 07.4 · Ví dụ 1 |
+| Đo mức dao động trong một nhóm mẫu | `readGroup(pinA)` | Chờ đủ 8 mẫu. Nhận min, max, mẫu cuối và trung bình theo mV. | 07.6 · Ví dụ 3 · `GroupMv` và `readGroup()` |
+| Làm mượt và cập nhật sau mỗi mẫu | `Mean4` | Đưa vào từng số đo mV, nhận trung bình trượt của tối đa 4 mẫu gần nhất. | 07.6 · Muốn có kết quả sau mỗi mẫu · `Mean4` |
+
+Chọn số cột và cách nhóm theo nội dung và khổ sách. Đừng bắt người đọc mở thử nhiều đoạn, phân tích ngược code hoặc nhớ bố cục chương để tìm đúng snippet.
+
+#### 3.2.4. Mức độ cô đọng
+
+Ưu tiên giá trị tra cứu trên mỗi đơn vị diện tích. Dùng bảng, code block, sơ đồ nhỏ, hình minh họa hoặc danh sách tùy loại thông tin. Không đặt giới hạn cứng về số trang của phần tổng kết.
+
+Cho phép **lặp lại có chủ đích** những kết luận, bảng thông số, cảnh báo và snippet quan trọng từ nội dung chính khi việc lặp lại giúp người đọc sử dụng sách nhanh hơn. Không sao chép máy móc toàn bộ chương vào phần tổng kết.
 
 ## 4. Giọng văn và hài hước
 
@@ -308,8 +370,18 @@ Dùng các câu hỏi này khi biên soạn và phản biện. Chọn những c�
 - Hình ảnh vừa hữu ích vừa tạo bản sắc, có đúng kỹ thuật và đọc được khi in không?
 - Code và phần cứng có đủ để sử dụng mà không phụ thuộc repo không? API có xuất hiện đúng lúc và được nối vào cơ chế thực tế không?
 - Chương có ví dụ thực tế hoặc câu chuyện công nghệ đáng nhớ khi thích hợp không?
-- Cuối chương có phần tổng kết đủ gọn để tra cứu? Có liên kết đến chương khác khi thực sự hữu ích?
+- Có liên kết đến chương khác khi thực sự hữu ích?
 - Nội dung nào thừa vì chỉ phục vụ template, pipeline hoặc quá trình tự kiểm tra của AI? Đã chuyển các ghi chú trạng thái kiểm thử/biên tập sang trao đổi với tác giả, đồng thời giữ đầy đủ cảnh báo kỹ thuật cần thiết theo mục 7.3 chưa?
+
+### 9.1. Kiểm tra trải nghiệm tra cứu độc lập
+
+- Nếu che nội dung chính và chỉ đọc phần tổng kết, người đọc có nắm được phần lớn kiến thức cốt lõi và cách sử dụng không?
+- Người đọc có thể chọn đúng API mà không phải tự nghiên cứu lại sự khác biệt giữa các lựa chọn không?
+- Khi biết việc cần làm nhưng chưa biết tên hàm, người đọc có tìm được snippet phù hợp không?
+- Trước khi mở code, người đọc có nhận ra đoạn nào đáp ứng đúng nhu cầu của mình không?
+- Các tham chiếu có dẫn đến đúng mục, ví dụ, hàm hoặc biến thể cần chép không?
+- Nếu chỉ đọc tổng kết rồi chép code, người đọc có thể bỏ sót ràng buộc nào dẫn đến sai kết quả, lỗi âm thầm hoặc hư hỏng phần cứng không?
+- Có thông tin thường xuyên cần tra mà người đọc vẫn phải lật tìm trong phần giải thích dài không?
 
 ## 10. Những điểm còn cần tác giả duyệt
 
