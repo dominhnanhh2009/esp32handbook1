@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="395" viewBox="0 0 760 395" font-family="Arial, sans-serif">
+  <title>Nguyên lý DAC 8-bit và vai trò của điện áp tham chiếu Vref</title>
+  <rect width="760" height="395" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Nguyên lý bậc thang 8-bit và vai trò của điện áp tham chiếu Vref</text>
+
+  <!-- Left panel: Staircase quantization concept -->
+  <rect x="16" y="44" width="356" height="296" rx="8" fill="#f9fbfb" stroke="#d3dde0" stroke-width="1.2"/>
+  <text x="194" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#216956">A. Số nguyên 8-bit → 256 bậc điện áp</text>
+
+  <!-- Axes for Panel A: origin (68, 286), top (68, 96), right (346, 286) -->
+  <line x1="68" y1="286" x2="348" y2="286" stroke="#202c31" stroke-width="1.6"/>
+  <polygon points="348,282 356,286 348,290" fill="#202c31"/>
+  <line x1="68" y1="286" x2="68" y2="88" stroke="#202c31" stroke-width="1.6"/>
+  <polygon points="64,90 68,82 72,90" fill="#202c31"/>
+
+  <text x="58" y="88" text-anchor="end" font-size="10.5" font-weight="700" fill="#202c31">V_out</text>
+  <text x="196" y="317" text-anchor="middle" font-size="10.5" font-weight="700" fill="#202c31">Mã số (code)</text>
+
+  <!-- Vref reference line -->
+  <line x1="68" y1="106" x2="340" y2="106" stroke="#b85d19" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="62" y="110" text-anchor="end" font-size="10.5" font-weight="700" fill="#8c4411">Vref</text>
+  <text x="62" y="199" text-anchor="end" font-size="10" fill="#505e64">½ Vref</text>
+  <text x="62" y="289" text-anchor="end" font-size="10.5" fill="#505e64">0 V</text>
+  <line x1="65" y1="196" x2="71" y2="196" stroke="#505e64" stroke-width="1.2"/>
+
+  <!-- Ideal straight dashed line -->
+  <line x1="68" y1="286" x2="324" y2="106" stroke="#9aa7ac" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+  <!-- Staircase (illustrative 8 big steps representing 256 fine steps) -->
+  <path d="M68 286 H100 V263.5 H132 V241 H164 V218.5 H196 V196 H228 V173.5 H260 V151 H292 V128.5 H324 V106 H340" stroke="#216956" stroke-width="2.4" fill="none"/>
+
+  <!-- Step height callout ΔV -->
+  <path d="M196 196 H216 M196 218.5 H216 M211 196 V218.5" stroke="#b83b32" stroke-width="1.3"/>
+  <text x="222" y="211" font-size="10.5" font-weight="700" fill="#b83b32">1 bậc ΔV = Vref / 255</text>
+
+  <!-- X-axis ticks -->
+  <line x1="68" y1="283" x2="68" y2="289" stroke="#202c31" stroke-width="1.2"/>
+  <text x="68" y="302" text-anchor="middle" font-size="10" fill="#505e64">0</text>
+  <line x1="196" y1="283" x2="196" y2="289" stroke="#202c31" stroke-width="1.2"/>
+  <text x="196" y="302" text-anchor="middle" font-size="10" fill="#505e64">128</text>
+  <line x1="324" y1="283" x2="324" y2="289" stroke="#202c31" stroke-width="1.2"/>
+  <text x="324" y="302" text-anchor="middle" font-size="10" fill="#505e64">255</text>
+
+  <text x="194" y="333" text-anchor="middle" font-size="10.2" fill="#505e64">(Minh họa phóng to bậc; thực tế 8-bit có 256 mức mịn)</text>
+
+  <!-- Right panel: Vref acts as the ruler height -->
+  <rect x="388" y="44" width="356" height="296" rx="8" fill="#f9fbfb" stroke="#d3dde0" stroke-width="1.2"/>
+  <text x="566" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#8c4411">B. Vref quyết định chiều cao cả thước đo</text>
+
+  <!-- Case 1: Vref = 3.30 V -->
+  <rect x="414" y="92" width="132" height="194" rx="5" fill="#e5efeb" stroke="#216956" stroke-width="1.6"/>
+  <text x="480" y="112" text-anchor="middle" font-size="11.5" font-weight="700" fill="#216956">Vref = 3,30 V</text>
+  <text x="480" y="128" text-anchor="middle" font-size="10.2" fill="#505e64">(nguồn sạch, ổn định)</text>
+  <!-- Mid marker code=128 -->
+  <line x1="414" y1="189" x2="546" y2="189" stroke="#216956" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="480" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#202c31">code = 128</text>
+  <text x="480" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#216956">→ 1,66 V</text>
+  <text x="480" y="236" text-anchor="middle" font-size="10.5" fill="#202c31">code 255 → 3,30 V</text>
+  <text x="480" y="254" text-anchor="middle" font-size="10.5" fill="#505e64">ΔV ≈ 12,94 mV</text>
+  <text x="480" y="276" text-anchor="middle" font-size="10" fill="#505e64">code 0 → 0 V (lý thuyết)</text>
+
+  <!-- Case 2: Vref sags to 3.10 V -->
+  <rect x="586" y="108" width="132" height="178" rx="5" fill="#faf0de" stroke="#b85d19" stroke-width="1.6"/>
+  <text x="652" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8c4411">Vref sụt còn 3,10 V</text>
+  <text x="652" y="144" text-anchor="middle" font-size="10.2" fill="#505e64">(cáp USB yếu / Wi-Fi)</text>
+  <!-- Mid marker code=128 -->
+  <line x1="586" y1="197" x2="718" y2="197" stroke="#b85d19" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="652" y="190" text-anchor="middle" font-size="11" font-weight="700" fill="#202c31">Cùng code = 128</text>
+  <text x="652" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="#b83b32">→ tụt còn 1,56 V!</text>
+  <text x="652" y="242" text-anchor="middle" font-size="10.5" fill="#202c31">code 255 → 3,10 V</text>
+  <text x="652" y="259" text-anchor="middle" font-size="10.5" fill="#505e64">ΔV ≈ 12,16 mV</text>
+  <text x="652" y="278" text-anchor="middle" font-size="10" fill="#505e64">code 0 → 0 V (lý thuyết)</text>
+
+  <!-- Sag arrow -->
+  <line x1="546" y1="92" x2="582" y2="92" stroke="#b83b32" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <line x1="566" y1="92" x2="566" y2="108" stroke="#b83b32" stroke-width="1.6"/>
+  <polygon points="562,104 566,110 570,104" fill="#b83b32"/>
+
+  <text x="566" y="308" text-anchor="middle" font-size="10.8" font-weight="700" fill="#202c31">Trên ESP32 Classic: Vref nối thẳng vào VDD3P3_RTC</text>
+  <text x="566" y="325" text-anchor="middle" font-size="10.5" fill="#505e64">Code không đổi, nhưng nguồn 3,3 V lệch thì V_out lệch theo.</text>
+
+  <!-- Footer formula bar -->
+  <rect x="16" y="352" width="728" height="30" rx="6" fill="#e5efeb"/>
+  <text x="380" y="372" text-anchor="middle" font-size="12" font-weight="700" fill="#216956">Công thức lý tưởng:  V_out = Vref × (code / 255)   với  code ∈ [0..255]</text>
+</svg>

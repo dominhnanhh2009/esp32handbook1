@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" font-family="Arial, sans-serif">
+  <title>Biểu đồ thời gian hành vi thực thi của dacWrite() và dacDisable()</title>
+  <rect width="760" height="340" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Khi nào hàm trả về và phần cứng DAC làm gì ở nền?</text>
+
+  <!-- Lane 1: CPU / Firmware -->
+  <rect x="14" y="48" width="118" height="106" rx="7" fill="#e5efeb" stroke="#216956" stroke-width="1.4"/>
+  <text x="73" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#216956">CPU / Firmware</text>
+  <text x="73" y="108" text-anchor="middle" font-size="10" fill="#505e64">(luồng chương trình</text>
+  <text x="73" y="123" text-anchor="middle" font-size="10" fill="#505e64">loop() / setup())</text>
+
+  <!-- Lane 2: DAC Hardware + GPIO25 -->
+  <rect x="14" y="172" width="118" height="114" rx="7" fill="#faf0de" stroke="#b85d19" stroke-width="1.4"/>
+  <text x="73" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#8c4411">Phần cứng DAC</text>
+  <text x="73" y="232" text-anchor="middle" font-size="10" fill="#505e64">Điện áp vật lý</text>
+  <text x="73" y="247" text-anchor="middle" font-size="10" fill="#505e64">trên GPIO25</text>
+
+  <!-- Horizontal timeline guides -->
+  <line x1="168" y1="100" x2="736" y2="100" stroke="#cfd8dc" stroke-width="1.5"/>
+  <line x1="168" y1="274" x2="736" y2="274" stroke="#9aa7ac" stroke-width="1.2"/>
+  <text x="163" y="278" text-anchor="end" font-size="9.5" fill="#505e64">0 V</text>
+  <text x="163" y="190" text-anchor="end" font-size="9.5" fill="#505e64">3,3 V</text>
+
+  <!-- Event 1: dacWrite(25, 128) at x=190 -->
+  <rect x="176" y="64" width="142" height="44" rx="5" fill="#216956"/>
+  <text x="247" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">dacWrite(25, 128)</text>
+  <text x="247" y="99" text-anchor="middle" font-size="9.6" fill="#e5efeb">periman gắn DAC + bật</text>
+  <line x1="210" y1="108" x2="210" y2="274" stroke="#216956" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <!-- CPU free segment 1 -->
+  <rect x="326" y="84" width="114" height="24" rx="4" fill="#f2f5f6" stroke="#9aa7ac" stroke-width="1"/>
+  <text x="383" y="100" text-anchor="middle" font-size="10" fill="#505e64">CPU làm việc khác</text>
+
+  <!-- Event 2: dacWrite(25, 200) at x=450 -->
+  <rect x="448" y="64" width="128" height="44" rx="5" fill="#216956"/>
+  <text x="512" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">dacWrite(25, 200)</text>
+  <text x="512" y="99" text-anchor="middle" font-size="9.6" fill="#e5efeb">Ghi thanh ghi (trả ngay)</text>
+  <line x1="472" y1="108" x2="472" y2="274" stroke="#216956" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <!-- Event 3: dacDisable(25) at x=608 -->
+  <rect x="606" y="64" width="126" height="44" rx="5" fill="#b83b32"/>
+  <text x="669" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">dacDisable(25)</text>
+  <text x="669" y="99" text-anchor="middle" font-size="9.6" fill="#fbeaea">Tắt kênh, tháo periman</text>
+  <line x1="628" y1="108" x2="628" y2="274" stroke="#b83b32" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <!-- Callout "Non-blocking" cleanly inside x=216..466 -->
+  <rect x="220" y="124" width="242" height="22" rx="4" fill="#e5efeb"/>
+  <text x="341" y="139" text-anchor="middle" font-size="10" font-weight="700" fill="#216956">Cả hai hàm đều non-blocking: trả bool ngay</text>
+
+  <!-- Voltage trace in Lane 2 -->
+  <!-- Before x=210: Hi-Z / old state -->
+  <line x1="168" y1="242" x2="210" y2="242" stroke="#9aa7ac" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="188" y="232" text-anchor="middle" font-size="9.5" fill="#505e64">Trước</text>
+
+  <!-- x=210..472: steady ~1.65V (y=228) -->
+  <path d="M210 242 V228 H472" stroke="#216956" stroke-width="2.8" fill="none"/>
+  <text x="342" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#216956">Giữ phẳng ~1,65 V liên tục</text>
+  <text x="342" y="250" text-anchor="middle" font-size="10" fill="#505e64">(không cần gọi lại trong loop)</text>
+
+  <!-- x=472..628: steady ~2.58V (y=198) -->
+  <path d="M472 228 V198 H628" stroke="#b85d19" stroke-width="2.8" fill="none"/>
+  <text x="550" y="189" text-anchor="middle" font-size="11" font-weight="700" fill="#8c4411">Nhảy ngay lên ~2,58 V</text>
+
+  <!-- After x=628: Hi-Z floating! -->
+  <path d="M628 198 Q650 228 672 238 T732 246" stroke="#b83b32" stroke-width="2.2" stroke-dasharray="5 3" fill="none"/>
+  <text x="688" y="212" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b83b32">Thả nổi (Hi-Z)</text>
+  <text x="688" y="261" text-anchor="middle" font-size="9.6" fill="#505e64">Cần pinMode()</text>
+  <text x="688" y="273" text-anchor="middle" font-size="9.6" fill="#505e64">nếu dùng lại GPIO</text>
+
+  <!-- Footer time arrow -->
+  <path d="M168 314 H722" stroke="#505e64" stroke-width="1.4"/>
+  <polygon points="722,310 732,314 722,318" fill="#505e64"/>
+  <text x="450" y="309" text-anchor="middle" font-size="11" fill="#505e64">Thời gian t</text>
+</svg>

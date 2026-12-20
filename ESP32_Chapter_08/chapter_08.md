@@ -638,7 +638,38 @@ Tuy nhiên, lọc RC luôn có **hai đánh đổi cố hữu**:
 1. **Gợn sóng (*ripple*) vs tốc độ phản hồi:** nếu chọn hằng số thời gian $\tau = R \cdot C$ lớn (ví dụ gấp nhiều lần chu kỳ PWM) để điện áp thật phẳng, đầu ra sẽ mất nhiều thời gian để leo lên mức mới mỗi khi bạn đổi duty. Ngược lại, muốn đầu ra phản hồi nhanh thì gợn sóng răng cưa lại lớn. (Tăng tần số PWM giúp giảm gợn sóng, nhưng lại gặp giới hạn đánh đổi độ phân giải ở mục 08.2.)
 2. **Trở kháng ra lớn:** điện áp sau lọc RC rất yếu dòng — nếu nối trực tiếp tải rút dòng qua nó, điện áp sẽ sụt mạnh trừ khi có thêm tầng đệm op-amp.
 
-Đó là lý do vì sao một số vi điều khiển tích hợp hẳn bộ **DAC** (*Digital-to-Analog Converter*) để tạo trực tiếp điện áp analog phẳng mà không cần đóng cắt PWM. Trong bốn board của sách này, **chỉ ESP32 Classic có hai kênh DAC tích hợp**, còn ESP32-S3 và ESP32-C3 không có. Chúng ta sẽ khảo sát kỹ DAC và đối chiếu trực tiếp nó với PWM qua lọc RC ở **Chương 09**.
+Nếu bạn chỉ cần một mức điện áp DC thay đổi chậm (ví dụ đặt ngưỡng cho mạch so sánh hoặc ngõ vào trở kháng cao) — đặc biệt khi đang dùng **ESP32-S3** hoặc **ESP32-C3** vốn không có DAC tích hợp — đoạn mã dưới đây dùng cấu hình **`25 kHz`, `10 bit`** ($25\,000 \times 1\,024 = 25,6\text{ MHz} \le 40\text{ MHz}$) chạy nhất quán trên cả bốn board kết hợp với mạch lọc RC `10 kΩ / 100 nF` ở Hình 08.13:
+
+```cpp
+// Reusable snippet — Tạo điện áp DC gần phẳng trên cả 4 board bằng PWM 25 kHz (10 bit) + mạch lọc RC
+// Yêu cầu phần cứng: mắc mạch lọc thông thấp RC (R = 10 kΩ nối tiếp, C = 100 nF xuống GND — Hình 08.13).
+// Chân gợi ý an toàn (mục 08.3): GPIO23 (Classic), GPIO4 (S3 DevKit/SuperMini), GPIO3 (C3 SuperMini).
+// Lưu ý: đợi tối thiểu ~5 ms (5τ) sau mỗi lần đổi mức để tụ nạp ổn định; không nối tải trở kháng thấp trực tiếp sau lọc RC.
+constexpr uint32_t PWM_RC_FREQ_HZ   = 25000;
+constexpr uint8_t  PWM_RC_RES_BITS  = 10;
+constexpr uint32_t PWM_RC_MAX_DUTY  = (1UL << PWM_RC_RES_BITS) - 1U;  // 1023
+
+bool initPwmRcDac(uint8_t pin) {
+  if (!ledcAttach(pin, PWM_RC_FREQ_HZ, PWM_RC_RES_BITS)) {
+    return false;
+  }
+  return ledcWrite(pin, 0);
+}
+
+bool pwmRcWriteMillivolts(uint8_t pin, uint32_t targetMv, uint32_t vccMv = 3300) {
+  if (vccMv == 0) {
+    return false;
+  }
+  uint32_t duty = PWM_RC_MAX_DUTY;
+  if (targetMv < vccMv) {
+    duty = static_cast<uint32_t>(
+        (static_cast<uint64_t>(targetMv) * PWM_RC_MAX_DUTY + (vccMv / 2U)) / vccMv);
+  }
+  return ledcWrite(pin, duty);
+}
+```
+
+Khi bài toán không chấp nhận độ trễ nạp tụ hay gợn sóng còn dư của lọc RC, một số vi điều khiển tích hợp hẳn bộ **DAC** (*Digital-to-Analog Converter*) để tạo trực tiếp điện áp analog phẳng mà không cần đóng cắt PWM. Trong bốn board của sách này, **chỉ ESP32 Classic có hai kênh DAC tích hợp**, còn ESP32-S3 và ESP32-C3 không có. Chúng ta sẽ khảo sát kỹ DAC và đối chiếu trực tiếp nó với PWM qua lọc RC ở **Chương 09**.
 
 Và cũng cần nhớ một ranh giới nữa: LEDC rất giỏi cho LED, servo, quạt và các xung độc lập thông thường, nhưng nếu bạn cần điều khiển mạch cầu H công suất lớn với **cặp xung nghịch pha đồng bộ**, **khoảng trễ chết (*dead time*)** để hai transistor không bao giờ chập nguồn cùng lúc, hay tự ngắt tức thời khi có tín hiệu quá dòng, đó là lãnh địa của ngoại vi chuyên dụng **MCPWM** ở **Chương 20**.
 
@@ -707,6 +738,7 @@ Mọi hàm dưới đây đều trả về ngay (**non-blocking**); sau khi ghi 
 | Điều khiển tốc độ quạt PC 4 dây `12 V` không gây tiếng rít | `initPwmFan()` + `setFanSpeedPercent()` | `25 kHz`, `8 bit`. Đo chân PWM hở mạch trước; đặt `FAN_INVERTED = true` nếu dùng mạch đệm open-drain cho pull-up `5 V`. | 08.5 · Reusable snippet `initPwmFan()` & `setFanSpeedPercent()` |
 | Phát và đổi cao độ còi thụ động (*passive buzzer*) không ngắt sóng | `setBuzzerTone(pin, freqHz)` (`ledcChangeFrequency()` + `ledcWrite()`) | Khởi tạo `ledcAttach(pin, 2000, 8)` trên timer riêng; truyền `0` để tắt tiếng. | 08.6 · Reusable snippet `setBuzzerTone()` |
 | Đổi tần số/độ phân giải một chân mà không làm hỏng chân PWM khác | `reattachPwmSafely()` | Cần còn ít nhất 1 timer trống (tối đa 4 trên S3/C3, 8 trên Classic). Tách khỏi timer cũ bằng `ledcDetach()`. | 08.6 · Reusable snippet `reattachPwmSafely()` |
+| Tạo điện áp DC đổi chậm gần phẳng trên cả 4 board (kể cả S3/C3) | `initPwmRcDac()` + `pwmRcWriteMillivolts()` | `25 kHz`, `10 bit` + mạch lọc RC (`10 kΩ`, `100 nF`, Hình 08.13). Đợi ~`5 ms` sau mỗi lần đổi mức; không gắn tải nặng trực tiếp. | 08.7 · Reusable snippet `pwmRcWriteMillivolts()` |
 
 ### 4. Lỗi thường gặp và cách nhận biết
 

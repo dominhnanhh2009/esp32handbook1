@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350" font-family="Arial, sans-serif">
+  <title>Bản đồ hỗ trợ DAC tích hợp trên bốn board mục tiêu</title>
+  <rect width="760" height="350" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Hỗ trợ DAC tích hợp trên bốn board của cuốn sách</text>
+
+  <!-- Card 1: ESP32 Classic (HAS DAC) -->
+  <rect x="18" y="46" width="354" height="248" rx="9" fill="#e5efeb" stroke="#216956" stroke-width="2"/>
+  <rect x="30" y="58" width="122" height="24" rx="12" fill="#216956"/>
+  <text x="91" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">CÓ DAC TÍCH HỢP</text>
+  <text x="164" y="75" font-size="12" font-weight="700" fill="#216956">SOC_DAC_SUPPORTED = 1</text>
+
+  <text x="32" y="106" font-size="15" font-weight="700" fill="#202c31">ESP32 Classic (D0WD-V3)</text>
+  <text x="32" y="124" font-size="11.2" fill="#505e64">2 kênh 8-bit cố định (không đổi chân qua GPIO Matrix)</text>
+
+  <!-- Pin boxes -->
+  <rect x="32" y="138" width="154" height="68" rx="6" fill="#ffffff" stroke="#216956" stroke-width="1.4"/>
+  <text x="109" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#216956">DAC1 → GPIO25</text>
+  <text x="109" y="176" text-anchor="middle" font-size="10.5" fill="#202c31">Hằng: DAC1 (kênh 0)</text>
+  <text x="109" y="193" text-anchor="middle" font-size="10" fill="#b83b32">Trùng ADC2 &amp; UART2 TX*</text>
+
+  <rect x="200" y="138" width="158" height="68" rx="6" fill="#ffffff" stroke="#216956" stroke-width="1.4"/>
+  <text x="279" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#216956">DAC2 → GPIO26</text>
+  <text x="279" y="176" text-anchor="middle" font-size="10.5" fill="#202c31">Hằng: DAC2 (kênh 1)</text>
+  <text x="279" y="193" text-anchor="middle" font-size="10" fill="#b83b32">Trùng ADC2 &amp; UART1 RX*</text>
+
+  <rect x="32" y="218" width="326" height="62" rx="6" fill="#ffffff" stroke="#b85d19" stroke-width="1.2"/>
+  <text x="44" y="236" font-size="11" font-weight="700" fill="#8c4411">*Lưu ý ánh xạ mặc định Arduino-ESP32 3.3.12 (Ch. 02):</text>
+  <text x="44" y="253" font-size="10.5" fill="#202c31">Nếu dùng Serial2 hoặc Serial1 mặc định, hãy đổi chân UART</text>
+  <text x="44" y="269" font-size="10.5" fill="#202c31">sang cặp GPIO khác để không đụng GPIO25 / GPIO26.</text>
+
+  <!-- Right column: 3 boards WITHOUT DAC -->
+  <rect x="388" y="46" width="354" height="248" rx="9" fill="#fbeaea" stroke="#b83b32" stroke-width="1.8"/>
+  <rect x="400" y="58" width="144" height="24" rx="12" fill="#b83b32"/>
+  <text x="472" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">KHÔNG CÓ DAC NỘI</text>
+  <text x="554" y="75" font-size="11.5" font-weight="700" fill="#b83b32">Không có dacWrite()</text>
+
+  <!-- Board list -->
+  <rect x="402" y="96" width="326" height="34" rx="6" fill="#ffffff" stroke="#d8a29e" stroke-width="1.2"/>
+  <text x="416" y="117" font-size="12.5" font-weight="700" fill="#202c31">ESP32-S3 DevKit N16R8</text>
+  <text x="714" y="117" text-anchor="end" font-size="11" font-weight="700" fill="#b83b32">Không có DAC</text>
+
+  <rect x="402" y="138" width="326" height="34" rx="6" fill="#ffffff" stroke="#d8a29e" stroke-width="1.2"/>
+  <text x="416" y="159" font-size="12.5" font-weight="700" fill="#202c31">ESP32-S3 SuperMini N4R2</text>
+  <text x="714" y="159" text-anchor="end" font-size="11" font-weight="700" fill="#b83b32">Không có DAC</text>
+
+  <rect x="402" y="180" width="326" height="34" rx="6" fill="#ffffff" stroke="#d8a29e" stroke-width="1.2"/>
+  <text x="416" y="201" font-size="12.5" font-weight="700" fill="#202c31">ESP32-C3 SuperMini</text>
+  <text x="714" y="201" text-anchor="end" font-size="11" font-weight="700" fill="#b83b32">Không có DAC</text>
+
+  <rect x="402" y="224" width="326" height="56" rx="6" fill="#faf0de" stroke="#b85d19" stroke-width="1.2"/>
+  <text x="414" y="242" font-size="11" font-weight="700" fill="#8c4411">Hướng thay thế trên S3 và C3 (xem mục 09.6):</text>
+  <text x="414" y="258" font-size="10.5" fill="#202c31">• Cần DC đổi chậm, ít linh kiện → PWM + mạch lọc RC</text>
+  <text x="414" y="273" font-size="10.5" fill="#202c31">• Cần chính xác / 12-bit / sóng nhanh → DAC ngoài I²C/SPI</text>
+
+  <!-- Footer bar -->
+  <rect x="18" y="308" width="724" height="30" rx="6" fill="#f2f5f6"/>
+  <text x="380" y="328" text-anchor="middle" font-size="11.5" font-weight="700" fill="#202c31">Mẹo viết code đa board: luôn bọc lời gọi dacWrite() / dacDisable() trong  #if SOC_DAC_SUPPORTED ... #endif</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="370" viewBox="0 0 760 370" font-family="Arial, sans-serif">
+  <title>Đối chiếu đáp ứng bước giữa DAC tích hợp và PWM 25 kHz qua mạch lọc RC</title>
+  <rect width="760" height="370" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Đáp ứng bước khi nhảy từ 0,80 V lên 2,50 V: DAC thực vs PWM + lọc RC</text>
+
+  <!-- Plot coordinates: x=90..720 (0..8 ms), step command at x=190 (t=0 ms), 1 ms = 65px -->
+  <!-- y: 3.3V -> 64, 2.50V -> 114, 0.80V -> 220, 0V -> 270 -->
+  <line x1="90" y1="270" x2="726" y2="270" stroke="#202c31" stroke-width="1.5"/>
+  <line x1="90" y1="270" x2="90" y2="54" stroke="#202c31" stroke-width="1.5"/>
+
+  <!-- Horizontal reference lines -->
+  <line x1="90" y1="114" x2="720" y2="114" stroke="#cfd8dc" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="90" y1="220" x2="720" y2="220" stroke="#cfd8dc" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <!-- Y labels -->
+  <text x="82" y="68" text-anchor="end" font-size="10.2" fill="#505e64">3,30 V</text>
+  <text x="82" y="118" text-anchor="end" font-size="10.8" font-weight="700" fill="#202c31">2,50 V</text>
+  <text x="82" y="224" text-anchor="end" font-size="10.8" font-weight="700" fill="#202c31">0,80 V</text>
+  <text x="82" y="274" text-anchor="end" font-size="10.2" fill="#505e64">0,00 V</text>
+
+  <!-- Command timestamp line t=0 at x=190 -->
+  <line x1="190" y1="58" x2="190" y2="274" stroke="#505e64" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="190" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#202c31">Lệnh đổi mức (t = 0)</text>
+
+  <!-- 5*tau marker at x=190 + 5*65 = 515 (t=5 ms) -->
+  <line x1="515" y1="114" x2="515" y2="274" stroke="#b85d19" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text x="515" y="288" text-anchor="middle" font-size="10.2" font-weight="700" fill="#8c4411">5τ = 5 ms</text>
+  <text x="190" y="288" text-anchor="middle" font-size="10.2" fill="#505e64">0 ms</text>
+  <text x="320" y="288" text-anchor="middle" font-size="10.2" fill="#505e64">2 ms</text>
+  <text x="645" y="288" text-anchor="middle" font-size="10.2" fill="#505e64">7 ms</text>
+
+  <!-- Curve 1: True DAC (instant crisp step at x=190 from y=220 to y=114, flat!) -->
+  <path d="M90 220 H190 L195 114 H720" stroke="#216956" stroke-width="2.8" fill="none"/>
+
+  <!-- Curve 2: PWM 25 kHz + RC (10 kΩ, 100 nF => tau = 1 ms) exponential rise with subtle ripple -->
+  <!-- At x=190 (t=0): y=220. t=1ms (255): 220 - 106*0.632 = 153. t=2ms (320): 220 - 106*0.865 = 128.3. t=3ms (385): 119.3. t=4ms (450): 115.9. t=5ms (515): 114.7 -->
+  <!-- Add visible stylized sawtooth ripple (+-4px) to show residual ripple conceptually -->
+  <path d="M90 223 L106 217 L122 223 L138 217 L154 223 L170 217 L186 223 L190 220
+           L206 196 L222 184 L238 168 L255 156 L271 144 L287 139 L303 131 L320 132
+           L336 123 L352 126 L368 119 L385 123 L401 116 L417 121 L433 114 L450 119
+           L466 113 L482 118 L498 112 L515 118 L531 112 L547 118 L563 112 L580 118
+           L596 112 L612 118 L628 112 L645 118 L661 112 L677 118 L693 112 L710 118 L720 114"
+        stroke="#b85d19" stroke-width="2.2" fill="none"/>
+
+  <!-- Callouts -->
+  <rect x="214" y="68" width="234" height="36" rx="5" fill="#e5efeb" stroke="#216956" stroke-width="1.2"/>
+  <text x="331" y="84" text-anchor="middle" font-size="10.8" font-weight="700" fill="#216956">DAC ESP32 Classic (GPIO25/26)</text>
+  <text x="331" y="98" text-anchor="middle" font-size="10" fill="#202c31">Nhảy gần tức thì (~µs), phẳng không ripple</text>
+
+  <rect x="268" y="176" width="232" height="54" rx="5" fill="#faf0de" stroke="#b85d19" stroke-width="1.2"/>
+  <text x="384" y="194" text-anchor="middle" font-size="10.8" font-weight="700" fill="#8c4411">PWM 25 kHz + lọc RC (10 kΩ, 100 nF)</text>
+  <text x="384" y="210" text-anchor="middle" font-size="10" fill="#202c31">Trễ ~5 ms để ổn định (τ = 1 ms), còn gợn</text>
+  <text x="384" y="224" text-anchor="middle" font-size="10" fill="#505e64">Đổi lại: chạy được trên cả S3 và C3!</text>
+
+  <!-- Arrow from callout to RC curve -->
+  <line x1="296" y1="176" x2="275" y2="152" stroke="#8c4411" stroke-width="1.3"/>
+  <polygon points="272,155 272,148 279,151" fill="#8c4411"/>
+
+  <!-- Ripple callout at right -->
+  <text x="646" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#b83b32">Gợn sóng còn dư (phóng to minh họa)</text>
+
+  <!-- Footer bar -->
+  <rect x="18" y="312" width="724" height="44" rx="6" fill="#f2f5f6"/>
+  <text x="380" y="330" text-anchor="middle" font-size="11" font-weight="700" fill="#202c31">Quy tắc chọn: cần đổi nhanh trên Classic → DAC nội  |  chỉ cần DC đổi chậm trên S3/C3 → PWM + lọc RC</text>
+  <text x="380" y="348" text-anchor="middle" font-size="10.6" fill="#505e64">Cần 12–16 bit, chính xác cao, rail-to-rail trên mọi board → DAC ngoài qua I²C/SPI (ví dụ MCP4725)</text>
+</svg>
