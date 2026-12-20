@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="305" viewBox="0 0 740 305" font-family="Arial, sans-serif">
+  <title>Sơ đồ nối dây an toàn cho RC servo với nguồn 5 V riêng và GND chung</title>
+  <rect width="740" height="305" fill="#ffffff"/>
+
+  <!-- ESP32 block -->
+  <rect x="24" y="44" width="185" height="178" rx="10" fill="#e5efeb" stroke="#216956" stroke-width="2"/>
+  <text x="116" y="74" text-anchor="middle" font-size="15.5" font-weight="700" fill="#216956">ESP32</text>
+  <text x="116" y="94" text-anchor="middle" font-size="11" fill="#505e64">Cấp nguồn qua USB</text>
+  <text x="116" y="114" text-anchor="middle" font-size="11" fill="#505e64">(Chân 3,3 V KHÔNG cấp</text>
+  <text x="116" y="129" text-anchor="middle" font-size="11" fill="#505e64">điện cho động cơ)</text>
+
+  <circle cx="209" cy="158" r="5" fill="#202c31"/>
+  <text x="197" y="162" text-anchor="end" font-size="12" font-weight="700" fill="#202c31">SERVO_PIN</text>
+
+  <circle cx="209" cy="200" r="5" fill="#202c31"/>
+  <text x="197" y="204" text-anchor="end" font-size="12" font-weight="700" fill="#202c31">GND</text>
+
+  <!-- External 5V supply block -->
+  <rect x="274" y="20" width="196" height="98" rx="10" fill="#faf0de" stroke="#b85d19" stroke-width="2"/>
+  <text x="372" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#8c4411">Nguồn 5 V ngoài</text>
+  <text x="372" y="64" text-anchor="middle" font-size="11" fill="#505e64">Adapter 5 V (≥ 1 A) hoặc</text>
+  <text x="372" y="80" text-anchor="middle" font-size="11" fill="#505e64">bộ pin 4 × AA (4,8–6 V)</text>
+
+  <circle cx="470" cy="96" r="5" fill="#b83b32"/>
+  <text x="458" y="100" text-anchor="end" font-size="11.5" font-weight="700" fill="#b83b32">+5 V</text>
+
+  <!-- GND terminal on left-bottom of power supply so vertical wire never crosses Signal label -->
+  <circle cx="294" cy="118" r="5" fill="#202c31"/>
+  <text x="306" y="110" font-size="11.5" font-weight="700" fill="#202c31">GND (−)</text>
+
+  <!-- RC Servo block -->
+  <rect x="528" y="62" width="188" height="164" rx="10" fill="#f0f4f5" stroke="#202c31" stroke-width="2"/>
+  <text x="622" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#202c31">RC Servo</text>
+  <text x="622" y="109" text-anchor="middle" font-size="11" fill="#505e64">50 Hz · 1 000–2 000 µs</text>
+
+  <circle cx="528" cy="128" r="5" fill="#b83b32"/>
+  <text x="540" y="132" font-size="12" font-weight="700" fill="#b83b32">VCC (đỏ)</text>
+
+  <circle cx="528" cy="158" r="5" fill="#b85d19"/>
+  <text x="540" y="162" font-size="12" font-weight="700" fill="#8c4411">Signal (cam / vàng)</text>
+
+  <circle cx="528" cy="200" r="5" fill="#202c31"/>
+  <text x="540" y="204" font-size="12" font-weight="700" fill="#202c31">GND (nâu / đen)</text>
+
+  <!-- +5V wire -->
+  <path d="M470 96 H502 V128 H528" stroke="#b83b32" stroke-width="2.8" fill="none"/>
+  <text x="498" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b83b32">Nguồn lực</text>
+
+  <!-- GND vertical drop from supply at x=294 (with clean hop or behind) -->
+  <path d="M294 118 V150 M294 166 V200" stroke="#202c31" stroke-width="3" fill="none"/>
+  <!-- Small bridge arc over signal wire at (294,158) -->
+  <path d="M294 150 A8 8 0 0 1 294 166" stroke="#202c31" stroke-width="2.5" fill="none"/>
+
+  <!-- Signal wire -->
+  <path d="M209 158 H528" stroke="#b85d19" stroke-width="2.6" fill="none"/>
+  <rect x="314" y="141" width="194" height="34" rx="4" fill="#ffffff" stroke="#b85d19" stroke-width="1"/>
+  <text x="411" y="155" text-anchor="middle" font-size="10.8" font-weight="700" fill="#8c4411">Tín hiệu PWM 3,3 V (chỉ µA)</text>
+  <text x="411" y="169" text-anchor="middle" font-size="9.8" fill="#505e64">(tùy chọn: thêm R 330 Ω – 1 kΩ)</text>
+
+  <!-- Common GND wire -->
+  <path d="M209 200 H528" stroke="#202c31" stroke-width="3" fill="none"/>
+  <circle cx="294" cy="200" r="5.5" fill="#202c31"/>
+
+  <path d="M370 200 V236 M352 236 H388 M358 243 H382 M364 250 H376" stroke="#202c31" stroke-width="2.2" fill="none"/>
+  <circle cx="370" cy="200" r="4.5" fill="#202c31"/>
+  <text x="370" y="270" text-anchor="middle" font-size="12" font-weight="700" fill="#202c31">Bắt buộc nối chung GND giữa ESP32, nguồn 5 V và servo</text>
+  <text x="370" y="288" text-anchor="middle" font-size="11" fill="#505e64">Thiếu GND chung: mạch nhận của servo không có mốc 0 V để đọc xung PWM</text>
+</svg>

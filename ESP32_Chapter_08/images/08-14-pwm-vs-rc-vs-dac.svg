@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" viewBox="0 0 760 410" font-family="Arial, sans-serif">
+  <title>So sánh PWM 50%, PWM qua mạch lọc thông thấp RC và ngõ ra DAC phẳng</title>
+  <rect width="760" height="410" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Cùng mục tiêu 1,65 V: nhìn ba tín hiệu trên dao động ký</text>
+
+  <!-- Track 1: Raw PWM 50% -->
+  <rect x="14" y="46" width="166" height="96" rx="7" fill="#e5efeb"/>
+  <text x="97" y="72" text-anchor="middle" font-size="13.5" font-weight="700" fill="#216956">1. PWM thô (50%)</text>
+  <text x="97" y="92" text-anchor="middle" font-size="11" fill="#202c31">Luôn nhảy 0 V ↔ 3,3 V</text>
+  <text x="97" y="110" text-anchor="middle" font-size="11" fill="#505e64">Không bao giờ đứng</text>
+  <text x="97" y="125" text-anchor="middle" font-size="11" fill="#505e64">yên ở 1,65 V</text>
+
+  <!-- Plot 1: x=228..728, y=132 (0V) to 56 (3.3V), mid=94 (1.65V) -->
+  <line x1="224" y1="132" x2="732" y2="132" stroke="#9aa7ac" stroke-width="1"/>
+  <line x1="228" y1="94" x2="728" y2="94" stroke="#b85d19" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="220" y="60" text-anchor="end" font-size="10.5" fill="#505e64">3,3 V</text>
+  <text x="220" y="98" text-anchor="end" font-size="10.5" font-weight="700" fill="#b85d19">1,65 V</text>
+  <text x="220" y="135" text-anchor="end" font-size="10.5" fill="#505e64">0 V</text>
+  <path d="M228 132 V56 H278 V132 H328 V56 H378 V132 H428 V56 H478 V132 H528 V56 H578 V132 H628 V56 H678 V132 H728" stroke="#202c31" stroke-width="2.3" fill="none"/>
+
+  <!-- Track 2: PWM + RC low-pass filter -->
+  <rect x="14" y="162" width="166" height="96" rx="7" fill="#faf0de"/>
+  <text x="97" y="188" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8c4411">2. PWM + lọc RC</text>
+  <text x="97" y="208" text-anchor="middle" font-size="11" fill="#202c31">Tụ điện làm phẳng bớt</text>
+  <text x="97" y="226" text-anchor="middle" font-size="11" fill="#505e64">Vẫn còn gợn (ripple)</text>
+  <text x="97" y="241" text-anchor="middle" font-size="11" fill="#505e64">và trễ khi đổi mức</text>
+
+  <!-- Plot 2: y=248 (0V), mid=210 (1.65V), top=172 (3.3V) -->
+  <line x1="224" y1="248" x2="732" y2="248" stroke="#9aa7ac" stroke-width="1"/>
+  <line x1="228" y1="210" x2="728" y2="210" stroke="#b85d19" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="220" y="176" text-anchor="end" font-size="10.5" fill="#505e64">3,3 V</text>
+  <text x="220" y="214" text-anchor="end" font-size="10.5" font-weight="700" fill="#b85d19">1,65 V</text>
+  <text x="220" y="251" text-anchor="end" font-size="10.5" fill="#505e64">0 V</text>
+  <!-- Exponential rise then sawtooth ripple around y=210 (200 to 220) -->
+  <path d="M228 248 Q258 224 278 214 L328 222 L378 201 L428 219 L478 200 L528 220 L578 200 L628 220 L678 200 L728 220" stroke="#b85d19" stroke-width="2.4" fill="none"/>
+  <!-- Ripple callout -->
+  <path d="M578 200 H604 M578 220 H604 M596 200 V220" stroke="#b83b32" stroke-width="1.2"/>
+  <text x="610" y="196" font-size="10.5" font-weight="700" fill="#b83b32">Gợn sóng (ripple)</text>
+  <text x="262" y="194" font-size="10.5" fill="#505e64">Trễ nạp tụ</text>
+
+  <!-- Track 3: True DAC output -->
+  <rect x="14" y="278" width="166" height="96" rx="7" fill="#e5efeb" stroke="#216956" stroke-width="1.2"/>
+  <text x="97" y="304" text-anchor="middle" font-size="13.5" font-weight="700" fill="#216956">3. DAC thực (Ch. 09)</text>
+  <text x="97" y="324" text-anchor="middle" font-size="11" fill="#202c31">Tạo thẳng mức 1,65 V</text>
+  <text x="97" y="342" text-anchor="middle" font-size="11" fill="#505e64">Không đóng cắt PWM,</text>
+  <text x="97" y="357" text-anchor="middle" font-size="11" fill="#505e64">chỉ có trên ESP32 Classic</text>
+
+  <!-- Plot 3: y=364 (0V), mid=326 (1.65V), top=288 (3.3V) -->
+  <line x1="224" y1="364" x2="732" y2="364" stroke="#9aa7ac" stroke-width="1"/>
+  <text x="220" y="292" text-anchor="end" font-size="10.5" fill="#505e64">3,3 V</text>
+  <text x="220" y="330" text-anchor="end" font-size="10.5" font-weight="700" fill="#216956">1,65 V</text>
+  <text x="220" y="367" text-anchor="end" font-size="10.5" fill="#505e64">0 V</text>
+  <path d="M228 326 H728" stroke="#216956" stroke-width="2.8" fill="none"/>
+  <text x="478" y="314" text-anchor="middle" font-size="11" font-weight="700" fill="#216956">Điện áp liên tục phẳng tại 1,65 V (chỉ có DAC tích hợp trên ESP32 Classic)</text>
+
+  <!-- Time arrow footer -->
+  <path d="M228 394 H718" stroke="#505e64" stroke-width="1.3"/>
+  <polygon points="718,390 728,394 718,398" fill="#505e64"/>
+  <text x="478" y="390" text-anchor="middle" font-size="11" fill="#505e64">Thời gian t</text>
+</svg>

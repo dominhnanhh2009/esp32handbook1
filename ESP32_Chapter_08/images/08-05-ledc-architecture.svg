@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400" font-family="Arial, sans-serif">
+  <title>Kiến trúc hai tầng của LEDC và cách phần cứng giải phóng CPU</title>
+  <rect width="760" height="400" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">A. Đường đi tín hiệu bên trong ngoại vi LEDC</text>
+
+  <!-- Clock box (wider for clean margin) -->
+  <rect x="14" y="64" width="124" height="106" rx="8" fill="#f0f4f5" stroke="#505e64" stroke-width="1.5"/>
+  <text x="76" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#202c31">Clock nguồn</text>
+  <text x="76" y="116" text-anchor="middle" font-size="10.5" fill="#505e64">Classic: APB 80 MHz</text>
+  <text x="76" y="136" text-anchor="middle" font-size="10.5" fill="#505e64">S3/C3: XTAL 40 MHz</text>
+  <text x="76" y="155" text-anchor="middle" font-size="10" fill="#505e64">(mặc định 3.3.12)</text>
+
+  <path d="M138 92 H166 M138 144 H166" stroke="#202c31" stroke-width="1.8" fill="none"/>
+  <polygon points="166,87 176,92 166,97" fill="#202c31"/>
+  <polygon points="166,139 176,144 166,149" fill="#202c31"/>
+
+  <rect x="176" y="46" width="164" height="154" rx="8" fill="#faf0de" stroke="#b85d19" stroke-width="1.5"/>
+  <text x="258" y="66" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8c4411">Timers (nhịp &amp; số bit)</text>
+
+  <rect x="190" y="76" width="136" height="48" rx="6" fill="#ffffff" stroke="#b85d19" stroke-width="1.2"/>
+  <text x="258" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#202c31">Timer 0</text>
+  <text x="258" y="114" text-anchor="middle" font-size="11" fill="#505e64">5 kHz · 8 bit</text>
+
+  <rect x="190" y="136" width="136" height="48" rx="6" fill="#ffffff" stroke="#b85d19" stroke-width="1.2"/>
+  <text x="258" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#202c31">Timer 1</text>
+  <text x="258" y="174" text-anchor="middle" font-size="11" fill="#505e64">50 Hz · 14 bit</text>
+
+  <path d="M326 95 H378 M352 95 V126 H378 M326 164 H378" stroke="#202c31" stroke-width="1.8" fill="none"/>
+  <polygon points="378,90 388,95 378,100" fill="#202c31"/>
+  <polygon points="378,121 388,126 378,131" fill="#202c31"/>
+  <polygon points="378,159 388,164 378,169" fill="#202c31"/>
+
+  <rect x="388" y="46" width="164" height="154" rx="8" fill="#e5efeb" stroke="#216956" stroke-width="1.5"/>
+  <text x="470" y="66" text-anchor="middle" font-size="12.5" font-weight="700" fill="#216956">Channels (duty riêng)</text>
+
+  <rect x="402" y="76" width="136" height="32" rx="5" fill="#ffffff" stroke="#216956" stroke-width="1.2"/>
+  <text x="470" y="96" text-anchor="middle" font-size="11.5" fill="#202c31">Ch 0 · duty = 64</text>
+
+  <rect x="402" y="114" width="136" height="32" rx="5" fill="#ffffff" stroke="#216956" stroke-width="1.2"/>
+  <text x="470" y="134" text-anchor="middle" font-size="11.5" fill="#202c31">Ch 1 · duty = 192</text>
+
+  <rect x="402" y="152" width="136" height="32" rx="5" fill="#ffffff" stroke="#216956" stroke-width="1.2"/>
+  <text x="470" y="172" text-anchor="middle" font-size="11.5" fill="#202c31">Ch 2 · duty = 1229</text>
+
+  <path d="M538 92 H580 M538 130 H580 M538 168 H580" stroke="#202c31" stroke-width="1.8" fill="none"/>
+  <polygon points="580,87 590,92 580,97" fill="#202c31"/>
+  <polygon points="580,125 590,130 580,135" fill="#202c31"/>
+  <polygon points="580,163 590,168 580,173" fill="#202c31"/>
+
+  <rect x="590" y="62" width="154" height="128" rx="8" fill="#f0f4f5" stroke="#202c31" stroke-width="1.5"/>
+  <text x="667" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#202c31">GPIO Matrix → Chân</text>
+  <text x="667" y="106" text-anchor="middle" font-size="11.5" fill="#216956">LED 1 (5 kHz)</text>
+  <text x="667" y="138" text-anchor="middle" font-size="11.5" fill="#216956">LED 2 (5 kHz)</text>
+  <text x="667" y="170" text-anchor="middle" font-size="11.5" fill="#8c4411">Servo (50 Hz)</text>
+
+  <line x1="20" y1="220" x2="740" y2="220" stroke="#d5dde0" stroke-width="1.2"/>
+
+  <text x="380" y="244" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">B. CPU chỉ ghi cấu hình — phần cứng LEDC tự duy trì sóng xung</text>
+
+  <text x="20" y="284" font-size="12.5" font-weight="700" fill="#202c31">CPU (loop)</text>
+  <line x1="115" y1="280" x2="730" y2="280" stroke="#9aa7ac" stroke-width="1.5"/>
+  <rect x="122" y="264" width="96" height="30" rx="5" fill="#216956"/>
+  <text x="170" y="283" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">ledcAttach()</text>
+
+  <rect x="230" y="264" width="106" height="30" rx="5" fill="#216956"/>
+  <text x="283" y="283" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">ledcWrite(64)</text>
+
+  <rect x="346" y="264" width="164" height="30" rx="5" fill="#e5efeb" stroke="#216956" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="428" y="283" text-anchor="middle" font-size="11" fill="#202c31">Làm việc khác / đọc Serial</text>
+
+  <rect x="520" y="264" width="112" height="30" rx="5" fill="#b85d19"/>
+  <text x="576" y="283" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">ledcWrite(192)</text>
+
+  <rect x="642" y="264" width="84" height="30" rx="5" fill="#e5efeb" stroke="#216956" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="684" y="283" text-anchor="middle" font-size="11" fill="#202c31">Làm việc khác</text>
+
+  <line x1="283" y1="294" x2="283" y2="365" stroke="#216956" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="576" y1="294" x2="576" y2="365" stroke="#b85d19" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+  <text x="20" y="344" font-size="12.5" font-weight="700" fill="#216956">Phần cứng</text>
+  <text x="20" y="360" font-size="12.5" font-weight="700" fill="#216956">LEDC (chân)</text>
+  <line x1="115" y1="362" x2="730" y2="362" stroke="#9aa7ac" stroke-width="1"/>
+  <path d="M122 362 H283 V328 H295 V362 H331 V328 H343 V362 H379 V328 H391 V362 H427 V328 H439 V362 H475 V328 H487 V362 H523 V328 H535 V362 H576 V328 H612 V362 H624 V328 H660 V362 H672 V328 H708 V362 H726" stroke="#202c31" stroke-width="2.2" fill="none"/>
+
+  <text x="428" y="384" text-anchor="middle" font-size="11" fill="#216956">Duty 25% liên tục dù CPU đang làm việc khác</text>
+  <text x="652" y="384" text-anchor="middle" font-size="11" fill="#b85d19">Đổi sang 75%</text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="Arial, sans-serif">
+  <title>Xung đột khi hai chân LEDC dùng chung một timer và một chân đổi tần số</title>
+  <rect width="760" height="360" fill="#ffffff"/>
+
+  <!-- Left panel: Initial state (Shared Timer 0) -->
+  <rect x="16" y="16" width="350" height="328" rx="8" fill="#f7faf9" stroke="#216956" stroke-width="1.5"/>
+  <text x="191" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#216956">1. Ban đầu: tự động gộp vào Timer 0</text>
+  <text x="191" y="60" text-anchor="middle" font-size="11" fill="#505e64">Cùng cấu hình (1 000 Hz, 8 bit) → dùng chung timer</text>
+
+  <!-- Code box left -->
+  <rect x="30" y="72" width="322" height="54" rx="5" fill="#ffffff" stroke="#c8d6d1" stroke-width="1"/>
+  <text x="42" y="92" font-family="Consolas, monospace" font-size="11.5" fill="#202c31">ledcAttach(PIN_A, 1000, 8);</text>
+  <text x="42" y="112" font-family="Consolas, monospace" font-size="11.5" fill="#202c31">ledcAttach(PIN_B, 1000, 8);</text>
+
+  <!-- Timer 0 box -->
+  <rect x="111" y="144" width="160" height="52" rx="7" fill="#faf0de" stroke="#b85d19" stroke-width="1.8"/>
+  <text x="191" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#8c4411">Timer 0</text>
+  <text x="191" y="184" text-anchor="middle" font-size="11.5" fill="#202c31">1 000 Hz · 8 bit</text>
+
+  <!-- Branch arrows -->
+  <path d="M150 196 V220 H100 V242 M232 196 V220 H282 V242" stroke="#202c31" stroke-width="2" fill="none"/>
+  <polygon points="95,242 100,252 105,242" fill="#202c31"/>
+  <polygon points="277,242 282,252 287,242" fill="#202c31"/>
+
+  <!-- PIN A & PIN B boxes -->
+  <rect x="30" y="252" width="140" height="74" rx="6" fill="#e5efeb" stroke="#216956" stroke-width="1.5"/>
+  <text x="100" y="274" text-anchor="middle" font-size="12.5" font-weight="700" fill="#216956">PIN_A (Ch 0)</text>
+  <text x="100" y="294" text-anchor="middle" font-size="11" fill="#202c31">duty = 128 / 256</text>
+  <text x="100" y="312" text-anchor="middle" font-size="11" font-weight="700" fill="#216956">1 000 Hz · 50%</text>
+
+  <rect x="212" y="252" width="140" height="74" rx="6" fill="#e5efeb" stroke="#216956" stroke-width="1.5"/>
+  <text x="282" y="274" text-anchor="middle" font-size="12.5" font-weight="700" fill="#216956">PIN_B (Ch 1)</text>
+  <text x="282" y="294" text-anchor="middle" font-size="11" fill="#202c31">duty = 64 / 256</text>
+  <text x="282" y="312" text-anchor="middle" font-size="11" font-weight="700" fill="#216956">1 000 Hz · 25%</text>
+
+  <!-- Transition arrow between panels -->
+  <path d="M368 175 H390" stroke="#b83b32" stroke-width="2.6"/>
+  <polygon points="388,169 398,175 388,181" fill="#b83b32"/>
+
+  <!-- Right panel: After ledcChangeFrequency on PIN_B -->
+  <rect x="398" y="16" width="346" height="328" rx="8" fill="#fdf5f4" stroke="#b83b32" stroke-width="1.5"/>
+  <text x="571" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#b83b32">2. Sau khi đổi tần số chỉ trên PIN_B</text>
+  <text x="571" y="60" text-anchor="middle" font-size="11" fill="#505e64">Timer 0 bị ghi đè → PIN_A bị đổi theo âm thầm!</text>
+
+  <!-- Code box right -->
+  <rect x="412" y="72" width="318" height="54" rx="5" fill="#ffffff" stroke="#e5b8b4" stroke-width="1"/>
+  <text x="422" y="92" font-family="Consolas, monospace" font-size="11.2" fill="#b83b32">ledcChangeFrequency(PIN_B, 50, 14);</text>
+  <text x="422" y="112" font-family="Consolas, monospace" font-size="11.2" fill="#202c31">ledcWrite(PIN_B, 1229);</text>
+
+  <!-- Timer 0 box changed -->
+  <rect x="491" y="144" width="160" height="52" rx="7" fill="#fdecea" stroke="#b83b32" stroke-width="2"/>
+  <text x="571" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#b83b32">Timer 0 (đã đổi)</text>
+  <text x="571" y="184" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b83b32">50 Hz · 14 bit</text>
+
+  <!-- Branch arrows -->
+  <path d="M530 196 V220 H482 V242 M612 196 V220 H660 V242" stroke="#b83b32" stroke-width="2" fill="none"/>
+  <polygon points="477,242 482,252 487,242" fill="#b83b32"/>
+  <polygon points="655,242 660,252 665,242" fill="#b83b32"/>
+
+  <!-- PIN A broken -->
+  <rect x="412" y="252" width="142" height="74" rx="6" fill="#fdecea" stroke="#b83b32" stroke-width="1.8"/>
+  <text x="483" y="272" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b83b32">PIN_A bị hỏng!</text>
+  <text x="483" y="291" text-anchor="middle" font-size="10.8" fill="#202c31">128 / 16 384 nấc</text>
+  <text x="483" y="309" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b83b32">50 Hz · chỉ còn 0,78%</text>
+
+  <!-- PIN B ok -->
+  <rect x="590" y="252" width="140" height="74" rx="6" fill="#e5efeb" stroke="#216956" stroke-width="1.5"/>
+  <text x="660" y="272" text-anchor="middle" font-size="12.5" font-weight="700" fill="#216956">PIN_B đúng ý</text>
+  <text x="660" y="291" text-anchor="middle" font-size="10.8" fill="#202c31">1 229 / 16 384 nấc</text>
+  <text x="660" y="309" text-anchor="middle" font-size="10.8" font-weight="700" fill="#216956">50 Hz · 1 500 µs</text>
+</svg>

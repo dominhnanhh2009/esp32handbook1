@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" font-family="Arial, sans-serif">
+  <title>So sánh ba mức duty cycle trên cùng chu kỳ 1 ms (1 kHz)</title>
+  <rect width="760" height="420" fill="#ffffff"/>
+
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#202c31">Cùng tần số f = 1 kHz (chu kỳ T = 1 ms), thay đổi duty cycle</text>
+
+  <g stroke="#cbd4d8" stroke-width="1" stroke-dasharray="4 4">
+    <line x1="168" y1="48" x2="168" y2="375"/>
+    <line x1="342" y1="48" x2="342" y2="375"/>
+    <line x1="516" y1="48" x2="516" y2="375"/>
+    <line x1="690" y1="48" x2="690" y2="375"/>
+  </g>
+
+  <path d="M168 52 H342 M168 47 V57 M342 47 V57" stroke="#216956" stroke-width="1.6" fill="none"/>
+  <text x="255" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#216956">T = 1 ms</text>
+
+  <!-- Row 1: 25% duty (period = 174px, 25% = 43.5px) -->
+  <rect x="14" y="66" width="114" height="84" rx="6" fill="#e5efeb"/>
+  <text x="71" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#216956">Duty 25%</text>
+  <text x="71" y="112" text-anchor="middle" font-size="11.5" fill="#202c31">t_on = 0,25 ms</text>
+  <text x="71" y="130" text-anchor="middle" font-size="11.5" fill="#505e64">V_tb = 0,825 V</text>
+
+  <line x1="162" y1="142" x2="700" y2="142" stroke="#9aa7ac" stroke-width="1"/>
+  <text x="160" y="82" text-anchor="end" font-size="10.5" fill="#505e64">3,3 V</text>
+  <text x="160" y="145" text-anchor="end" font-size="10.5" fill="#505e64">0 V</text>
+  <rect x="168" y="78" width="43.5" height="64" fill="#216956" opacity="0.14"/>
+  <rect x="342" y="78" width="43.5" height="64" fill="#216956" opacity="0.14"/>
+  <rect x="516" y="78" width="43.5" height="64" fill="#216956" opacity="0.14"/>
+  <line x1="168" y1="126" x2="695" y2="126" stroke="#b85d19" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="702" y="130" font-size="11" font-weight="700" fill="#b85d19">0,83 V</text>
+  <path d="M168 142 V78 H211.5 V142 H342 V78 H385.5 V142 H516 V78 H559.5 V142 H690" stroke="#202c31" stroke-width="2.4" fill="none"/>
+  <path d="M168 70 H211.5" stroke="#202c31" stroke-width="1.2"/>
+  <text x="190" y="66" text-anchor="middle" font-size="10.5" fill="#202c31">t_on</text>
+
+  <!-- Row 2: 50% duty (87px) -->
+  <rect x="14" y="168" width="114" height="84" rx="6" fill="#e5efeb"/>
+  <text x="71" y="194" text-anchor="middle" font-size="15" font-weight="700" fill="#216956">Duty 50%</text>
+  <text x="71" y="214" text-anchor="middle" font-size="11.5" fill="#202c31">t_on = 0,50 ms</text>
+  <text x="71" y="232" text-anchor="middle" font-size="11.5" fill="#505e64">V_tb = 1,65 V</text>
+
+  <line x1="162" y1="244" x2="700" y2="244" stroke="#9aa7ac" stroke-width="1"/>
+  <text x="160" y="184" text-anchor="end" font-size="10.5" fill="#505e64">3,3 V</text>
+  <text x="160" y="247" text-anchor="end" font-size="10.5" fill="#505e64">0 V</text>
+  <rect x="168" y="180" width="87" height="64" fill="#216956" opacity="0.14"/>
+  <rect x="342" y="180" width="87" height="64" fill="#216956" opacity="0.14"/>
+  <rect x="516" y="180" width="87" height="64" fill="#216956" opacity="0.14"/>
+  <line x1="168" y1="212" x2="695" y2="212" stroke="#b85d19" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="702" y="216" font-size="11" font-weight="700" fill="#b85d19">1,65 V</text>
+  <path d="M168 244 V180 H255 V244 H342 V180 H429 V244 H516 V180 H603 V244 H690" stroke="#202c31" stroke-width="2.4" fill="none"/>
+  <path d="M168 172 H255" stroke="#202c31" stroke-width="1.2"/>
+  <text x="211" y="168" text-anchor="middle" font-size="10.5" fill="#202c31">t_on</text>
+
+  <!-- Row 3: 75% duty (130.5px) -->
+  <rect x="14" y="270" width="114" height="84" rx="6" fill="#e5efeb"/>
+  <text x="71" y="296" text-anchor="middle" font-size="15" font-weight="700" fill="#216956">Duty 75%</text>
+  <text x="71" y="316" text-anchor="middle" font-size="11.5" fill="#202c31">t_on = 0,75 ms</text>
+  <text x="71" y="334" text-anchor="middle" font-size="11.5" fill="#505e64">V_tb = 2,475 V</text>
+
+  <line x1="162" y1="346" x2="700" y2="346" stroke="#9aa7ac" stroke-width="1"/>
+  <text x="160" y="286" text-anchor="end" font-size="10.5" fill="#505e64">3,3 V</text>
+  <text x="160" y="349" text-anchor="end" font-size="10.5" fill="#505e64">0 V</text>
+  <rect x="168" y="282" width="130.5" height="64" fill="#216956" opacity="0.14"/>
+  <rect x="342" y="282" width="130.5" height="64" fill="#216956" opacity="0.14"/>
+  <rect x="516" y="282" width="130.5" height="64" fill="#216956" opacity="0.14"/>
+  <line x1="168" y1="298" x2="695" y2="298" stroke="#b85d19" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="702" y="302" font-size="11" font-weight="700" fill="#b85d19">2,48 V</text>
+  <path d="M168 346 V282 H298.5 V346 H342 V282 H472.5 V346 H516 V282 H646.5 V346 H690" stroke="#202c31" stroke-width="2.4" fill="none"/>
+  <path d="M168 274 H298.5" stroke="#202c31" stroke-width="1.2"/>
+  <text x="233" y="270" text-anchor="middle" font-size="10.5" fill="#202c31">t_on</text>
+
+  <text x="168" y="392" text-anchor="middle" font-size="11" fill="#505e64">0 ms</text>
+  <text x="342" y="392" text-anchor="middle" font-size="11" fill="#505e64">1 ms</text>
+  <text x="516" y="392" text-anchor="middle" font-size="11" fill="#505e64">2 ms</text>
+  <text x="690" y="392" text-anchor="middle" font-size="11" fill="#505e64">3 ms</text>
+
+  <line x1="185" y1="410" x2="215" y2="410" stroke="#202c31" stroke-width="2.4"/>
+  <text x="221" y="414" font-size="11" fill="#202c31">Điện áp tức thời trên GPIO (0 V hoặc 3,3 V)</text>
+  <line x1="485" y1="410" x2="515" y2="410" stroke="#b85d19" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="521" y="414" font-size="11" fill="#b85d19">Giá trị trung bình theo thời gian (V_tb)</text>
+</svg>

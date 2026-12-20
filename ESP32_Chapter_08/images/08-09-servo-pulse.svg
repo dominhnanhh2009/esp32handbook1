@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" font-family="Arial, sans-serif">
+  <title>Xung điều khiển RC servo 50 Hz và so sánh độ phân giải 8 bit với 14 bit</title>
+  <rect width="760" height="430" fill="#ffffff"/>
+
+  <!-- Part A: Three pulse widths at 50 Hz (T = 20 ms) -->
+  <text x="380" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">A. Xung điều khiển RC servo (50 Hz, chu kỳ T = 20 ms)</text>
+
+  <!-- Vertical period guides -->
+  <g stroke="#cbd4d8" stroke-width="1" stroke-dasharray="4 4">
+    <line x1="165" y1="44" x2="165" y2="255"/>
+    <line x1="695" y1="44" x2="695" y2="255"/>
+  </g>
+  <!-- Period bracket -->
+  <path d="M165 48 H695 M165 43 V53 M695 43 V53" stroke="#216956" stroke-width="1.5" fill="none"/>
+  <text x="430" y="43" text-anchor="middle" font-size="11.5" font-weight="700" fill="#216956">Chu kỳ T = 20 000 µs (20 ms) — phần xung chỉ chiếm 5% đến 10% chu kỳ</text>
+
+  <!-- Exaggerated pulse region note -->
+  <!-- Row 1: 1000 us -> 0 deg -->
+  <rect x="16" y="64" width="136" height="52" rx="6" fill="#e5efeb"/>
+  <text x="84" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#216956">1 000 µs (5%)</text>
+  <text x="84" y="104" text-anchor="middle" font-size="11" fill="#505e64">Góc biên trái (0°)</text>
+  <line x1="160" y1="110" x2="705" y2="110" stroke="#9aa7ac" stroke-width="1"/>
+  <rect x="165" y="70" width="70" height="40" fill="#216956" opacity="0.18"/>
+  <path d="M165 110 V70 H235 V110 H695" stroke="#202c31" stroke-width="2.3" fill="none"/>
+  <text x="200" y="95" text-anchor="middle" font-size="11" font-weight="700" fill="#216956">1,0 ms</text>
+
+  <!-- Row 2: 1500 us -> 90 deg -->
+  <rect x="16" y="130" width="136" height="52" rx="6" fill="#e5efeb"/>
+  <text x="84" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#216956">1 500 µs (7,5%)</text>
+  <text x="84" y="170" text-anchor="middle" font-size="11" fill="#505e64">Vị trí giữa (90°)</text>
+  <line x1="160" y1="176" x2="705" y2="176" stroke="#9aa7ac" stroke-width="1"/>
+  <rect x="165" y="136" width="105" height="40" fill="#216956" opacity="0.18"/>
+  <path d="M165 176 V136 H270 V176 H695" stroke="#202c31" stroke-width="2.3" fill="none"/>
+  <text x="217" y="161" text-anchor="middle" font-size="11" font-weight="700" fill="#216956">1,5 ms</text>
+
+  <!-- Row 3: 2000 us -> 180 deg -->
+  <rect x="16" y="196" width="136" height="52" rx="6" fill="#e5efeb"/>
+  <text x="84" y="218" text-anchor="middle" font-size="13" font-weight="700" fill="#216956">2 000 µs (10%)</text>
+  <text x="84" y="236" text-anchor="middle" font-size="11" fill="#505e64">Góc biên phải (180°)</text>
+  <line x1="160" y1="242" x2="705" y2="242" stroke="#9aa7ac" stroke-width="1"/>
+  <rect x="165" y="202" width="140" height="40" fill="#216956" opacity="0.18"/>
+  <path d="M165 242 V202 H305 V242 H695" stroke="#202c31" stroke-width="2.3" fill="none"/>
+  <text x="235" y="227" text-anchor="middle" font-size="11" font-weight="700" fill="#216956">2,0 ms</text>
+
+  <text x="500" y="232" text-anchor="middle" font-size="11" fill="#505e64">(Phần rộng xung được phóng to để dễ quan sát)</text>
+
+  <!-- Divider -->
+  <line x1="20" y1="268" x2="740" y2="268" stroke="#d5dde0" stroke-width="1.2"/>
+
+  <!-- Part B: Zoomed comparison of 8-bit vs 14-bit inside the 1000..2000 us window -->
+  <text x="380" y="294" text-anchor="middle" font-size="15" font-weight="700" fill="#202c31">B. Phóng to cửa sổ 1 000 µs → 2 000 µs: vì sao 8 bit quá thô?</text>
+
+  <!-- 8-bit bar -->
+  <text x="24" y="334" font-size="12.5" font-weight="700" fill="#b83b32">8 bit (256 nấc/20 ms)</text>
+  <text x="24" y="350" font-size="11" fill="#505e64">1 bước = 78,1 µs → ~13 nấc</text>
+
+  <rect x="195" y="318" width="520" height="32" fill="#fdecea" stroke="#b83b32" stroke-width="1.5"/>
+  <!-- 13 coarse ticks across 520px (40px each) -->
+  <g stroke="#b83b32" stroke-width="1.5">
+    <line x1="235" y1="318" x2="235" y2="350"/>
+    <line x1="275" y1="318" x2="275" y2="350"/>
+    <line x1="315" y1="318" x2="315" y2="350"/>
+    <line x1="355" y1="318" x2="355" y2="350"/>
+    <line x1="395" y1="318" x2="395" y2="350"/>
+    <line x1="435" y1="318" x2="435" y2="350"/>
+    <line x1="475" y1="318" x2="475" y2="350"/>
+    <line x1="515" y1="318" x2="515" y2="350"/>
+    <line x1="555" y1="318" x2="555" y2="350"/>
+    <line x1="595" y1="318" x2="595" y2="350"/>
+    <line x1="635" y1="318" x2="635" y2="350"/>
+    <line x1="675" y1="318" x2="675" y2="350"/>
+  </g>
+  <rect x="378" y="324" width="154" height="20" rx="4" fill="#ffffff" opacity="0.92"/>
+  <text x="455" y="338" text-anchor="middle" font-size="11" font-weight="700" fill="#8f2922">Mỗi nấc giật ≈ 14°</text>
+
+  <!-- 14-bit bar -->
+  <text x="24" y="388" font-size="12.5" font-weight="700" fill="#216956">14 bit (16 384 nấc/20 ms)</text>
+  <text x="24" y="404" font-size="11" fill="#505e64">1 bước = 1,22 µs → ~819 nấc</text>
+
+  <rect x="195" y="372" width="520" height="32" fill="#e5efeb" stroke="#216956" stroke-width="1.5"/>
+  <!-- Fine hatch representation -->
+  <g stroke="#216956" stroke-width="0.6" opacity="0.35">
+    <line x1="205" y1="372" x2="205" y2="404"/><line x1="215" y1="372" x2="215" y2="404"/>
+    <line x1="225" y1="372" x2="225" y2="404"/><line x1="235" y1="372" x2="235" y2="404"/>
+    <line x1="245" y1="372" x2="245" y2="404"/><line x1="255" y1="372" x2="255" y2="404"/>
+    <line x1="265" y1="372" x2="265" y2="404"/><line x1="275" y1="372" x2="275" y2="404"/>
+    <line x1="285" y1="372" x2="285" y2="404"/><line x1="295" y1="372" x2="295" y2="404"/>
+    <line x1="305" y1="372" x2="305" y2="404"/><line x1="315" y1="372" x2="315" y2="404"/>
+    <line x1="605" y1="372" x2="605" y2="404"/><line x1="615" y1="372" x2="615" y2="404"/>
+    <line x1="625" y1="372" x2="625" y2="404"/><line x1="635" y1="372" x2="635" y2="404"/>
+    <line x1="645" y1="372" x2="645" y2="404"/><line x1="655" y1="372" x2="655" y2="404"/>
+    <line x1="665" y1="372" x2="665" y2="404"/><line x1="675" y1="372" x2="675" y2="404"/>
+    <line x1="685" y1="372" x2="685" y2="404"/><line x1="695" y1="372" x2="695" y2="404"/>
+    <line x1="705" y1="372" x2="705" y2="404"/>
+  </g>
+  <rect x="330" y="378" width="250" height="20" rx="4" fill="#ffffff" opacity="0.88"/>
+  <text x="455" y="392" text-anchor="middle" font-size="11.5" font-weight="700" fill="#216956">Mỗi nấc ≈ 0,22° (mịn hơn cơ khí servo)</text>
+
+  <!-- Scale ticks -->
+  <text x="195" y="421" text-anchor="middle" font-size="10.5" fill="#505e64">1 000 µs (duty 819)</text>
+  <text x="455" y="421" text-anchor="middle" font-size="10.5" fill="#505e64">1 500 µs (duty 1 229)</text>
+  <text x="715" y="421" text-anchor="end" font-size="10.5" fill="#505e64">2 000 µs (duty 1 638)</text>
+</svg>
