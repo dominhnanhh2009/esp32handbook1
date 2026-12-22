@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 720 500" font-family="Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">ESP32-C3 · Bốn thang đo</title><desc id="d">Điện áp thật tại GPIO0 trên trục ngang. Trục dọc là số mV trả về bởi analogReadMilliVolts(pinA). Các đoạn dốc trùng nhau. Mỗi thang có một đoạn bão hòa riêng. Điểm gãy giả định.</desc>
+<rect width="720" height="500" fill="white"/>
+<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8"><rect width="8" height="8" fill="#f4f6f7"/><path d="M-1 1L1 -1M0 8L8 0M7 9L9 7" fill="none" stroke="#c4cfd1" stroke-width="1.1"/></pattern></defs>
+<text x="22" y="34" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#152c35">ESP32-C3  ·  Bốn thang đo trên cùng một chân</text>
+<text x="698" y="34" font-family="Consolas, monospace" font-size="18" font-weight="700" text-anchor="end" fill="#415c66">pinA = 0</text>
+<text x="22" y="69" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#152c35">↑  analogReadMilliVolts(pinA) trả về (mV)</text>
+<text x="697" y="69" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#415c66">Vùng đo công bố</text>
+<line x1="67.0" y1="393.0" x2="462.0" y2="393.0" stroke="#c2cfd2" stroke-width="1.05" stroke-dasharray="4 5"/>
+<text x="56" y="398.0" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#415c66">0</text>
+<line x1="67.0" y1="393.0" x2="67.0" y2="94.0" stroke="#c2cfd2" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="67.0" y="416" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#415c66">0</text>
+<line x1="67.0" y1="325.04545454545456" x2="462.0" y2="325.04545454545456" stroke="#c2cfd2" stroke-width="1.05" stroke-dasharray="4 5"/>
+<text x="56" y="330.04545454545456" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#415c66">750</text>
+<line x1="156.77272727272725" y1="393.0" x2="156.77272727272725" y2="94.0" stroke="#c2cfd2" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="156.77272727272725" y="416" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#415c66">750</text>
+<line x1="67.0" y1="257.0909090909091" x2="462.0" y2="257.0909090909091" stroke="#c2cfd2" stroke-width="1.05" stroke-dasharray="4 5"/>
+<text x="56" y="262.0909090909091" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#415c66">1500</text>
+<line x1="246.54545454545453" y1="393.0" x2="246.54545454545453" y2="94.0" stroke="#152c35" stroke-width="1.4" stroke-dasharray="4 5"/>
+<text x="246.54545454545453" y="416" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#152c35">1500</text>
+<line x1="67.0" y1="189.13636363636363" x2="462.0" y2="189.13636363636363" stroke="#c2cfd2" stroke-width="1.05" stroke-dasharray="4 5"/>
+<text x="56" y="194.13636363636363" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#415c66">2250</text>
+<line x1="336.3181818181818" y1="393.0" x2="336.3181818181818" y2="94.0" stroke="#c2cfd2" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="336.3181818181818" y="416" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#415c66">2250</text>
+<line x1="67.0" y1="94.0" x2="462.0" y2="94.0" stroke="#c2cfd2" stroke-width="1.05" stroke-dasharray="4 5"/>
+<text x="56" y="99.0" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#415c66">3300</text>
+<line x1="462.0" y1="393.0" x2="462.0" y2="94.0" stroke="#c2cfd2" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="462.0" y="416" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#415c66">3300</text>
+<line x1="67.0" y1="393.0" x2="462.0" y2="393.0" stroke="#152c35" stroke-width="1.7"/>
+<line x1="67.0" y1="393.0" x2="67.0" y2="94.0" stroke="#152c35" stroke-width="1.7"/>
+<line x1="67.0" y1="393.0" x2="462.0" y2="94.0" stroke="#415c66" stroke-width="1.8" stroke-dasharray="3 4"/>
+<polyline points="67.00,393.00 369.83,163.77" fill="none" stroke="#1856a2" stroke-width="4.8" stroke-linejoin="round" stroke-dashoffset="-27.00"/>
+<line x1="369.8333333333333" y1="163.76666666666668" x2="462.0" y2="163.76666666666668" stroke="#1856a2" stroke-width="5.2"/>
+<circle cx="369.8333333333333" cy="163.76666666666668" r="4.3" fill="#1856a2" stroke="white" stroke-width="1.5"/>
+<polyline points="67.00,393.00 226.20,272.49" fill="none" stroke="#087652" stroke-width="4.8" stroke-linejoin="round" stroke-dasharray="8.5 27.5" stroke-dashoffset="-18.00"/>
+<line x1="226.1969696969697" y1="272.4939393939394" x2="462.0" y2="272.4939393939394" stroke="#087652" stroke-width="3.3" stroke-dasharray="12 5 2 5"/>
+<circle cx="226.1969696969697" cy="272.4939393939394" r="4.3" fill="#087652" stroke="white" stroke-width="1.5"/>
+<polyline points="67.00,393.00 196.27,295.15" fill="none" stroke="#bb5600" stroke-width="4.8" stroke-linejoin="round" stroke-dasharray="8.5 27.5" stroke-dashoffset="-9.00"/>
+<line x1="196.27272727272728" y1="295.1454545454545" x2="462.0" y2="295.1454545454545" stroke="#bb5600" stroke-width="3.3" stroke-dasharray="10 6"/>
+<circle cx="196.27272727272728" cy="295.1454545454545" r="4.3" fill="#bb5600" stroke="white" stroke-width="1.5"/>
+<polyline points="67.00,393.00 160.36,322.33" fill="none" stroke="#b02e35" stroke-width="4.8" stroke-linejoin="round" stroke-dasharray="8.5 27.5" stroke-dashoffset="0.00"/>
+<line x1="160.36363636363637" y1="322.3272727272727" x2="462.0" y2="322.3272727272727" stroke="#b02e35" stroke-width="2.4"/>
+<circle cx="160.36363636363637" cy="322.3272727272727" r="4.3" fill="#b02e35" stroke="white" stroke-width="1.5"/>
+<polyline points="467.00,322.33 473.00,322.33 500.00,345.00 503.00,345.00" fill="none" stroke="#415c66" stroke-width="1.15" stroke-linejoin="round" />
+<line x1="506" y1="345" x2="558" y2="345" stroke="#b02e35" stroke-width="2.4"/>
+<text x="573" y="350" font-family="Consolas, monospace" font-size="18" font-weight="700" text-anchor="start" fill="#b02e35">ADC_0db</text>
+<text x="573" y="372" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#152c35">0–750 mV</text>
+<circle cx="246.54545454545453" cy="322.3272727272727" r="5" fill="#b02e35" stroke="white" stroke-width="1.5"/>
+<polyline points="467.00,295.15 473.00,295.15 500.00,273.00 503.00,273.00" fill="none" stroke="#415c66" stroke-width="1.15" stroke-linejoin="round" />
+<line x1="506" y1="273" x2="558" y2="273" stroke="#bb5600" stroke-width="3.3" stroke-dasharray="10 6"/>
+<text x="573" y="278" font-family="Consolas, monospace" font-size="18" font-weight="700" text-anchor="start" fill="#bb5600">ADC_2_5db</text>
+<text x="573" y="300" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#152c35">0–1050 mV</text>
+<circle cx="246.54545454545453" cy="295.1454545454545" r="5" fill="#bb5600" stroke="white" stroke-width="1.5"/>
+<polyline points="467.00,272.49 473.00,272.49 500.00,203.00 503.00,203.00" fill="none" stroke="#415c66" stroke-width="1.15" stroke-linejoin="round" />
+<line x1="506" y1="203" x2="558" y2="203" stroke="#087652" stroke-width="3.3" stroke-dasharray="12 5 2 5"/>
+<text x="573" y="208" font-family="Consolas, monospace" font-size="18" font-weight="700" text-anchor="start" fill="#087652">ADC_6db</text>
+<text x="573" y="230" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#152c35">0–1300 mV</text>
+<circle cx="246.54545454545453" cy="272.4939393939394" r="5" fill="#087652" stroke="white" stroke-width="1.5"/>
+<polyline points="467.00,163.77 473.00,163.77 500.00,121.00 503.00,121.00" fill="none" stroke="#415c66" stroke-width="1.15" stroke-linejoin="round" />
+<line x1="506" y1="121" x2="558" y2="121" stroke="#1856a2" stroke-width="5.2"/>
+<text x="573" y="126" font-family="Consolas, monospace" font-size="18" font-weight="700" text-anchor="start" fill="#1856a2">ADC_11db</text>
+<text x="573" y="148" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#152c35">0–2500 mV</text>
+<circle cx="246.54545454545453" cy="257.0909090909091" r="6" fill="#152c35" stroke="white" stroke-width="1.5"/>
+<rect x="81" y="104" width="156" height="73" fill="white" stroke="none" stroke-width="1"/>
+<text x="88" y="123" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#152c35">Tín hiệu</text>
+<text x="88" y="167" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#1856a2">Chọn ADC_11db</text>
+<text x="88" y="145" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#415c66">1100–1500 mV</text>
+<text x="259" y="444" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#152c35">Điện áp thật tại GPIO0 (mV)  →</text>
+<line x1="489" y1="415" x2="520" y2="415" stroke="#415c66" stroke-width="1.8" stroke-dasharray="3 4"/>
+<text x="531" y="420" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#415c66">Lý tưởng</text>
+<text x="488" y="444" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#415c66">Mỗi lần chọn một thang</text>
+<rect x="18" y="458" width="684" height="34" fill="#ebf0f2" stroke="none" stroke-width="1"/>
+<text x="360" y="481" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#152c35">Đoạn dốc vẽ xen màu  ·  Điểm bão hòa chỉ để minh họa</text>
+</svg>

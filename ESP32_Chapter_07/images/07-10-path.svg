@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="710" viewBox="0 0 720 355" font-family="Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Điện áp giảm ở đâu?</title><desc id="d">Mô hình minh họa  ·  Hai lần đo cùng một điện áp tại W.</desc>
+<rect width="720" height="355" fill="white"/>
+<text x="24" y="36" font-size="26" text-anchor="start" fill="#152c35" font-weight="700">Điện áp giảm ở đâu?</text>
+<text x="24" y="66" font-size="19" text-anchor="start" fill="#415c66" font-weight="400">Mô hình minh họa  ·  Hai lần đo cùng một điện áp tại W.</text>
+<rect x="227" y="97" width="470" height="201" rx="8" fill="white" stroke="#415c66" stroke-width="1.8"/>
+<text x="37" y="119" font-size="20" text-anchor="start" fill="#415c66" font-weight="700">Ngoài chip</text>
+<text x="242" y="119" font-size="20" text-anchor="start" fill="#415c66" font-weight="700">Trong chip</text>
+<text x="35" y="173" font-size="22" text-anchor="start" fill="#152c35" font-weight="700">W</text>
+<circle cx="70" cy="166" r="5" fill="#152c35" stroke="none" stroke-width="2.5"/>
+<path d="M70 166 L260 166" stroke="#152c35" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250 160 L260 166 L250 172" stroke="#152c35" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="227" cy="166" r="5" fill="white" stroke="#152c35" stroke-width="2.5"/>
+<text x="140" y="153" font-size="21" text-anchor="middle" fill="#152c35" font-weight="700">600 mV</text>
+<rect x="261" y="141" width="150" height="50" rx="5" fill="#ddf2ed" stroke="#09695b" stroke-width="2"/>
+<text x="336" y="173" font-size="20" text-anchor="middle" fill="#09695b" font-weight="700">Giữ nguyên</text>
+<path d="M411 166 L554 166" stroke="#152c35" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M544 160 L554 166 L544 172" stroke="#152c35" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="481" y="153" font-size="20" text-anchor="middle" fill="#09695b" font-weight="700">600 mV</text>
+<rect x="555" y="136" width="126" height="60" rx="4" fill="#eaf0f2" stroke="#152c35" stroke-width="2"/>
+<text x="618" y="161" font-size="18" text-anchor="middle" fill="#152c35" font-weight="700">Chuyển đổi</text>
+<text x="618" y="183" font-size="18" text-anchor="middle" fill="#152c35" font-weight="400">3 bit</text>
+<text x="35" y="259" font-size="22" text-anchor="start" fill="#152c35" font-weight="700">W</text>
+<circle cx="70" cy="252" r="5" fill="#152c35" stroke="none" stroke-width="2.5"/>
+<path d="M70 252 L260 252" stroke="#152c35" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250 246 L260 252 L250 258" stroke="#152c35" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="227" cy="252" r="5" fill="white" stroke="#152c35" stroke-width="2.5"/>
+<text x="140" y="239" font-size="21" text-anchor="middle" fill="#152c35" font-weight="700">600 mV</text>
+<rect x="261" y="227" width="150" height="50" rx="5" fill="#ddf2ed" stroke="#09695b" stroke-width="2"/>
+<text x="336" y="259" font-size="20" text-anchor="middle" fill="#09695b" font-weight="700">Giảm còn ½</text>
+<path d="M411 252 L554 252" stroke="#152c35" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M544 246 L554 252 L544 258" stroke="#152c35" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="481" y="239" font-size="20" text-anchor="middle" fill="#09695b" font-weight="700">300 mV</text>
+<rect x="555" y="222" width="126" height="60" rx="4" fill="#eaf0f2" stroke="#152c35" stroke-width="2"/>
+<text x="618" y="247" font-size="18" text-anchor="middle" fill="#152c35" font-weight="700">Chuyển đổi</text>
+<text x="618" y="269" font-size="18" text-anchor="middle" fill="#152c35" font-weight="400">3 bit</text>
+<text x="227" y="329" font-size="19" text-anchor="middle" fill="#152c35" font-weight="700">↑  GPIO</text>
+</svg>

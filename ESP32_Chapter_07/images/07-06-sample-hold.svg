@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="672" viewBox="0 0 720 336" font-family="Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Lấy mẫu rồi giữ điện áp</title><desc id="d">Cùng một tụ lấy mẫu. Khi đóng công tắc, điện áp trên tụ tiến tới điện áp đầu vào. Khi mở công tắc, bộ chuyển đổi đọc mức đã giữ trên tụ.</desc>
+<rect width="720" height="336" fill="white"/>
+<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8"><rect width="8" height="8" fill="#f4f6f7"/><path d="M-1 1L1 -1M0 8L8 0M7 9L9 7" fill="none" stroke="#c4cfd1" stroke-width="1.1"/></pattern></defs>
+<text x="22" y="34" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#152c35">ADC giữ lại điện áp bằng cách nào?</text>
+<text x="22" y="61" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#415c66">Mô hình nguyên lý  ·  Chỉ vẽ công tắc, tụ lấy mẫu và bộ chuyển đổi</text>
+<line x1="360" y1="84" x2="360" y2="314" stroke="#c2cfd2" stroke-width="1.5"/>
+<text x="26" y="107" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#09695b">1   Lấy mẫu  ·  Sample</text>
+<text x="65" y="150" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66">Đầu vào</text>
+<line x1="30" y1="173" x2="101" y2="173" stroke="#152c35" stroke-width="1.5"/>
+<line x1="101" y1="173" x2="148" y2="173" stroke="#09695b" stroke-width="3"/>
+<circle cx="101" cy="173" r="4.6" fill="#152c35" stroke="white" stroke-width="1.5"/>
+<circle cx="148" cy="173" r="4.6" fill="#152c35" stroke="white" stroke-width="1.5"/>
+<line x1="152" y1="173" x2="237" y2="173" stroke="#152c35" stroke-width="1.5"/>
+<line x1="191" y1="173" x2="191" y2="211" stroke="#152c35" stroke-width="1.5"/>
+<circle cx="191" cy="173" r="3.8" fill="#152c35" stroke="white" stroke-width="1.5"/>
+<line x1="168" y1="211" x2="214" y2="211" stroke="#09695b" stroke-width="3"/>
+<line x1="168" y1="220" x2="214" y2="220" stroke="#09695b" stroke-width="3"/>
+<line x1="191" y1="220" x2="191" y2="242" stroke="#152c35" stroke-width="1.5"/>
+<line x1="177" y1="242" x2="205" y2="242" stroke="#152c35" stroke-width="1.6"/>
+<line x1="181" y1="247" x2="201" y2="247" stroke="#152c35" stroke-width="1.6"/>
+<line x1="185" y1="252" x2="197" y2="252" stroke="#152c35" stroke-width="1.6"/>
+<text x="104" y="223" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#09695b">Tụ nhỏ</text>
+<line x1="45" y1="191" x2="161" y2="191" stroke="#09695b" stroke-width="2"/>
+<line x1="161" y1="191" x2="153.0590042725089" y2="186.76436700645957" stroke="#09695b" stroke-width="2"/>
+<line x1="161" y1="191" x2="153.0590042725089" y2="195.23563299354043" stroke="#09695b" stroke-width="2"/>
+<rect x="237" y="143" width="104" height="61" fill="#e4f3ee" stroke="#09695b" stroke-width="1.3"/>
+<text x="289" y="168" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#09695b">Chuyển</text>
+<text x="289" y="189" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#09695b">đổi</text>
+<text x="180" y="288" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#09695b">Đóng công tắc</text>
+<text x="180" y="313" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#152c35">Tụ nạp hoặc xả theo đầu vào</text>
+<text x="381" y="107" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#a64621">2   Giữ mẫu  ·  Hold</text>
+<text x="420" y="150" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66">Đầu vào</text>
+<line x1="385" y1="173" x2="456" y2="173" stroke="#152c35" stroke-width="1.5"/>
+<line x1="456" y1="173" x2="503" y2="148" stroke="#a64621" stroke-width="3"/>
+<circle cx="456" cy="173" r="4.6" fill="#152c35" stroke="white" stroke-width="1.5"/>
+<circle cx="503" cy="173" r="4.6" fill="#152c35" stroke="white" stroke-width="1.5"/>
+<line x1="507" y1="173" x2="592" y2="173" stroke="#152c35" stroke-width="1.5"/>
+<line x1="546" y1="173" x2="546" y2="211" stroke="#152c35" stroke-width="1.5"/>
+<circle cx="546" cy="173" r="3.8" fill="#152c35" stroke="white" stroke-width="1.5"/>
+<line x1="523" y1="211" x2="569" y2="211" stroke="#a64621" stroke-width="3"/>
+<line x1="523" y1="220" x2="569" y2="220" stroke="#a64621" stroke-width="3"/>
+<line x1="546" y1="220" x2="546" y2="242" stroke="#152c35" stroke-width="1.5"/>
+<line x1="532" y1="242" x2="560" y2="242" stroke="#152c35" stroke-width="1.6"/>
+<line x1="536" y1="247" x2="556" y2="247" stroke="#152c35" stroke-width="1.6"/>
+<line x1="540" y1="252" x2="552" y2="252" stroke="#152c35" stroke-width="1.6"/>
+<text x="459" y="223" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#a64621">Tụ nhỏ</text>
+<line x1="561" y1="153" x2="585" y2="153" stroke="#a64621" stroke-width="2"/>
+<line x1="585" y1="153" x2="577.0590042725089" y2="148.76436700645957" stroke="#a64621" stroke-width="2"/>
+<line x1="585" y1="153" x2="577.0590042725089" y2="157.23563299354043" stroke="#a64621" stroke-width="2"/>
+<rect x="592" y="143" width="104" height="61" fill="#faede4" stroke="#a64621" stroke-width="1.3"/>
+<text x="644" y="168" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#a64621">Chuyển</text>
+<text x="644" y="189" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#a64621">đổi</text>
+<text x="535" y="288" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#a64621">Mở công tắc</text>
+<text x="535" y="313" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#152c35">ADC đổi mức đã giữ thành mã</text>
+</svg>

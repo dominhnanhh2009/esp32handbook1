@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 512" width="800" height="512" font-family="Arial, sans-serif" role="img"><title>Cùng đẩy cần sang phải rồi buông tay</title><desc>Chỉ xét trục trái phải. Sau khi buông, ở hàng trên, mẫu mới về tâm, còn đường trung bình theo sau. Hàng dưới, mẫu mới vẫn lệch phải nên đường trung bình cũng lệch.</desc>
+<rect x="0" y="0" width="800" height="512" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="25" y="36" text-anchor="start" font-size="26" fill="#172f39" font-weight="700" >Cùng đẩy cần sang phải rồi buông tay</text>
+<text x="25" y="67" text-anchor="start" font-size="20" fill="#47626b" font-weight="400" >Chỉ nhìn trục trái–phải. Mỗi chấm là một lần đọc vị trí.</text>
+<circle cx="48" cy="103" r="5" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<text x="65" y="110" text-anchor="start" font-size="19" fill="#172f39" font-weight="400" >Vị trí đọc được</text>
+<path d="M267 103 L312 103" fill="none" stroke="#066654" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<text x="326" y="110" text-anchor="start" font-size="19" fill="#066654" font-weight="700" >Trung bình trượt</text>
+<text x="26" y="167" text-anchor="start" font-size="21" fill="#172f39" font-weight="700" >Cần về đúng tâm</text>
+<text x="109" y="210" text-anchor="end" font-size="18" fill="#47626b" font-weight="400" >Phải</text>
+<text x="109" y="287" text-anchor="end" font-size="18" fill="#47626b" font-weight="400" >Tâm</text>
+<text x="109" y="316" text-anchor="end" font-size="18" fill="#47626b" font-weight="400" >Trái</text>
+<path d="M128 281 L762 281" fill="none" stroke="#47626b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M128 312 L128 190" fill="none" stroke="#47626b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M128 190 L122.53431848371889 199.54601097645414" fill="none" stroke="#47626b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M128 190 L133.4656815162811 199.54601097645414" fill="none" stroke="#47626b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M325 190 L325 301" fill="none" stroke="#47626b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="325" y="179" text-anchor="middle" font-size="18" fill="#a64a22" font-weight="700" >Buông</text>
+<path d="M153 201 H202 V201 H251 V201 H300 V201 H349 V221 H398 V240.6 H447 V261 H496 V281 H545 V280.6 H594 V281 H643 V281 H692 V280.6 H741 V281" fill="none" stroke="#066654" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<circle cx="153" cy="201" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="202" cy="201" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="251" cy="201" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="300" cy="201" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="349" cy="281" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="398" cy="279.4" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="447" cy="282.6" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="496" cy="281" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="545" cy="279.4" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="594" cy="281" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="643" cy="282.6" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="692" cy="279.4" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="741" cy="281" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<text x="740" y="221" text-anchor="end" font-size="20" fill="#066654" font-weight="700" >Hết trễ</text>
+<text x="26" y="346" text-anchor="start" font-size="21" fill="#172f39" font-weight="700" >Cần bị lệch tâm</text>
+<text x="109" y="389" text-anchor="end" font-size="18" fill="#47626b" font-weight="400" >Phải</text>
+<text x="109" y="466" text-anchor="end" font-size="18" fill="#47626b" font-weight="400" >Tâm</text>
+<text x="109" y="495" text-anchor="end" font-size="18" fill="#47626b" font-weight="400" >Trái</text>
+<path d="M128 460 L762 460" fill="none" stroke="#47626b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M128 491 L128 369" fill="none" stroke="#47626b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M128 369 L122.53431848371889 378.54601097645417" fill="none" stroke="#47626b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M128 369 L133.4656815162811 378.54601097645417" fill="none" stroke="#47626b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M325 369 L325 480" fill="none" stroke="#47626b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="325" y="358" text-anchor="middle" font-size="18" fill="#a64a22" font-weight="700" >Buông</text>
+<path d="M153 380 H202 V380 H251 V380 H300 V380 H349 V393.2 H398 V406 H447 V419.6 H496 V432.2 H545 V432.2 H594 V432.4 H643 V432.4 H692 V432.6 H741 V432.8" fill="none" stroke="#066654" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<circle cx="153" cy="380" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="202" cy="380" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="251" cy="380" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="300" cy="380" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="349" cy="432.8" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="398" cy="431.2" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="447" cy="434.4" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="496" cy="430.4" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="545" cy="432.8" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="594" cy="432" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="643" cy="434.4" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="692" cy="431.2" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="741" cy="433.6" r="5.2" fill="#172f39" stroke="#ffffff" stroke-width="1.8"/>
+<text x="740" y="400" text-anchor="end" font-size="20" fill="#a64a22" font-weight="700" >Vẫn lệch phải</text>
+<text x="456" y="498" text-anchor="middle" font-size="18" fill="#47626b" font-weight="700" >Thời gian →</text>
+</svg>

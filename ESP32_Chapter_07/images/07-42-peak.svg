@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 478" width="800" height="478" font-family="Arial, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">Đổi vị trí đỉnh, dòng kết quả vẫn y nguyên</title>
+<desc id="desc">Hai nhóm tám lần đọc ở Ví dụ 4. Đổi chỗ mẫu thứ hai và thứ bảy làm đỉnh 1652 mV chuyển từ gần đầu nhóm về gần cuối. Cả hai vẫn có cùng giá trị cuối, nhỏ nhất, lớn nhất và trung bình.</desc>
+<rect width="800" height="478" fill="white"/>
+<text x="24" y="35" font-size="26" font-weight="700" text-anchor="start" fill="#152f39">Đỉnh đến sớm hay muộn?</text>
+<text x="24" y="65" font-size="19" font-weight="400" text-anchor="start" fill="#46616c">Điện áp ở GPIO A (mV). Chỉ đổi chỗ mẫu thứ 2 và mẫu thứ 7.</text>
+<text x="24" y="109" font-size="19" font-weight="700" text-anchor="start" fill="#152f39">Lần 1  ·  Đỉnh ở mẫu thứ 2</text>
+<rect x="151" y="118" width="34" height="106" rx="5" fill="#fff0df"/>
+<text x="74" y="136" font-size="17" font-weight="400" text-anchor="end" fill="#46616c">1652</text>
+<path d="M89 130 H572" stroke="#c5d6d8" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="176" font-size="17" font-weight="400" text-anchor="end" fill="#46616c">1650</text>
+<path d="M89 170 H572" stroke="#076856" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<text x="74" y="216" font-size="17" font-weight="400" text-anchor="end" fill="#46616c">1648</text>
+<path d="M89 210 H572" stroke="#c5d6d8" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103 190 L168 130 L233 210 L298 150 L363 170 L428 170 L493 150 L558 190" stroke="#152f39" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="103" cy="190" r="5.6" fill="#152f39" stroke="white" stroke-width="1.7"/>
+<text x="103" y="239" font-size="17" font-weight="400" text-anchor="middle" fill="#46616c">1</text>
+<circle cx="168" cy="130" r="7.8" fill="#a43f0c" stroke="white" stroke-width="1.7"/>
+<text x="168" y="239" font-size="17" font-weight="700" text-anchor="middle" fill="#a43f0c">2</text>
+<circle cx="233" cy="210" r="5.6" fill="#152f39" stroke="white" stroke-width="1.7"/>
+<text x="233" y="239" font-size="17" font-weight="400" text-anchor="middle" fill="#46616c">3</text>
+<circle cx="298" cy="150" r="5.6" fill="#152f39" stroke="white" stroke-width="1.7"/>
+<text x="298" y="239" font-size="17" font-weight="400" text-anchor="middle" fill="#46616c">4</text>
+<circle cx="363" cy="170" r="5.6" fill="#152f39" stroke="white" stroke-width="1.7"/>
+<text x="363" y="239" font-size="17" font-weight="400" text-anchor="middle" fill="#46616c">5</text>
+<circle cx="428" cy="170" r="5.6" fill="#152f39" stroke="white" stroke-width="1.7"/>
+<text x="428" y="239" font-size="17" font-weight="400" text-anchor="middle" fill="#46616c">6</text>
+<circle cx="493" cy="150" r="5.6" fill="#152f39" stroke="white" stroke-width="1.7"/>
+<text x="493" y="239" font-size="17" font-weight="400" text-anchor="middle" fill="#46616c">7</text>
+<circle cx="558" cy="190" r="5.6" fill="#152f39" stroke="white" stroke-width="1.7"/>
+<text x="558" y="239" font-size="17" font-weight="400" text-anchor="middle" fill="#46616c">8</text>
+<rect x="601" y="127" width="177" height="88" rx="7" fill="#e2f3ee" stroke="#83b9aa"/>
+<text x="690" y="161" font-size="18" font-weight="700" text-anchor="middle" fill="#076856">Trung bình</text>
+<text x="690" y="193" font-size="24" font-weight="700" text-anchor="middle" fill="#076856">1650 mV</text>
+<text x="24" y="285" font-size="19" font-weight="700" text-anchor="start" fill="#152f39">Lần 2  ·  Đỉnh ở mẫu thứ 7</text>
+<rect x="476" y="294" width="34" height="106" rx="5" fill="#fff0df"/>
+<text x="74" y="312" font-size="17" font-weight="400" text-anchor="end" fill="#46616c">1652</text>
+<path d="M89 306 H572" stroke="#c5d6d8" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="352" font-size="17" font-weight="400" text-anchor="end" fill="#46616c">1650</text>
+<path d="M89 346 H572" stroke="#076856" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<text x="74" y="392" font-size="17" font-weight="400" text-anchor="end" fill="#46616c">1648</text>
+<path d="M89 386 H572" stroke="#c5d6d8" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103 366 L168 326 L233 386 L298 326 L363 346 L428 346 L493 306 L558 366" stroke="#152f39" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="103" cy="366" r="5.6" fill="#152f39" stroke="white" stroke-width="1.7"/>
+<text x="103" y="415" font-size="17" font-weight="400" text-anchor="middle" fill="#46616c">1</text>
+<circle cx="168" cy="326" r="5.6" fill="#152f39" stroke="white" stroke-width="1.7"/>
+<text x="168" y="415" font-size="17" font-weight="400" text-anchor="middle" fill="#46616c">2</text>
+<circle cx="233" cy="386" r="5.6" fill="#152f39" stroke="white" stroke-width="1.7"/>
+<text x="233" y="415" font-size="17" font-weight="400" text-anchor="middle" fill="#46616c">3</text>
+<circle cx="298" cy="326" r="5.6" fill="#152f39" stroke="white" stroke-width="1.7"/>
+<text x="298" y="415" font-size="17" font-weight="400" text-anchor="middle" fill="#46616c">4</text>
+<circle cx="363" cy="346" r="5.6" fill="#152f39" stroke="white" stroke-width="1.7"/>
+<text x="363" y="415" font-size="17" font-weight="400" text-anchor="middle" fill="#46616c">5</text>
+<circle cx="428" cy="346" r="5.6" fill="#152f39" stroke="white" stroke-width="1.7"/>
+<text x="428" y="415" font-size="17" font-weight="400" text-anchor="middle" fill="#46616c">6</text>
+<circle cx="493" cy="306" r="7.8" fill="#a43f0c" stroke="white" stroke-width="1.7"/>
+<text x="493" y="415" font-size="17" font-weight="700" text-anchor="middle" fill="#a43f0c">7</text>
+<circle cx="558" cy="366" r="5.6" fill="#152f39" stroke="white" stroke-width="1.7"/>
+<text x="558" y="415" font-size="17" font-weight="400" text-anchor="middle" fill="#46616c">8</text>
+<rect x="601" y="303" width="177" height="88" rx="7" fill="#e2f3ee" stroke="#83b9aa"/>
+<text x="690" y="337" font-size="18" font-weight="700" text-anchor="middle" fill="#076856">Trung bình</text>
+<text x="690" y="369" font-size="24" font-weight="700" text-anchor="middle" fill="#076856">1650 mV</text>
+<path d="M24 252 H777" stroke="#c5d6d8" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="401" y="458" font-size="19" font-weight="700" text-anchor="middle" fill="#152f39">Cả hai lần đều có cùng min, max, mẫu cuối và trung bình.</text>
+</svg>

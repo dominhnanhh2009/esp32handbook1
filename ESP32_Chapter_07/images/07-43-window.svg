@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="324" viewBox="0 0 400 162" font-family="Arial, sans-serif"><title>Độ trễ khi lấy trung bình trượt</title><rect width="400" height="162" fill="white"/>
+<text x="31" y="127" font-size="11" fill="#202b32" text-anchor="end" font-weight="400">1,0</text>
+<path d="M42 123L382 123" stroke="#d3dede" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="31" y="106" font-size="11" fill="#202b32" text-anchor="end" font-weight="400">1,25</text>
+<path d="M42 102L382 102" stroke="#d3dede" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="31" y="85" font-size="11" fill="#202b32" text-anchor="end" font-weight="400">1,5</text>
+<path d="M42 81L382 81" stroke="#d3dede" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="31" y="64" font-size="11" fill="#202b32" text-anchor="end" font-weight="400">1,75</text>
+<path d="M42 60L382 60" stroke="#d3dede" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="31" y="43" font-size="11" fill="#202b32" text-anchor="end" font-weight="400">2,0</text>
+<path d="M42 39L382 39" stroke="#d3dede" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M42 123H154V39H382" stroke="#a04919" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 4"/>
+<path d="M58.00 123.00 L90.00 123.00 L122.00 123.00 L154.00 102.00 L186.00 81.00 L218.00 60.00 L250.00 39.00 L282.00 39.00 L314.00 39.00 L346.00 39.00 L378.00 39.00" stroke="#176953" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="58" cy="123" r="3.4" fill="#176953" stroke="none" stroke-width="1.6"/>
+<circle cx="90" cy="123" r="3.4" fill="#176953" stroke="none" stroke-width="1.6"/>
+<circle cx="122" cy="123" r="3.4" fill="#176953" stroke="none" stroke-width="1.6"/>
+<circle cx="154" cy="102" r="3.4" fill="#176953" stroke="none" stroke-width="1.6"/>
+<circle cx="186" cy="81" r="3.4" fill="#176953" stroke="none" stroke-width="1.6"/>
+<circle cx="218" cy="60" r="3.4" fill="#176953" stroke="none" stroke-width="1.6"/>
+<circle cx="250" cy="39" r="3.4" fill="#176953" stroke="none" stroke-width="1.6"/>
+<circle cx="282" cy="39" r="3.4" fill="#176953" stroke="none" stroke-width="1.6"/>
+<circle cx="314" cy="39" r="3.4" fill="#176953" stroke="none" stroke-width="1.6"/>
+<circle cx="346" cy="39" r="3.4" fill="#176953" stroke="none" stroke-width="1.6"/>
+<circle cx="378" cy="39" r="3.4" fill="#176953" stroke="none" stroke-width="1.6"/>
+<text x="14" y="18" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">V</text>
+<text x="116" y="18" font-size="12" fill="#a04919" text-anchor="middle" font-weight="400">Đầu vào (nét đứt)</text>
+<text x="285" y="18" font-size="12" fill="#176953" text-anchor="middle" font-weight="700">Trung bình 4 mẫu</text>
+<text x="215" y="149" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">Thứ tự lấy mẫu →</text></svg>

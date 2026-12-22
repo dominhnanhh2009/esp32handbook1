@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="378" viewBox="0 0 800 378" font-family="Arial, sans-serif" role="img" aria-labelledby="title desc"><title id="title">850 mV có gì sai?</title><desc id="desc">Một nhóm 16 giá trị đều bằng 1650 mV. Thay một giá trị bằng 850 mV, số trung bình là 1600 mV và lọt qua kiểm tra. Cần kiểm tra từng mẫu trước khi tính nhiệt độ.</desc><rect width="800" height="378" fill="#fff"/>
+<text x="25" y="36" font-size="25" font-weight="700" text-anchor="start" fill="#152f39">850 mV có gì sai?</text>
+<text x="25" y="70" font-size="18" font-weight="400" text-anchor="start" fill="#47606a">Thang ADC_11db  ·  Nhiệt kế phòng chỉ nhận từ 950 đến 2 350 mV</text>
+<text x="25" y="109" font-size="20" font-weight="700" text-anchor="start" fill="#152f39">16 mẫu cùng bằng 1 650 mV</text>
+<rect x="25" y="122" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M38 138h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="72" y="122" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M85 138h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="119" y="122" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M132 138h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="166" y="122" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M179 138h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="213" y="122" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M226 138h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="260" y="122" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M273 138h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="307" y="122" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M320 138h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="354" y="122" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M367 138h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="401" y="122" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M414 138h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="448" y="122" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M461 138h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="495" y="122" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M508 138h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="542" y="122" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M555 138h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="589" y="122" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M602 138h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="636" y="122" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M649 138h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="683" y="122" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M696 138h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="730" y="122" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M743 138h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="25" y="182" font-size="19" font-weight="400" text-anchor="start" fill="#47606a">Trung bình 1 650 mV</text>
+<text x="774" y="182" font-size="19" font-weight="700" text-anchor="end" fill="#086958">Nhiệt kế báo 25,0 °C</text>
+<text x="25" y="220" font-size="20" font-weight="700" text-anchor="start" fill="#152f39">15 mẫu 1 650 mV và một mẫu 850 mV</text>
+<rect x="25" y="233" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M38 249h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="72" y="233" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M85 249h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="119" y="233" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M132 249h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="166" y="233" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M179 249h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="213" y="233" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M226 249h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="260" y="233" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M273 249h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="307" y="233" width="43" height="33" rx="4" fill="#a03821" stroke="none" stroke-width="1.5"/>
+<text x="328.5" y="255" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">850</text>
+<rect x="354" y="233" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M367 249h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="401" y="233" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M414 249h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="448" y="233" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M461 249h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="495" y="233" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M508 249h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="542" y="233" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M555 249h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="589" y="233" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M602 249h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="636" y="233" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M649 249h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="683" y="233" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M696 249h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="730" y="233" width="43" height="33" rx="4" fill="#e1f3ec" stroke="none" stroke-width="1.5"/>
+<path d="M743 249h17" stroke="#086958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="25" y="293" font-size="19" font-weight="400" text-anchor="start" fill="#47606a">Trung bình 1 600 mV</text>
+<text x="774" y="293" font-size="19" font-weight="700" text-anchor="end" fill="#a03821">Nếu chỉ xét trung bình, sẽ báo 26,4 °C</text>
+<rect x="25" y="319" width="749" height="46" rx="6" fill="#edf3f5" stroke="none" stroke-width="1.5"/>
+<text x="400" y="349" font-size="20" font-weight="700" text-anchor="middle" fill="#152f39">readRoomMv() loại cả nhóm ngay khi gặp mẫu dưới 950 mV.</text>
+</svg>

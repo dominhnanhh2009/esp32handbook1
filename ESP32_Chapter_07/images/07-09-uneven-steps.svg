@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="632" viewBox="0 0 720 316" font-family="Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Tám mã với những khoảng rộng khác nhau</title><desc id="d">Cùng một thước 0–800 mV. Mã 3 rộng 100 mV trên thước lý tưởng, rộng 150 mV trong ví dụ thứ hai. Các con số giả định.</desc>
+<rect width="720" height="316" fill="white"/>
+<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8"><rect width="8" height="8" fill="#f4f6f7"/><path d="M-1 1L1 -1M0 8L8 0M7 9L9 7" fill="none" stroke="#c4cfd1" stroke-width="1.1"/></pattern></defs>
+<text x="24" y="34" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#152c35">Cùng tám mã, nhưng các vạch có thể xê dịch</text>
+<text x="24" y="62" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#415c66">Ví dụ 3 bit  ·  Điện áp tại chân (mV)  ·  Số liệu giả định</text>
+<text x="24" y="97" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#152c35">Thước lý tưởng</text>
+<text x="696" y="97" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="end" fill="#09695b">Mã 3 rộng 100 mV</text>
+<rect x="34.0" y="111" width="81.0" height="38" fill="#ebf0f2" stroke="#415c66" stroke-width="1"/>
+<text x="74.5" y="137" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#152c35">0</text>
+<rect x="115.0" y="111" width="81.0" height="38" fill="white" stroke="#415c66" stroke-width="1"/>
+<text x="155.5" y="137" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#152c35">1</text>
+<rect x="196.0" y="111" width="81.0" height="38" fill="#ebf0f2" stroke="#415c66" stroke-width="1"/>
+<text x="236.5" y="137" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#152c35">2</text>
+<rect x="277.0" y="111" width="81.0" height="38" fill="#e4f3ee" stroke="#415c66" stroke-width="1"/>
+<text x="317.5" y="137" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#09695b">3</text>
+<rect x="358.0" y="111" width="81.0" height="38" fill="#ebf0f2" stroke="#415c66" stroke-width="1"/>
+<text x="398.5" y="137" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#152c35">4</text>
+<rect x="439.0" y="111" width="81.0" height="38" fill="white" stroke="#415c66" stroke-width="1"/>
+<text x="479.5" y="137" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#152c35">5</text>
+<rect x="520.0" y="111" width="81.0" height="38" fill="#ebf0f2" stroke="#415c66" stroke-width="1"/>
+<text x="560.5" y="137" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#152c35">6</text>
+<rect x="601.0" y="111" width="81.0" height="38" fill="white" stroke="#415c66" stroke-width="1"/>
+<text x="641.5" y="137" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#152c35">7</text>
+<line x1="34.0" y1="149" x2="34.0" y2="155" stroke="#415c66" stroke-width="1"/>
+<text x="34.0" y="177" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66">0</text>
+<line x1="115.0" y1="149" x2="115.0" y2="155" stroke="#415c66" stroke-width="1"/>
+<text x="115.0" y="177" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66">100</text>
+<line x1="196.0" y1="149" x2="196.0" y2="155" stroke="#415c66" stroke-width="1"/>
+<text x="196.0" y="177" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66">200</text>
+<line x1="277.0" y1="111" x2="277.0" y2="155" stroke="#09695b" stroke-width="2"/>
+<text x="277.0" y="177" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#09695b">300</text>
+<line x1="358.0" y1="111" x2="358.0" y2="155" stroke="#09695b" stroke-width="2"/>
+<text x="358.0" y="177" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#09695b">400</text>
+<line x1="439.0" y1="149" x2="439.0" y2="155" stroke="#415c66" stroke-width="1"/>
+<text x="439.0" y="177" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66">500</text>
+<line x1="520.0" y1="149" x2="520.0" y2="155" stroke="#415c66" stroke-width="1"/>
+<text x="520.0" y="177" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66">600</text>
+<line x1="601.0" y1="149" x2="601.0" y2="155" stroke="#415c66" stroke-width="1"/>
+<text x="601.0" y="177" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66">700</text>
+<line x1="682.0" y1="149" x2="682.0" y2="155" stroke="#415c66" stroke-width="1"/>
+<text x="682.0" y="177" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66">800</text>
+<text x="24" y="208" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#152c35">Bước không đều</text>
+<text x="696" y="208" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="end" fill="#a64621">Mã 3 rộng 150 mV</text>
+<rect x="34.0" y="222" width="72.9" height="38" fill="#ebf0f2" stroke="#415c66" stroke-width="1"/>
+<text x="70.45" y="248" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#152c35">0</text>
+<rect x="106.9" y="222" width="101.25" height="38" fill="white" stroke="#415c66" stroke-width="1"/>
+<text x="157.525" y="248" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#152c35">1</text>
+<rect x="208.15" y="222" width="44.55000000000001" height="38" fill="#ebf0f2" stroke="#415c66" stroke-width="1"/>
+<text x="230.425" y="248" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#152c35">2</text>
+<rect x="252.70000000000002" y="222" width="121.50000000000003" height="38" fill="#faede4" stroke="#415c66" stroke-width="1"/>
+<text x="313.45000000000005" y="248" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#a64621">3</text>
+<rect x="374.20000000000005" y="222" width="64.79999999999995" height="38" fill="#ebf0f2" stroke="#415c66" stroke-width="1"/>
+<text x="406.6" y="248" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#152c35">4</text>
+<rect x="439.0" y="222" width="60.75000000000006" height="38" fill="white" stroke="#415c66" stroke-width="1"/>
+<text x="469.375" y="248" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#152c35">5</text>
+<rect x="499.75000000000006" y="222" width="105.30000000000001" height="38" fill="#ebf0f2" stroke="#415c66" stroke-width="1"/>
+<text x="552.4000000000001" y="248" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#152c35">6</text>
+<rect x="605.0500000000001" y="222" width="76.94999999999993" height="38" fill="white" stroke="#415c66" stroke-width="1"/>
+<text x="643.5250000000001" y="248" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#152c35">7</text>
+<line x1="34.0" y1="260" x2="34.0" y2="266" stroke="#415c66" stroke-width="1"/>
+<text x="34.0" y="288" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66">0</text>
+<line x1="106.9" y1="260" x2="106.9" y2="266" stroke="#415c66" stroke-width="1"/>
+<text x="106.9" y="288" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66">90</text>
+<line x1="208.15" y1="260" x2="208.15" y2="266" stroke="#415c66" stroke-width="1"/>
+<text x="208.15" y="288" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66">215</text>
+<line x1="252.70000000000002" y1="222" x2="252.70000000000002" y2="266" stroke="#a64621" stroke-width="2"/>
+<text x="252.70000000000002" y="288" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#a64621">270</text>
+<line x1="374.20000000000005" y1="222" x2="374.20000000000005" y2="266" stroke="#a64621" stroke-width="2"/>
+<text x="374.20000000000005" y="288" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#a64621">420</text>
+<line x1="439.0" y1="260" x2="439.0" y2="266" stroke="#415c66" stroke-width="1"/>
+<text x="439.0" y="288" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66">500</text>
+<line x1="499.75000000000006" y1="260" x2="499.75000000000006" y2="266" stroke="#415c66" stroke-width="1"/>
+<text x="499.75000000000006" y="288" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66">575</text>
+<line x1="605.0500000000001" y1="260" x2="605.0500000000001" y2="266" stroke="#415c66" stroke-width="1"/>
+<text x="605.0500000000001" y="288" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66">705</text>
+<line x1="682.0" y1="260" x2="682.0" y2="266" stroke="#415c66" stroke-width="1"/>
+<text x="682.0" y="288" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66">800</text>
+<line x1="277.0" y1="184" x2="252.70000000000002" y2="220" stroke="#415c66" stroke-width="1.4" stroke-dasharray="4 4"/>
+<line x1="358.0" y1="184" x2="374.20000000000005" y2="220" stroke="#415c66" stroke-width="1.4" stroke-dasharray="4 4"/>
+</svg>

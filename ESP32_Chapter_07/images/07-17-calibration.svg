@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 388" width="800" height="388" font-family="Arial, sans-serif" role="img"><title>Ai nhớ thang đo?</title><desc>Trong chế độ đọc đơn, Arduino lưu thang chung để cấu hình kênh và cung cấp mức suy giảm cho phần mềm hiệu chuẩn. Phần cứng tạo mã, phần mềm tính điện áp tại GPIO.</desc>
+<rect x="0" y="0" width="800" height="388" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="25" y="36" text-anchor="start" font-size="26" fill="#172f39" font-weight="700" >Ai nhớ thang đo?</text>
+<text x="26" y="66" text-anchor="start" font-size="20" fill="#47626b" font-weight="400" >Arduino-ESP32 3.3.12   ·   Đọc đơn với thang chung</text>
+<rect x="154" y="87" width="492" height="75" rx="5" fill="#eff4f5" stroke="#172f39" stroke-width="2"/>
+<text x="400" y="117" text-anchor="middle" font-size="22" fill="#172f39" font-weight="700" font-family="Consolas, monospace">analogSetAttenuation(ADC_11db);</text>
+<text x="400" y="144" text-anchor="middle" font-size="19" fill="#47626b" font-weight="400" >Arduino lưu thang chung</text>
+<path d="M400 162 V179 H197" fill="none" stroke="#172f39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M197 179 L197 209" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M197 209 L202.4656815162811 199.45398902354586" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M197 209 L191.5343184837189 199.45398902354586" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M400 179 H604" fill="none" stroke="#172f39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M604 179 L604 209" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M604 209 L609.465681516281 199.45398902354586" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M604 209 L598.534318483719 199.45398902354586" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="25" y="212" width="340" height="111" rx="5" fill="#e1f3ed" stroke="#066654" stroke-width="2"/>
+<rect x="437" y="212" width="338" height="111" rx="5" fill="#faebde" stroke="#a64a22" stroke-width="2"/>
+<text x="195" y="239" text-anchor="middle" font-size="18" fill="#066654" font-weight="700" >PHẦN CỨNG</text>
+<text x="195" y="271" text-anchor="middle" font-size="21" fill="#172f39" font-weight="700" >Giảm tín hiệu sau GPIO</text>
+<text x="195" y="299" text-anchor="middle" font-size="20" fill="#172f39" font-weight="400" >ADC tạo mã thô</text>
+<text x="606" y="239" text-anchor="middle" font-size="18" fill="#a64a22" font-weight="700" >PHẦN MỀM</text>
+<text x="606" y="271" text-anchor="middle" font-size="21" fill="#172f39" font-weight="700" >Đổi mã theo thang</text>
+<text x="606" y="299" text-anchor="middle" font-size="20" fill="#172f39" font-weight="400" >và dữ liệu hiệu chuẩn</text>
+<path d="M366 278 L435 278" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M435 278 L425.45398902354583 272.5343184837189" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M435 278 L425.45398902354583 283.4656815162811" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="401" y="260" text-anchor="middle" font-size="18" fill="#47626b" font-weight="700" >mã</text>
+<text x="400" y="363" text-anchor="middle" font-size="22" fill="#172f39" font-weight="700" font-family="Consolas, monospace">analogReadMilliVolts(pinA)  →  mV tại GPIO A</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="284" viewBox="0 0 400 142" font-family="Arial, sans-serif"><title>Bộ chọn kênh trên ESP32 Classic</title><rect width="400" height="142" fill="white"/>
+<text x="8" y="48" font-size="12" fill="#202b32" text-anchor="start" font-weight="700">GPIO34</text>
+<path d="M60 44L100 44" stroke="#202b32" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="80" y="36" font-size="11" fill="#64727a" text-anchor="middle" font-weight="400">CH6</text>
+<text x="8" y="103" font-size="12" fill="#202b32" text-anchor="start" font-weight="700">GPIO35</text>
+<path d="M60 99L100 99" stroke="#202b32" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="80" y="91" font-size="11" fill="#64727a" text-anchor="middle" font-weight="400">CH7</text>
+<rect x="100" y="22" width="72" height="98" fill="#e4f3ed" stroke="#176953" stroke-width="1.4" rx="2"/>
+<text x="136" y="16" font-size="12" fill="#176953" text-anchor="middle" font-weight="700">MUX</text>
+<circle cx="111" cy="44" r="3" fill="white" stroke="#202b32" stroke-width="1.6"/>
+<path d="M100 44L108 44" stroke="#202b32" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="111" cy="99" r="3" fill="white" stroke="#202b32" stroke-width="1.6"/>
+<path d="M100 99L108 99" stroke="#202b32" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M114 46L161 71H202" stroke="#176953" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="161" cy="71" r="3" fill="#202b32" stroke="none" stroke-width="1.6"/>
+<path d="M193 67l8 4 -8 4Z" stroke="#176953" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#176953"/>
+<rect x="202" y="47" width="80" height="48" fill="#f9ebdc" stroke="#a04919" stroke-width="1.4" rx="2"/>
+<text x="242" y="67" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">Suy giảm</text>
+<text x="242" y="83" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">tín hiệu</text>
+<path d="M282 71L308 71" stroke="#202b32" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M300 67l8 4 -8 4Z" stroke="#202b32" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#202b32"/>
+<rect x="309" y="47" width="78" height="48" fill="#e4f3ed" stroke="#176953" stroke-width="1.4" rx="2"/>
+<text x="348" y="68" font-size="13" fill="#176953" text-anchor="middle" font-weight="700">ADC1</text>
+<text x="348" y="84" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">SAR</text>
+<text x="201" y="136" font-size="11" fill="#64727a" text-anchor="middle" font-weight="400">Kênh 6 được chọn   •   Kênh 7 chờ đến lượt</text></svg>

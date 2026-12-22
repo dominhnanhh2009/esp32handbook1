@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 425" width="800" height="425" font-family="Arial, sans-serif" role="img"><title>Cùng 600 mV ở GPIO, cùng tám mã</title><desc>Thang hẹp và thang rộng của mô hình ba bit. Hai lần đều là 600 mV tại chân. Bộ chuyển đổi vẫn có tám mã từ 0 đến 7.</desc>
+<rect x="0" y="0" width="800" height="425" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="25" y="36" text-anchor="start" font-size="26" fill="#172f39" font-weight="700" >Cùng 600 mV ở GPIO, cùng tám mã</text>
+<text x="26" y="66" text-anchor="start" font-size="20" fill="#47626b" font-weight="400" >Mô hình 3 bit   ·   Mọi vạch dưới ô đều tính theo mV tại GPIO.</text>
+<text x="32" y="104" text-anchor="start" font-size="21" fill="#066654" font-weight="700" >Không giảm tín hiệu</text>
+<text x="763" y="104" text-anchor="end" font-size="20" fill="#172f39" font-weight="700" >ADC nhận 600 mV</text>
+<rect x="54" y="136" width="86" height="47" rx="0" fill="#eff4f5" stroke="#ffffff" stroke-width="2"/>
+<text x="97" y="168" text-anchor="middle" font-size="24" fill="#172f39" font-weight="700" >0</text>
+<rect x="140" y="136" width="86" height="47" rx="0" fill="#eff4f5" stroke="#ffffff" stroke-width="2"/>
+<text x="183" y="168" text-anchor="middle" font-size="24" fill="#172f39" font-weight="700" >1</text>
+<rect x="226" y="136" width="86" height="47" rx="0" fill="#eff4f5" stroke="#ffffff" stroke-width="2"/>
+<text x="269" y="168" text-anchor="middle" font-size="24" fill="#172f39" font-weight="700" >2</text>
+<rect x="312" y="136" width="86" height="47" rx="0" fill="#eff4f5" stroke="#ffffff" stroke-width="2"/>
+<text x="355" y="168" text-anchor="middle" font-size="24" fill="#172f39" font-weight="700" >3</text>
+<rect x="398" y="136" width="86" height="47" rx="0" fill="#066654" stroke="#ffffff" stroke-width="2"/>
+<text x="441" y="168" text-anchor="middle" font-size="24" fill="#ffffff" font-weight="700" >4</text>
+<rect x="484" y="136" width="86" height="47" rx="0" fill="#eff4f5" stroke="#ffffff" stroke-width="2"/>
+<text x="527" y="168" text-anchor="middle" font-size="24" fill="#172f39" font-weight="700" >5</text>
+<rect x="570" y="136" width="86" height="47" rx="0" fill="#eff4f5" stroke="#ffffff" stroke-width="2"/>
+<text x="613" y="168" text-anchor="middle" font-size="24" fill="#172f39" font-weight="700" >6</text>
+<rect x="656" y="136" width="86" height="47" rx="0" fill="#eff4f5" stroke="#ffffff" stroke-width="2"/>
+<text x="699" y="168" text-anchor="middle" font-size="24" fill="#172f39" font-weight="700" >7</text>
+<path d="M466.8 134l-8 -12 h16z" fill="#066654" stroke="#066654" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M54 184 L54 190" fill="none" stroke="#47626b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="54" y="212" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >0</text>
+<path d="M140 184 L140 190" fill="none" stroke="#47626b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="140" y="212" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >125</text>
+<path d="M226 184 L226 190" fill="none" stroke="#47626b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="226" y="212" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >250</text>
+<path d="M312 184 L312 190" fill="none" stroke="#47626b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="312" y="212" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >375</text>
+<path d="M398 184 L398 190" fill="none" stroke="#47626b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="398" y="212" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >500</text>
+<path d="M484 184 L484 190" fill="none" stroke="#47626b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="484" y="212" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >625</text>
+<path d="M570 184 L570 190" fill="none" stroke="#47626b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="570" y="212" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >750</text>
+<path d="M656 184 L656 190" fill="none" stroke="#47626b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="656" y="212" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >875</text>
+<path d="M742 184 L742 190" fill="none" stroke="#47626b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="742" y="212" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >1000</text>
+<text x="466.8" y="118" text-anchor="middle" font-size="17" fill="#066654" font-weight="700" >600</text>
+<text x="32" y="255" text-anchor="start" font-size="21" fill="#a64a22" font-weight="700" >Giảm còn một nửa</text>
+<text x="763" y="255" text-anchor="end" font-size="20" fill="#172f39" font-weight="700" >ADC nhận 300 mV</text>
+<rect x="54" y="287" width="86" height="47" rx="0" fill="#eff4f5" stroke="#ffffff" stroke-width="2"/>
+<text x="97" y="319" text-anchor="middle" font-size="24" fill="#172f39" font-weight="700" >0</text>
+<rect x="140" y="287" width="86" height="47" rx="0" fill="#eff4f5" stroke="#ffffff" stroke-width="2"/>
+<text x="183" y="319" text-anchor="middle" font-size="24" fill="#172f39" font-weight="700" >1</text>
+<rect x="226" y="287" width="86" height="47" rx="0" fill="#a64a22" stroke="#ffffff" stroke-width="2"/>
+<text x="269" y="319" text-anchor="middle" font-size="24" fill="#ffffff" font-weight="700" >2</text>
+<rect x="312" y="287" width="86" height="47" rx="0" fill="#eff4f5" stroke="#ffffff" stroke-width="2"/>
+<text x="355" y="319" text-anchor="middle" font-size="24" fill="#172f39" font-weight="700" >3</text>
+<rect x="398" y="287" width="86" height="47" rx="0" fill="#eff4f5" stroke="#ffffff" stroke-width="2"/>
+<text x="441" y="319" text-anchor="middle" font-size="24" fill="#172f39" font-weight="700" >4</text>
+<rect x="484" y="287" width="86" height="47" rx="0" fill="#eff4f5" stroke="#ffffff" stroke-width="2"/>
+<text x="527" y="319" text-anchor="middle" font-size="24" fill="#172f39" font-weight="700" >5</text>
+<rect x="570" y="287" width="86" height="47" rx="0" fill="#eff4f5" stroke="#ffffff" stroke-width="2"/>
+<text x="613" y="319" text-anchor="middle" font-size="24" fill="#172f39" font-weight="700" >6</text>
+<rect x="656" y="287" width="86" height="47" rx="0" fill="#eff4f5" stroke="#ffffff" stroke-width="2"/>
+<text x="699" y="319" text-anchor="middle" font-size="24" fill="#172f39" font-weight="700" >7</text>
+<path d="M260.4 285l-8 -12 h16z" fill="#a64a22" stroke="#a64a22" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M54 335 L54 341" fill="none" stroke="#47626b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="54" y="363" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >0</text>
+<path d="M140 335 L140 341" fill="none" stroke="#47626b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="140" y="363" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >250</text>
+<path d="M226 335 L226 341" fill="none" stroke="#47626b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="226" y="363" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >500</text>
+<path d="M312 335 L312 341" fill="none" stroke="#47626b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="312" y="363" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >750</text>
+<path d="M398 335 L398 341" fill="none" stroke="#47626b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="398" y="363" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >1000</text>
+<path d="M484 335 L484 341" fill="none" stroke="#47626b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="484" y="363" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >1250</text>
+<path d="M570 335 L570 341" fill="none" stroke="#47626b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="570" y="363" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >1500</text>
+<path d="M656 335 L656 341" fill="none" stroke="#47626b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="656" y="363" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >1750</text>
+<path d="M742 335 L742 341" fill="none" stroke="#47626b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="742" y="363" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >2000</text>
+<text x="260.4" y="269" text-anchor="middle" font-size="17" fill="#a64a22" font-weight="700" >600</text>
+<text x="400" y="405" text-anchor="middle" font-size="21" fill="#172f39" font-weight="700" >Thang rộng gấp đôi, một ô cũng rộng gấp đôi.</text>
+</svg>

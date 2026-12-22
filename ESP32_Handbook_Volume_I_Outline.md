@@ -47,7 +47,10 @@ Firmware được lưu và thực thi ở đâu; bộ nhớ chương trình, RAM
 GPIO input/output, push-pull, high-impedance, pull-up/pull-down, open-drain, nút nhấn và logic level. Giữ đúng phạm vi API của chương GPIO Digital mẫu, giải thích cơ chế đủ sâu mà không sa vào driver cấp thấp.
 
 ## Chương 07 — ADC: biến điện áp thành con số
-Đọc điện áp bằng ADC, độ phân giải, attenuation, vùng đo, nhiễu, hiệu chuẩn và các giới hạn của từng SoC. Bao gồm đọc đơn, lấy mẫu nhiều lần và `analogContinuous()` trong phạm vi hỗ trợ của phiên bản đã khóa.
+Đọc điện áp bằng ADC, độ phân giải, attenuation, vùng đo, nhiễu, hiệu chuẩn và các giới hạn của từng SoC. Đọc đơn, lấy mẫu nhiều lần, lọc nhiễu, đo nhiệt độ và đặt vùng chết cho joystick.
+
+## Chương 7.1 — ADC Continuous · Khi cần ADC tự giữ nhịp
+Chương bổ sung về `analogContinuous()` trên hai kênh ADC1. Cấu hình số mẫu mỗi chân và tốc độ chung, đọc kết quả có chờ hoặc không chờ, quản lý bộ đệm, dừng và đổi cấu hình.
 
 ## Chương 08 — PWM và LEDC: điều khiển bằng thời gian
 Duty cycle, frequency, resolution, `analogWrite()` và API LEDC của ESP32. Điều khiển độ sáng, xung điều khiển, cách các kênh/timer chia sẻ tài nguyên và vì sao PWM không tự nó là điện áp analog thực.

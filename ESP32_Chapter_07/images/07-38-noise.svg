@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="362" viewBox="0 0 400 181" font-family="Arial, sans-serif"><title>Tám mẫu và phân bố theo điện áp</title><rect width="400" height="181" fill="white"/>
+<text x="21" y="137" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">1648</text>
+<path d="M42 133L193 133" stroke="#d3dede" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 3"/>
+<text x="21" y="87" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">1650</text>
+<path d="M42 83L193 83" stroke="#a04919" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 3"/>
+<text x="21" y="37" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">1652</text>
+<path d="M42 33L193 33" stroke="#d3dede" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 3"/>
+<path d="M48.00 108.00 L68.00 33.00 L88.00 133.00 L108.00 58.00 L128.00 83.00 L148.00 83.00 L168.00 58.00 L188.00 108.00" stroke="#176953" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="48" cy="108" r="3" fill="#202b32" stroke="none" stroke-width="1.6"/>
+<circle cx="68" cy="33" r="3" fill="#202b32" stroke="none" stroke-width="1.6"/>
+<circle cx="88" cy="133" r="3" fill="#202b32" stroke="none" stroke-width="1.6"/>
+<circle cx="108" cy="58" r="3" fill="#202b32" stroke="none" stroke-width="1.6"/>
+<circle cx="128" cy="83" r="3" fill="#202b32" stroke="none" stroke-width="1.6"/>
+<circle cx="148" cy="83" r="3" fill="#202b32" stroke="none" stroke-width="1.6"/>
+<circle cx="168" cy="58" r="3" fill="#202b32" stroke="none" stroke-width="1.6"/>
+<circle cx="188" cy="108" r="3" fill="#202b32" stroke="none" stroke-width="1.6"/>
+<text x="114" y="16" font-size="12" fill="#202b32" text-anchor="middle" font-weight="700">Điện áp (mV)</text>
+<text x="114" y="166" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">Thứ tự lấy mẫu →</text>
+<text x="307" y="16" font-size="12" fill="#202b32" text-anchor="middle" font-weight="700">Số lần xuất hiện</text>
+<rect x="225" y="89" width="20" height="44" fill="#e4f3ed" stroke="#176953" stroke-width="1.4" rx="0"/>
+<text x="235" y="82" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">1</text>
+<text x="235" y="149" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">1648</text>
+<rect x="259" y="45" width="20" height="88" fill="#e4f3ed" stroke="#176953" stroke-width="1.4" rx="0"/>
+<text x="269" y="38" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">2</text>
+<text x="269" y="149" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">1649</text>
+<rect x="293" y="45" width="20" height="88" fill="#e4f3ed" stroke="#176953" stroke-width="1.4" rx="0"/>
+<text x="303" y="38" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">2</text>
+<text x="303" y="149" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">1650</text>
+<rect x="327" y="45" width="20" height="88" fill="#e4f3ed" stroke="#176953" stroke-width="1.4" rx="0"/>
+<text x="337" y="38" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">2</text>
+<text x="337" y="149" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">1651</text>
+<rect x="361" y="89" width="20" height="44" fill="#e4f3ed" stroke="#176953" stroke-width="1.4" rx="0"/>
+<text x="371" y="82" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">1</text>
+<text x="371" y="149" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">1652</text>
+<path d="M214 133L389 133" stroke="#202b32" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="304" y="167" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">Điện áp (mV)</text></svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 479" width="800" height="479" font-family="Arial, sans-serif" role="img"><title>128 mẫu mỗi chân tạo thành một frame</title><desc>Một frame gồm 128 lần đo trên GPIO A và 128 lần trên GPIO B. Frame tiếp theo bắt đầu khi ngoại vi hoàn tất frame trước. Arduino trả hai trung bình khi đọc thành công.</desc>
+<rect x="0" y="0" width="800" height="479" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="25" y="36" text-anchor="start" font-size="26" fill="#172f39" font-weight="700" >128 mẫu mỗi chân, 256 mẫu mỗi frame</text>
+<text x="25" y="67" text-anchor="start" font-size="19" fill="#47626b" font-weight="400" >GPIO A và GPIO B luân phiên nhau, mỗi chân 10 000 lượt/s theo cấu hình.</text>
+<text x="26" y="114" text-anchor="start" font-size="22" fill="#172f39" font-weight="700" >Frame đầu tiên</text>
+<text x="618" y="114" text-anchor="start" font-size="21" fill="#172f39" font-weight="700" >Frame tiếp</text>
+<text x="86" y="150" text-anchor="middle" font-size="18" fill="#47626b" font-weight="700" >Cặp 1</text>
+<rect x="31" y="161" width="52" height="49" rx="4" fill="#e1f3ed" stroke="#066654" stroke-width="2"/>
+<text x="57" y="178" text-anchor="middle" font-size="14" fill="#066654" font-weight="700">GPIO</text>
+<text x="57" y="202" text-anchor="middle" font-size="21" fill="#066654" font-weight="700">A</text>
+<rect x="86" y="161" width="52" height="49" rx="4" fill="#faebde" stroke="#a64a22" stroke-width="2"/>
+<text x="112" y="178" text-anchor="middle" font-size="14" fill="#a64a22" font-weight="700">GPIO</text>
+<text x="112" y="202" text-anchor="middle" font-size="21" fill="#a64a22" font-weight="700">B</text>
+<text x="216" y="150" text-anchor="middle" font-size="18" fill="#47626b" font-weight="700" >Cặp 2</text>
+<rect x="161" y="161" width="52" height="49" rx="4" fill="#e1f3ed" stroke="#066654" stroke-width="2"/>
+<text x="187" y="178" text-anchor="middle" font-size="14" fill="#066654" font-weight="700">GPIO</text>
+<text x="187" y="202" text-anchor="middle" font-size="21" fill="#066654" font-weight="700">A</text>
+<rect x="216" y="161" width="52" height="49" rx="4" fill="#faebde" stroke="#a64a22" stroke-width="2"/>
+<text x="242" y="178" text-anchor="middle" font-size="14" fill="#a64a22" font-weight="700">GPIO</text>
+<text x="242" y="202" text-anchor="middle" font-size="21" fill="#a64a22" font-weight="700">B</text>
+<text x="486" y="150" text-anchor="middle" font-size="18" fill="#47626b" font-weight="700" >Cặp 128</text>
+<rect x="431" y="161" width="52" height="49" rx="4" fill="#e1f3ed" stroke="#066654" stroke-width="2"/>
+<text x="457" y="178" text-anchor="middle" font-size="14" fill="#066654" font-weight="700">GPIO</text>
+<text x="457" y="202" text-anchor="middle" font-size="21" fill="#066654" font-weight="700">A</text>
+<rect x="486" y="161" width="52" height="49" rx="4" fill="#faebde" stroke="#a64a22" stroke-width="2"/>
+<text x="512" y="178" text-anchor="middle" font-size="14" fill="#a64a22" font-weight="700">GPIO</text>
+<text x="512" y="202" text-anchor="middle" font-size="21" fill="#a64a22" font-weight="700">B</text>
+<text x="677" y="150" text-anchor="middle" font-size="18" fill="#47626b" font-weight="700" >Cặp 1</text>
+<rect x="622" y="161" width="52" height="49" rx="4" fill="#e1f3ed" stroke="#066654" stroke-width="2"/>
+<text x="648" y="178" text-anchor="middle" font-size="14" fill="#066654" font-weight="700">GPIO</text>
+<text x="648" y="202" text-anchor="middle" font-size="21" fill="#066654" font-weight="700">A</text>
+<rect x="677" y="161" width="52" height="49" rx="4" fill="#faebde" stroke="#a64a22" stroke-width="2"/>
+<text x="703" y="178" text-anchor="middle" font-size="14" fill="#a64a22" font-weight="700">GPIO</text>
+<text x="703" y="202" text-anchor="middle" font-size="21" fill="#a64a22" font-weight="700">B</text>
+<text x="348" y="191" text-anchor="middle" font-size="30" fill="#47626b" font-weight="700" >· · ·</text>
+<path d="M31 221v13H539v-13 M622 221v13H729v-13" fill="none" stroke="#172f39" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M582 97 L582 275" fill="none" stroke="#47626b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<text x="283" y="264" text-anchor="middle" font-size="21" fill="#172f39" font-weight="700" >128 cặp  ·  khoảng 12,8 ms</text>
+<text x="679" y="264" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >Tiếp tục…</text>
+<path d="M26 289 L774 289" fill="none" stroke="#c3d2d4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="26" y="323" text-anchor="start" font-size="21" fill="#172f39" font-weight="700" >Đọc thành công một frame</text>
+<rect x="27" y="334" width="248" height="43" rx="4" fill="#e1f3ed" stroke="#066654" stroke-width="2"/>
+<text x="151" y="362" text-anchor="middle" font-size="20" fill="#066654" font-weight="700" >128 mẫu GPIO A</text>
+<path d="M280 356 L371 356" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M371 356 L361.45398902354583 350.5343184837189" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M371 356 L361.45398902354583 361.4656815162811" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="326" y="348" text-anchor="middle" font-size="16" fill="#47626b" font-weight="400" >gộp</text>
+<rect x="378" y="334" width="396" height="43" rx="4" fill="#e1f3ed" stroke="#066654" stroke-width="2"/>
+<text x="576" y="362" text-anchor="middle" font-size="21" fill="#066654" font-weight="700" font-family="Consolas, monospace">data[0].avg_read_raw</text>
+<rect x="27" y="388" width="248" height="43" rx="4" fill="#faebde" stroke="#a64a22" stroke-width="2"/>
+<text x="151" y="416" text-anchor="middle" font-size="20" fill="#a64a22" font-weight="700" >128 mẫu GPIO B</text>
+<path d="M280 410 L371 410" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M371 410 L361.45398902354583 404.5343184837189" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M371 410 L361.45398902354583 415.4656815162811" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="326" y="402" text-anchor="middle" font-size="16" fill="#47626b" font-weight="400" >gộp</text>
+<rect x="378" y="388" width="396" height="43" rx="4" fill="#faebde" stroke="#a64a22" stroke-width="2"/>
+<text x="576" y="416" text-anchor="middle" font-size="21" fill="#a64a22" font-weight="700" font-family="Consolas, monospace">data[1].avg_read_raw</text>
+<text x="400" y="466" text-anchor="middle" font-size="19" fill="#172f39" font-weight="700" >Mỗi chân còn một mã trung bình.</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="784" viewBox="0 0 720 392" font-family="Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">C3  ·  Đầu trên cần thêm 60 mV</title><desc id="d">Tín hiệu 300–720 mV  ·  Sai lệch ±40 mV  ·  Nhiễu đỉnh ±20 mV</desc>
+<rect width="720" height="392" fill="white"/>
+<text x="24" y="36" font-size="26" text-anchor="start" fill="#152c35" font-weight="700">C3  ·  Đầu trên cần thêm 60 mV</text>
+<text x="24" y="66" font-size="19" text-anchor="start" fill="#415c66" font-weight="400">Tín hiệu 300–720 mV  ·  Sai lệch ±40 mV  ·  Nhiễu đỉnh ±20 mV</text>
+<text x="42" y="101" font-size="21" text-anchor="start" fill="#152c35" font-weight="700">ADC_0db</text>
+<text x="673" y="101" font-size="20" text-anchor="end" fill="#933f12" font-weight="700">Thiếu 30 mV</text>
+<rect x="43" y="133" width="448.571" height="43" rx="0" fill="#eaf0f2" stroke="#152c35" stroke-width="2"/>
+<rect x="186.543" y="143" width="322.971" height="23" rx="0" fill="#fbead9" stroke="#933f12" stroke-width="1.6"/>
+<rect x="222.429" y="143" width="251.2" height="23" rx="0" fill="#09695b" stroke="#09695b" stroke-width="1.2"/>
+<text x="348.0285714285714" y="161" font-size="18" text-anchor="middle" fill="white" font-weight="700">300–720</text>
+<path d="M491.571 125 L491.571 184" stroke="#152c35" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="491.57142857142856" y="121" font-size="18" text-anchor="middle" fill="#152c35" font-weight="700">750</text>
+<text x="43.0" y="202" font-size="18" text-anchor="middle" fill="#415c66" font-weight="400">0</text>
+<path d="M186.543 166 L186.543 181" stroke="#933f12" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="186.54285714285714" y="202" font-size="18" text-anchor="middle" fill="#415c66" font-weight="400">240</text>
+<path d="M509.514 166 L509.514 181" stroke="#933f12" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="509.51428571428573" y="202" font-size="18" text-anchor="middle" fill="#415c66" font-weight="400">780</text>
+<text x="42" y="236" font-size="21" text-anchor="start" fill="#152c35" font-weight="700">ADC_2_5db</text>
+<text x="673" y="236" font-size="20" text-anchor="end" fill="#09695b" font-weight="700">Còn dư 270 mV</text>
+<rect x="43" y="268" width="628" height="43" rx="0" fill="#eaf0f2" stroke="#152c35" stroke-width="2"/>
+<rect x="186.543" y="278" width="322.971" height="23" rx="0" fill="#fbead9" stroke="#933f12" stroke-width="1.6"/>
+<rect x="222.429" y="278" width="251.2" height="23" rx="0" fill="#09695b" stroke="#09695b" stroke-width="1.2"/>
+<text x="348.0285714285714" y="296" font-size="18" text-anchor="middle" fill="white" font-weight="700">300–720</text>
+<path d="M671 260 L671 319" stroke="#152c35" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="671.0" y="256" font-size="18" text-anchor="middle" fill="#152c35" font-weight="700">1050</text>
+<text x="43.0" y="337" font-size="18" text-anchor="middle" fill="#415c66" font-weight="400">0</text>
+<path d="M186.543 301 L186.543 316" stroke="#933f12" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="186.54285714285714" y="337" font-size="18" text-anchor="middle" fill="#415c66" font-weight="400">240</text>
+<path d="M509.514 301 L509.514 316" stroke="#933f12" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="509.51428571428573" y="337" font-size="18" text-anchor="middle" fill="#415c66" font-weight="400">780</text>
+<path d="M24 346 L696 346" stroke="#bacacf" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="360" y="376" font-size="19" text-anchor="middle" fill="#415c66" font-weight="400">Đơn vị mV  ·  Dải cần chứa, kể cả hai đầu, là 240–780 mV.</text>
+</svg>

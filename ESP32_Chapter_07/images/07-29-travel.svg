@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="732" viewBox="0 0 720 366" font-family="Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">C3  ·  Phần hành trình vượt thang đo</title><desc id="d">ADC_11db  ·  Biến trở tuyến tính 10 kΩ  ·  Vs = 3300 mV</desc>
+<rect width="720" height="366" fill="white"/>
+<text x="24" y="36" font-size="26" text-anchor="start" fill="#152c35" font-weight="700">C3  ·  Phần hành trình vượt thang đo</text>
+<text x="24" y="66" font-size="19" text-anchor="start" fill="#415c66" font-weight="400">ADC_11db  ·  Biến trở tuyến tính 10 kΩ  ·  Vs = 3300 mV</text>
+<rect x="536.182" y="100" width="133.818" height="179" rx="0" fill="#fbead9" stroke="none" stroke-width="2"/>
+<path d="M118 279 L670 279" stroke="#152c35" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M118 279 L118 98" stroke="#152c35" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M118 143.394 L536.182 143.394" stroke="#415c66" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M536.182 143.394 L536.182 279" stroke="#415c66" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M118 279 L670 100" stroke="#152c35" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="536.182" cy="143.394" r="6" fill="#933f12" stroke="none" stroke-width="2.5"/>
+<text x="101" y="106" font-size="18" text-anchor="end" fill="#152c35" font-weight="400">3300</text>
+<text x="101" y="149.3939393939394" font-size="18" text-anchor="end" fill="#152c35" font-weight="400">2500</text>
+<text x="101" y="285" font-size="18" text-anchor="end" fill="#152c35" font-weight="400">0</text>
+<text x="63" y="199" font-size="19" text-anchor="middle" fill="#415c66" font-weight="700">mV</text>
+<text x="118" y="306" font-size="18" text-anchor="middle" fill="#152c35" font-weight="700">0%</text>
+<text x="536.1818181818182" y="306" font-size="18" text-anchor="middle" fill="#152c35" font-weight="700">≈ 76%</text>
+<text x="670" y="306" font-size="18" text-anchor="middle" fill="#152c35" font-weight="700">100%</text>
+<text x="603.0909090909091" y="217" font-size="22" text-anchor="middle" fill="#933f12" font-weight="700">≈ 24%</text>
+<text x="603.0909090909091" y="242" font-size="18" text-anchor="middle" fill="#933f12" font-weight="700">cuối</text>
+<text x="250" y="131" font-size="20" text-anchor="middle" fill="#09695b" font-weight="700">Điện áp tại W</text>
+<text x="390" y="344" font-size="19" text-anchor="middle" fill="#152c35" font-weight="700">Vị trí con chạy tính từ đầu GND</text>
+</svg>

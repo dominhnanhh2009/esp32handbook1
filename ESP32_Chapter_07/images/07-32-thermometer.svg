@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 400 230" font-family="Arial, sans-serif"><title>Mạch đo nhiệt độ dùng NTC</title><rect width="400" height="230" fill="white"/>
+<path d="M141 30L161 30" stroke="#202b32" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="151" y="23" font-size="12" fill="#202b32" text-anchor="middle" font-weight="700">Vs</text>
+<path d="M151 30V195H279V153 M151 102H361 M279 102V144 M258 144H300 M258 153H300" stroke="#202b32" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="142" y="45" width="18" height="42" fill="#f9ebdc" stroke="#202b32" stroke-width="1.4" rx="0"/>
+<rect x="142" y="125" width="18" height="48" fill="#e4f3ed" stroke="#202b32" stroke-width="1.4" rx="0"/>
+<path d="M127 174H136L166 125" stroke="#202b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="92" y="71" font-size="13" fill="#202b32" text-anchor="middle" font-weight="700">Rf  10 kΩ</text>
+<text x="86" y="146" font-size="13" fill="#176953" text-anchor="middle" font-weight="700">NTC</text>
+<text x="86" y="163" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">10 kΩ / 25 °C</text>
+<text x="341" y="154" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">100 nF</text>
+<path d="M139 195h24m-19 5h14m-10 5h6" stroke="#202b32" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="151" y="222" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="151" cy="102" r="3" fill="#202b32" stroke="none" stroke-width="1.6"/>
+<circle cx="279" cy="102" r="3" fill="#202b32" stroke="none" stroke-width="1.6"/>
+<circle cx="361" cy="102" r="3" fill="#202b32" stroke="none" stroke-width="1.6"/>
+<circle cx="151" cy="195" r="3" fill="#202b32" stroke="none" stroke-width="1.6"/>
+<text x="136" y="106" font-size="12" fill="#a04919" text-anchor="middle" font-weight="700">M</text>
+<text x="351" y="91" font-size="12" fill="#176953" text-anchor="middle" font-weight="700">GPIO A</text></svg>

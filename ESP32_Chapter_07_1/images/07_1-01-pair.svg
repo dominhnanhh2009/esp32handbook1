@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 358" width="800" height="358" font-family="Arial, sans-serif" role="img"><title>Hai núm xoay, hai kênh của cùng ADC1</title><desc>Ví dụ trên Classic. GPIO A là GPIO34 nối ADC1_CH6, GPIO B là GPIO35 nối ADC1_CH7. Vị trí trong mảng xác định vị trí của kết quả.</desc>
+<rect x="0" y="0" width="800" height="358" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="25" y="36" text-anchor="start" font-size="26" fill="#172f39" font-weight="700" >Hai núm xoay, hai kênh của cùng ADC1</text>
+<text x="26" y="66" text-anchor="start" font-size="20" fill="#47626b" font-weight="400" >Classic 30P   ·   Hai biến trở dùng chung Vs và GND</text>
+<path d="M66 111 v9 m0 43 v9 m-13 0 h26 m-21 5 h16 m-12 5 h8" fill="none" stroke="#172f39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="66" y="105" text-anchor="middle" font-size="16" fill="#47626b" font-weight="400" >Vs</text>
+<rect x="55" y="120" width="22" height="43" rx="0" fill="#e1f3ed" stroke="#172f39" stroke-width="2"/>
+<path d="M136 141 L78 141" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M78 141 L87.54601097645416 146.4656815162811" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M78 141 L87.54601097645414 135.5343184837189" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M136 141 L170 141" fill="none" stroke="#172f39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="171" y="108" width="174" height="67" rx="5" fill="#e1f3ed" stroke="#066654" stroke-width="2"/>
+<text x="258" y="133" text-anchor="middle" font-size="20" fill="#066654" font-weight="700" >GPIO A · 34</text>
+<text x="258" y="159" text-anchor="middle" font-size="19" fill="#172f39" font-weight="400" font-family="Consolas, monospace">pins[0]</text>
+<path d="M346 141 L407 141" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M407 141 L397.45398902354583 135.5343184837189" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M407 141 L397.45398902354583 146.4656815162811" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="411" y="108" width="161" height="67" rx="5" fill="#eff4f5" stroke="#172f39" stroke-width="2"/>
+<text x="491" y="147" text-anchor="middle" font-size="20" fill="#172f39" font-weight="700" font-family="Consolas, monospace">ADC1_CH6</text>
+<path d="M574 141 L619 141" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M619 141 L609.4539890235459 135.5343184837189" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M619 141 L609.4539890235459 146.4656815162811" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="623" y="108" width="148" height="67" rx="5" fill="#e1f3ed" stroke="#066654" stroke-width="2"/>
+<text x="697" y="148" text-anchor="middle" font-size="21" fill="#066654" font-weight="700" font-family="Consolas, monospace">data[0]</text>
+<path d="M66 215 v9 m0 43 v9 m-13 0 h26 m-21 5 h16 m-12 5 h8" fill="none" stroke="#172f39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="66" y="209" text-anchor="middle" font-size="16" fill="#47626b" font-weight="400" >Vs</text>
+<rect x="55" y="224" width="22" height="43" rx="0" fill="#faebde" stroke="#172f39" stroke-width="2"/>
+<path d="M136 245 L78 245" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M78 245 L87.54601097645416 250.4656815162811" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M78 245 L87.54601097645414 239.5343184837189" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M136 245 L170 245" fill="none" stroke="#172f39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="171" y="212" width="174" height="67" rx="5" fill="#faebde" stroke="#a64a22" stroke-width="2"/>
+<text x="258" y="237" text-anchor="middle" font-size="20" fill="#a64a22" font-weight="700" >GPIO B · 35</text>
+<text x="258" y="263" text-anchor="middle" font-size="19" fill="#172f39" font-weight="400" font-family="Consolas, monospace">pins[1]</text>
+<path d="M346 245 L407 245" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M407 245 L397.45398902354583 239.5343184837189" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M407 245 L397.45398902354583 250.4656815162811" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="411" y="212" width="161" height="67" rx="5" fill="#eff4f5" stroke="#172f39" stroke-width="2"/>
+<text x="491" y="251" text-anchor="middle" font-size="20" fill="#172f39" font-weight="700" font-family="Consolas, monospace">ADC1_CH7</text>
+<path d="M574 245 L619 245" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M619 245 L609.4539890235459 239.5343184837189" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M619 245 L609.4539890235459 250.4656815162811" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="623" y="212" width="148" height="67" rx="5" fill="#faebde" stroke="#a64a22" stroke-width="2"/>
+<text x="697" y="252" text-anchor="middle" font-size="21" fill="#a64a22" font-weight="700" font-family="Consolas, monospace">data[1]</text>
+<text x="400" y="335" text-anchor="middle" font-size="20" fill="#172f39" font-weight="700" >pins[] = {34, 35}   ·   Thứ tự GPIO A rồi GPIO B</text>
+</svg>

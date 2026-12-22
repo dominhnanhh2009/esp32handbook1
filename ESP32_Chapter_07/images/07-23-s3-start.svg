@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="686" viewBox="0 0 720 343" font-family="Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">ESP32-S3 · Giữ W gần GND khi khởi động</title><desc id="d">Công tắc nguồn cảm biến đã tắt trước khởi động. Khi CHIP_PU lên đến 75% điện áp nguồn, giữ W gần GND trong 5 ms đầu. Chỉ bật công tắc khi chương trình đã in kết quả. Thời gian từ lúc khởi động đến setup chỉ minh họa.</desc>
+<rect width="720" height="343" fill="white"/>
+<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8"><rect width="8" height="8" fill="#f4f6f7"/><path d="M-1 1L1 -1M0 8L8 0M7 9L9 7" fill="none" stroke="#c4cfd1" stroke-width="1.1"/></pattern></defs>
+<text x="22" y="34" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#152c35">S3  ·  Điện áp tại chân đã có từ lúc nào?</text>
+<text x="22" y="61" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#415c66">Núm ở giữa  ·  Mốc 0 khi CHIP_PU lên tới 75% điện áp nguồn</text>
+<rect x="206" y="107" width="191" height="185" fill="#faede4" stroke="none" stroke-width="1"/>
+<text x="206" y="94" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#152c35">0</text>
+<line x1="206" y1="101" x2="206" y2="295" stroke="#415c66" stroke-width="1.1" stroke-dasharray="4 4"/>
+<text x="397" y="94" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#152c35">5 ms</text>
+<line x1="397" y1="101" x2="397" y2="295" stroke="#415c66" stroke-width="1.1" stroke-dasharray="4 4"/>
+<text x="565" y="94" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#152c35">Đã thấy kết quả</text>
+<line x1="565" y1="101" x2="565" y2="295" stroke="#415c66" stroke-width="1.1" stroke-dasharray="4 4"/>
+<text x="301" y="131" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#a64621">Giữ W gần GND</text>
+<text x="22" y="136" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#415c66">Thời gian</text>
+<line x1="139" y1="112" x2="691" y2="112" stroke="#415c66" stroke-width="1.6"/>
+<line x1="691" y1="112" x2="683.0590042725089" y2="107.76436700645958" stroke="#415c66" stroke-width="1.6"/>
+<line x1="691" y1="112" x2="683.0590042725089" y2="116.23563299354042" stroke="#415c66" stroke-width="1.6"/>
+<text x="22" y="172" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#152c35">Công tắc Vs</text>
+<rect x="144" y="150" width="421" height="31" fill="#ebf0f2" stroke="none" stroke-width="1"/>
+<rect x="565" y="150" width="124" height="31" fill="#e4f3ee" stroke="none" stroke-width="1"/>
+<text x="334" y="172" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#152c35">OFF  ·  Ngắt từ trước khi khởi động</text>
+<text x="626" y="172" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#09695b">ON</text>
+<text x="22" y="223" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#152c35">Điện áp W</text>
+<polyline points="145.00,242.00 565.00,242.00 573.00,204.00 689.00,204.00" fill="none" stroke="#09695b" stroke-width="3.2" stroke-linejoin="round" />
+<text x="259" y="233" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#09695b">Gần 0 V</text>
+<text x="634" y="228" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#09695b">1,65 V</text>
+<text x="22" y="281" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#152c35">Chương trình</text>
+<text x="228" y="281" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#415c66">Khởi động</text>
+<path d="M335 276 H389 m-8 -4 8 4 -8 4" fill="none" stroke="#415c66" stroke-width="1.6" />
+<text x="446" y="281" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#152c35">setup()</text>
+<path d="M480 276 H498 m-8 -4 8 4 -8 4" fill="none" stroke="#415c66" stroke-width="1.6" />
+<text x="532" y="281" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#152c35">loop()</text>
+<path d="M577 276 H608 m-8 -4 8 4 -8 4" fill="none" stroke="#415c66" stroke-width="1.6" />
+<text x="651" y="281" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#152c35">Đo tiếp</text>
+<text x="360" y="324" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66">Minh họa thứ tự thao tác  ·  Khoảng sau 5 ms không vẽ theo tỉ lệ.</text>
+</svg>

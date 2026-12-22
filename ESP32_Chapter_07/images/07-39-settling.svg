@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="822" viewBox="0 0 720 411" font-family="Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Hai nguồn DC và thời gian lấy mẫu</title><desc id="d">GPIO A luôn là 2,0 V. GPIO B luôn là 0,5 V. Tại lúc chuyển A sang B, điện áp của tụ trong mô hình giảm về 0,5 V. Đường nét đứt chưa kịp ổn định lúc ADC giữ mẫu.</desc>
+<rect width="720" height="411" fill="white"/>
+<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8"><rect width="8" height="8" fill="#f4f6f7"/><path d="M-1 1L1 -1M0 8L8 0M7 9L9 7" fill="none" stroke="#c4cfd1" stroke-width="1.1"/></pattern></defs>
+<text x="22" y="34" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#152c35">Hai điện áp đứng yên, chỉ có kênh đo thay đổi</text>
+<text x="22" y="61" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#415c66">GPIO A luôn ở 2,0 V   ·   GPIO B luôn ở 0,5 V   ·   Mô hình minh họa</text>
+<text x="24" y="96" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#152c35">↑  Điện áp trên tụ lấy mẫu (V)</text>
+<rect x="172" y="123" width="349" height="191" fill="#eef7f5" stroke="none" stroke-width="1"/>
+<text x="53" y="144" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="end" fill="#152c35">2,0</text>
+<line x1="62" y1="139" x2="520" y2="139" stroke="#415c66" stroke-width="1.4" stroke-dasharray="4 4"/>
+<text x="53" y="295" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="end" fill="#152c35">0,5</text>
+<line x1="62" y1="290" x2="520" y2="290" stroke="#415c66" stroke-width="1.4" stroke-dasharray="4 4"/>
+<line x1="62" y1="120" x2="62" y2="316" stroke="#152c35" stroke-width="1.5"/>
+<line x1="62" y1="316" x2="693" y2="316" stroke="#415c66" stroke-width="1.6"/>
+<line x1="693" y1="316" x2="685.0590042725089" y2="311.76436700645957" stroke="#415c66" stroke-width="1.6"/>
+<line x1="693" y1="316" x2="685.0590042725089" y2="320.23563299354043" stroke="#415c66" stroke-width="1.6"/>
+<line x1="172" y1="117" x2="172" y2="322" stroke="#152c35" stroke-width="1.4" stroke-dasharray="4 4"/>
+<text x="172" y="341" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#152c35">Chuyển A → B</text>
+<line x1="521" y1="117" x2="521" y2="322" stroke="#152c35" stroke-width="1.4" stroke-dasharray="4 4"/>
+<text x="521" y="341" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#152c35">Giữ mẫu B</text>
+<text x="113" y="167" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#152c35">A</text>
+<text x="346" y="128" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#415c66">Đang lấy mẫu B</text>
+<line x1="64" y1="139" x2="172" y2="139" stroke="#152c35" stroke-width="3"/>
+<polyline points="172.00,139.00 175.49,148.93 178.98,158.20 182.47,166.87 185.96,174.96 189.45,182.52 192.94,189.59 196.43,196.19 199.92,202.36 203.41,208.12 206.90,213.50 210.39,218.53 213.88,223.23 217.37,227.62 220.86,231.72 224.35,235.55 227.84,239.13 231.33,242.47 234.82,245.60 238.31,248.52 241.80,251.24 245.29,253.79 248.78,256.17 252.27,258.40 255.76,260.47 259.25,262.41 262.74,264.23 266.23,265.92 269.72,267.51 273.21,268.98 276.70,270.37 280.19,271.66 283.68,272.86 287.17,273.99 290.66,275.04 294.15,276.02 297.64,276.94 301.13,277.80 304.62,278.60 308.11,279.35 311.60,280.05 315.09,280.71 318.58,281.32 322.07,281.89 325.56,282.42 329.05,282.92 332.54,283.39 336.03,283.82 339.52,284.23 343.01,284.61 346.50,284.96 349.99,285.29 353.48,285.60 356.97,285.89 360.46,286.16 363.95,286.41 367.44,286.65 370.93,286.87 374.42,287.08 377.91,287.27 381.40,287.45 384.89,287.61 388.38,287.77 391.87,287.92 395.36,288.05 398.85,288.18 402.34,288.30 405.83,288.41 409.32,288.52 412.81,288.62 416.30,288.71 419.79,288.79 423.28,288.87 426.77,288.95 430.26,289.01 433.75,289.08 437.24,289.14 440.73,289.20 444.22,289.25 447.71,289.30 451.20,289.34 454.69,289.39 458.18,289.43 461.67,289.47 465.16,289.50 468.65,289.53 472.14,289.56 475.63,289.59 479.12,289.62 482.61,289.64 486.10,289.67 489.59,289.69 493.08,289.71 496.57,289.73 500.06,289.75 503.55,289.76 507.04,289.78 510.53,289.79 514.02,289.81 517.51,289.82 521.00,289.83" fill="none" stroke="#09695b" stroke-width="3.4" stroke-linejoin="round" />
+<circle cx="521.0" cy="289.83181995267546" r="5.6" fill="#09695b" stroke="white" stroke-width="1.5"/>
+<text x="540" y="294.83181995267546" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#09695b">Đã gần 0,5 V</text>
+<polyline points="172.00,139.00 175.49,140.73 178.98,142.43 182.47,144.12 185.96,145.79 189.45,147.44 192.94,149.07 196.43,150.68 199.92,152.27 203.41,153.85 206.90,155.40 210.39,156.94 213.88,158.46 217.37,159.97 220.86,161.45 224.35,162.92 227.84,164.38 231.33,165.81 234.82,167.23 238.31,168.64 241.80,170.03 245.29,171.40 248.78,172.75 252.27,174.09 255.76,175.42 259.25,176.73 262.74,178.02 266.23,179.30 269.72,180.57 273.21,181.82 276.70,183.06 280.19,184.28 283.68,185.49 287.17,186.69 290.66,187.87 294.15,189.03 297.64,190.19 301.13,191.33 304.62,192.46 308.11,193.57 311.60,194.68 315.09,195.77 318.58,196.84 322.07,197.91 325.56,198.96 329.05,200.00 332.54,201.03 336.03,202.05 339.52,203.05 343.01,204.05 346.50,205.03 349.99,206.00 353.48,206.96 356.97,207.91 360.46,208.85 363.95,209.78 367.44,210.70 370.93,211.60 374.42,212.50 377.91,213.39 381.40,214.26 384.89,215.13 388.38,215.98 391.87,216.83 395.36,217.67 398.85,218.49 402.34,219.31 405.83,220.12 409.32,220.92 412.81,221.71 416.30,222.49 419.79,223.26 423.28,224.02 426.77,224.78 430.26,225.52 433.75,226.26 437.24,226.99 440.73,227.71 444.22,228.42 447.71,229.13 451.20,229.82 454.69,230.51 458.18,231.19 461.67,231.86 465.16,232.53 468.65,233.19 472.14,233.84 475.63,234.48 479.12,235.11 482.61,235.74 486.10,236.36 489.59,236.97 493.08,237.58 496.57,238.18 500.06,238.77 503.55,239.36 507.04,239.94 510.53,240.51 514.02,241.08 517.51,241.63 521.00,242.19" fill="none" stroke="#a64621" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="8 4" />
+<circle cx="521.0" cy="242.18784782376295" r="5.6" fill="#a64621" stroke="white" stroke-width="1.5"/>
+<text x="540" y="247.18784782376295" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#a64621">Còn quá cao</text>
+<line x1="338" y1="174" x2="371" y2="174" stroke="#a64621" stroke-width="3" stroke-dasharray="8 4"/>
+<text x="380" y="179" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#a64621">Trở kháng cao</text>
+<line x1="338" y1="255" x2="371" y2="255" stroke="#09695b" stroke-width="3"/>
+<text x="380" y="260" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#09695b">Trở kháng thấp</text>
+<text x="692" y="341" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#415c66">Thời gian</text>
+<text x="360" y="386" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#152c35">Nguồn B có trở kháng cao khiến tụ xả chậm hơn.</text>
+</svg>

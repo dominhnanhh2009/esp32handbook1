@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 610" width="800" height="610" font-family="Arial, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">Điện áp đo được khi gạt cần qua tâm</title>
+<desc id="desc">Tâm ở 1,65 V. Vị trí 1,70 V lệch tâm 0,05 V. Sau khi áp dụng vùng chết, các đầu vào từ 1,55 V đến 1,75 V đều cho độ lệch bằng 0 V. Trục ngang ghi điện áp tại GPIO, trục dọc ghi độ lớn của phần lệch so với tâm trước và sau khi xử lý.</desc>
+<rect width="800" height="610" fill="white"/>
+<text x="24" y="36" font-size="26" fill="#152f39" font-weight="700" text-anchor="start">Gạt cần từ trái sang phải qua tâm</text>
+<text x="24" y="66" font-size="19" fill="#46616c" font-weight="400" text-anchor="start">Trục ngang ghi số đo ở GPIO. Chiều cao là độ lệch điện áp, tính bằng V.</text>
+<text x="25" y="101" font-size="20" fill="#152f39" font-weight="700" text-anchor="start">TRƯỚC  ·  Lấy tâm làm mốc</text>
+<text x="772" y="101" font-size="21" fill="#a6400d" font-weight="700" text-anchor="end">Lệch 0,05 V</text>
+<path d="M96 132 L736 132" fill="none" stroke="#b6c9ce" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<text x="82" y="138" font-size="17" fill="#46616c" font-weight="400" text-anchor="end">0,25</text>
+<path d="M96 180 L736 180" fill="none" stroke="#b6c9ce" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<text x="82" y="186" font-size="17" fill="#46616c" font-weight="400" text-anchor="end">0,15</text>
+<path d="M96 228 L736 228" fill="none" stroke="#b6c9ce" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<text x="82" y="234" font-size="17" fill="#46616c" font-weight="400" text-anchor="end">0,05</text>
+<path d="M96 252 L736 252" fill="none" stroke="#152f39" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="82" y="258" font-size="17" fill="#152f39" font-weight="700" text-anchor="end">0</text>
+<path d="M96 132 L96 252" fill="none" stroke="#152f39" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M96 252 L96 259" fill="none" stroke="#46616c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="96" y="281" font-size="18" fill="#46616c" font-weight="400" text-anchor="middle">1,40</text>
+<path d="M288 252 L288 259" fill="none" stroke="#46616c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="288" y="281" font-size="18" fill="#46616c" font-weight="400" text-anchor="middle">1,55</text>
+<path d="M416 252 L416 259" fill="none" stroke="#006b5a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="416" y="281" font-size="18" fill="#006b5a" font-weight="700" text-anchor="middle">1,65</text>
+<path d="M416 132 L416 252" fill="none" stroke="#006b5a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<path d="M544 252 L544 259" fill="none" stroke="#46616c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="544" y="281" font-size="18" fill="#46616c" font-weight="400" text-anchor="middle">1,75</text>
+<path d="M736 252 L736 259" fill="none" stroke="#46616c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="736" y="281" font-size="18" fill="#46616c" font-weight="400" text-anchor="middle">1,90</text>
+<text x="775" y="281" font-size="17" fill="#46616c" font-weight="700" text-anchor="middle">V</text>
+<path d="M96 132 L416 252 L736 132" fill="none" stroke="#006b5a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="416" cy="252" r="5" fill="#006b5a" stroke="#ffffff" stroke-width="2"/>
+<text x="480" y="153" font-size="18" fill="#a6400d" font-weight="700" text-anchor="middle">1,70 V</text>
+<path d="M480 165 L480 228" fill="none" stroke="#a6400d" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="480" cy="228" r="8" fill="#a6400d" stroke="#ffffff" stroke-width="2"/>
+<path d="M25 306 L775 306" fill="none" stroke="#b6c9ce" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="25" y="339" font-size="20" fill="#006b5a" font-weight="700" text-anchor="start">SAU  ·  Có vùng chết</text>
+<text x="772" y="339" font-size="21" fill="#a6400d" font-weight="700" text-anchor="end">Còn 0 V</text>
+<rect x="288" y="370" width="256" height="120" rx="0" fill="#e1f4eb"/>
+<path d="M96 370 L736 370" fill="none" stroke="#b6c9ce" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<text x="82" y="376" font-size="17" fill="#46616c" font-weight="400" text-anchor="end">0,25</text>
+<path d="M96 418 L736 418" fill="none" stroke="#b6c9ce" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<text x="82" y="424" font-size="17" fill="#46616c" font-weight="400" text-anchor="end">0,15</text>
+<path d="M96 466 L736 466" fill="none" stroke="#b6c9ce" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<text x="82" y="472" font-size="17" fill="#46616c" font-weight="400" text-anchor="end">0,05</text>
+<path d="M96 490 L736 490" fill="none" stroke="#152f39" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="82" y="496" font-size="17" fill="#152f39" font-weight="700" text-anchor="end">0</text>
+<path d="M96 370 L96 490" fill="none" stroke="#152f39" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M96 490 L96 497" fill="none" stroke="#46616c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="96" y="519" font-size="18" fill="#46616c" font-weight="400" text-anchor="middle">1,40</text>
+<path d="M288 490 L288 497" fill="none" stroke="#006b5a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="288" y="519" font-size="18" fill="#006b5a" font-weight="700" text-anchor="middle">1,55</text>
+<path d="M288 370 L288 490" fill="none" stroke="#006b5a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<path d="M416 490 L416 497" fill="none" stroke="#46616c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="416" y="519" font-size="18" fill="#46616c" font-weight="400" text-anchor="middle">1,65</text>
+<path d="M544 490 L544 497" fill="none" stroke="#006b5a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="544" y="519" font-size="18" fill="#006b5a" font-weight="700" text-anchor="middle">1,75</text>
+<path d="M544 370 L544 490" fill="none" stroke="#006b5a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<path d="M736 490 L736 497" fill="none" stroke="#46616c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="736" y="519" font-size="18" fill="#46616c" font-weight="400" text-anchor="middle">1,90</text>
+<text x="775" y="519" font-size="17" fill="#46616c" font-weight="700" text-anchor="middle">V</text>
+<path d="M96 418 L288 490 H544 L736 418" fill="none" stroke="#006b5a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M288 490 L544 490" fill="none" stroke="#006b5a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="366" y="447" font-size="20" fill="#006b5a" font-weight="700" text-anchor="middle">0 V</text>
+<text x="480" y="391" font-size="18" fill="#a6400d" font-weight="700" text-anchor="middle">1,70 V</text>
+<path d="M480 403 L480 490" fill="none" stroke="#a6400d" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="480" cy="490" r="8" fill="#a6400d" stroke="#ffffff" stroke-width="2"/>
+<rect x="24" y="545" width="752" height="47" rx="6" fill="#eef5f4"/>
+<circle cx="48" cy="569" r="7" fill="#a6400d" stroke="#ffffff" stroke-width="2"/>
+<text x="66" y="576" font-size="19" fill="#152f39" font-weight="700" text-anchor="start">Điện áp tại GPIO vẫn là 1,70 V. Phần mềm đưa độ lệch về 0 V.</text>
+</svg>

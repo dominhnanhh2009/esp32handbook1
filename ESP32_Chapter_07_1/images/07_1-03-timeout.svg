@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="816" viewBox="0 0 720 408" font-family="Arial, sans-serif" role="img" aria-labelledby="t d"><title id="t">Gọi hàm đọc khi chưa có dữ liệu</title><desc id="d">Hai lần chạy riêng. Ở 3,2 ms, khi bộ đệm còn trống, thời gian chờ 0 cho false. Với thời gian chờ 20 ms, khi có frame lúc 12,8 ms, hàm đọc xử lý và trả true nếu thành công.</desc>
+<rect width="720" height="408" fill="white"/>
+<text x="24" y="36" font-size="26" font-weight="700" text-anchor="start" fill="#152c35" >Gọi hàm đọc khi chưa có dữ liệu</text>
+<text x="24" y="66" font-size="19" font-weight="400" text-anchor="start" fill="#415c66" >Một frame mất khoảng 12,8 ms. Ta gọi hàm đọc sau 3,2 ms.</text>
+<text x="44" y="108" font-size="17" font-weight="400" text-anchor="middle" fill="#152c35" >0 ms</text>
+<line x1="44" y1="116" x2="44" y2="343" stroke="#94a9b2" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="168.8" y="108" font-size="17" font-weight="700" text-anchor="middle" fill="#152c35" >3,2 ms</text>
+<line x1="168.8" y1="116" x2="168.8" y2="343" stroke="#94a9b2" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="543.2" y="108" font-size="17" font-weight="700" text-anchor="middle" fill="#152c35" >12,8 ms</text>
+<line x1="543.2" y1="116" x2="543.2" y2="343" stroke="#94a9b2" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="668" y="108" font-size="17" font-weight="400" text-anchor="middle" fill="#152c35" >16 ms</text>
+<line x1="668" y1="116" x2="668" y2="343" stroke="#94a9b2" stroke-width="1.3" stroke-dasharray="5 4"/>
+<rect x="44" y="122" width="499.20000000000005" height="34" rx="0" fill="#e4f3ee" stroke="#09695b" stroke-width="1.5"/>
+<text x="293.6" y="145" font-size="18" font-weight="700" text-anchor="middle" fill="#09695b" >ADC thu frame 1</text>
+<rect x="543.2" y="122" width="124.79999999999995" height="34" rx="0" fill="#eaf0f2" stroke="#415c66" stroke-width="1.5"/>
+<text x="605.6" y="145" font-size="18" font-weight="400" text-anchor="middle" fill="#415c66" >Frame 2</text>
+<rect x="24" y="184" width="409" height="29" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="26" y="205" font-size="20" font-weight="700" text-anchor="start" fill="#152c35" font-family="Consolas, monospace">analogContinuousRead(&amp;data, 0);</text>
+<line x1="44" y1="233" x2="668" y2="233" stroke="#415c66" stroke-width="2" />
+<circle cx="168.8" cy="233" r="6" fill="#152c35"/>
+<text x="141" y="226" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66" >Gọi</text>
+<rect x="176.8" y="218" width="270" height="30" rx="0" fill="#fce9d9" stroke="none" stroke-width="1.5"/>
+<text x="188.8" y="239" font-size="18" font-weight="700" text-anchor="start" fill="#a64621" >false  ·  Không chờ frame</text>
+<rect x="24" y="277" width="409" height="29" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="26" y="298" font-size="20" font-weight="700" text-anchor="start" fill="#152c35" font-family="Consolas, monospace">analogContinuousRead(&amp;data, 20);</text>
+<line x1="44" y1="326" x2="668" y2="326" stroke="#415c66" stroke-width="2" />
+<circle cx="168.8" cy="326" r="6" fill="#152c35"/>
+<text x="141" y="319" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66" >Gọi</text>
+<rect x="173.8" y="311" width="369.40000000000003" height="30" rx="0" fill="#e4f3ee" stroke="#09695b" stroke-width="1.5"/>
+<text x="356" y="332" font-size="18" font-weight="700" text-anchor="middle" fill="#09695b" >Chờ khoảng 9,6 ms</text>
+<circle cx="543.2" cy="326" r="6" fill="#152c35"/>
+<text x="556.2" y="316" font-size="17" font-weight="700" text-anchor="start" fill="#09695b" >Có dữ liệu</text>
+<text x="24" y="373" font-size="18" font-weight="400" text-anchor="start" fill="#415c66" >Hai lần chạy riêng, cùng thời điểm gọi và bộ đệm ban đầu trống.</text>
+<text x="24" y="396" font-size="18" font-weight="400" text-anchor="start" fill="#415c66" >Mốc danh định, đã lược thời gian xử lý khi nhận được dữ liệu.</text>
+</svg>

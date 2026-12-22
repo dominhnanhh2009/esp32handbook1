@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 558" width="800" height="558" font-family="Arial, sans-serif" role="img"><title>Khi xoay thêm mà số đo đứng yên</title><desc>Minh họa bão hòa ở cả hai đầu, không phải đường đo thực nghiệm. Trục ngang là điện áp thật tại W, trục dọc là điện áp do analogReadMilliVolts(pinA) trả về, chia cho 1000 để đổi sang V.</desc>
+<rect x="0" y="0" width="800" height="558" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="25" y="36" text-anchor="start" font-size="26" fill="#172f39" font-weight="700" >Khi xoay thêm mà số đo đứng yên</text>
+<text x="25" y="66" text-anchor="start" font-size="19" fill="#47626b" font-weight="400" >Mô hình minh họa   ·   Không dùng các điểm gãy làm ngưỡng của chip.</text>
+<text x="26" y="110" text-anchor="start" font-size="21" fill="#172f39" font-weight="700" >analogReadMilliVolts(pinA) / 1000.0  (V)</text>
+<path d="M84 455 L744 455" fill="none" stroke="#c3d2d4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="63" y="461" text-anchor="end" font-size="18" fill="#47626b" font-weight="400" >0</text>
+<path d="M84 455 L84 138" fill="none" stroke="#c3d2d4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="84" y="483" text-anchor="middle" font-size="18" fill="#172f39" font-weight="400" >0</text>
+<path d="M84 359 L744 359" fill="none" stroke="#c3d2d4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="63" y="365" text-anchor="end" font-size="18" fill="#47626b" font-weight="400" >1</text>
+<path d="M284 455 L284 138" fill="none" stroke="#c3d2d4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="284" y="483" text-anchor="middle" font-size="18" fill="#172f39" font-weight="400" >1</text>
+<path d="M84 263 L744 263" fill="none" stroke="#c3d2d4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="63" y="269" text-anchor="end" font-size="18" fill="#47626b" font-weight="400" >2</text>
+<path d="M484 455 L484 138" fill="none" stroke="#c3d2d4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="484" y="483" text-anchor="middle" font-size="18" fill="#172f39" font-weight="400" >2</text>
+<path d="M84 167 L744 167" fill="none" stroke="#c3d2d4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="63" y="173" text-anchor="end" font-size="18" fill="#47626b" font-weight="400" >3</text>
+<path d="M684 455 L684 138" fill="none" stroke="#c3d2d4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="684" y="483" text-anchor="middle" font-size="18" fill="#172f39" font-weight="400" >3</text>
+<text x="744" y="483" text-anchor="middle" font-size="18" fill="#172f39" font-weight="400" >3,3</text>
+<path d="M84 455 L764 455" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M764 455 L754.4539890235459 449.5343184837189" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M764 455 L754.4539890235459 460.4656815162811" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M84 455 L84 128" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M84 128 L78.53431848371889 137.54601097645414" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M84 128 L89.46568151628111 137.54601097645414" fill="none" stroke="#172f39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M84 455 L744 138.20000000000005" fill="none" stroke="#47626b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<text x="524" y="132" text-anchor="middle" font-size="19" fill="#47626b" font-weight="400" >Lý tưởng</text>
+<path d="M568 137 L631 185" fill="none" stroke="#47626b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M84 444.44 H106 L464 272.6 H744" fill="none" stroke="#066654" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M534 272.6 L534 452" fill="none" stroke="#a64a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<circle cx="534" cy="272.6" r="7" fill="#a64a22" stroke="#ffffff" stroke-width="1.8"/>
+<text x="507" y="302" text-anchor="middle" font-size="22" fill="#a64a22" font-weight="700" >P</text>
+<path d="M694 272.6 L694 452" fill="none" stroke="#a64a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<circle cx="694" cy="272.6" r="7" fill="#a64a22" stroke="#ffffff" stroke-width="1.8"/>
+<text x="714" y="302" text-anchor="middle" font-size="22" fill="#a64a22" font-weight="700" >Q</text>
+<text x="614" y="319" text-anchor="middle" font-size="19" fill="#172f39" font-weight="700" >Hai điện áp thật</text>
+<text x="614" y="345" text-anchor="middle" font-size="19" fill="#172f39" font-weight="700" >cùng một số đo</text>
+<circle cx="88" cy="444.44" r="4" fill="#a64a22" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="100" cy="444.44" r="4" fill="#a64a22" stroke="#ffffff" stroke-width="1.8"/>
+<rect x="109" y="146" width="240" height="167" rx="5" fill="#ffffff" stroke="#c3d2d4" stroke-width="1.5"/>
+<text x="229" y="174" text-anchor="middle" font-size="18" fill="#172f39" font-weight="700" >Phóng to đầu dưới</text>
+<path d="M133 200 V284 H324" fill="none" stroke="#47626b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M134 260 H246 L311 205" fill="none" stroke="#066654" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="155" cy="260" r="6" fill="#a64a22" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="215" cy="260" r="6" fill="#a64a22" stroke="#ffffff" stroke-width="1.8"/>
+<text x="155" y="241" text-anchor="middle" font-size="17" fill="#a64a22" font-weight="700" >L</text>
+<text x="215" y="241" text-anchor="middle" font-size="17" fill="#a64a22" font-weight="700" >M</text>
+<path d="M111 314 L94 427" fill="none" stroke="#47626b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="229" y="303" text-anchor="middle" font-size="16" fill="#47626b" font-weight="400" >Gần GND</text>
+<text x="419" y="515" text-anchor="middle" font-size="21" fill="#172f39" font-weight="700" >Điện áp thật tại W (V)</text>
+<text x="400" y="544" text-anchor="middle" font-size="18" fill="#47626b" font-weight="400" >Đường liền là một tình huống có thể gặp ở hai đầu thang.</text>
+</svg>

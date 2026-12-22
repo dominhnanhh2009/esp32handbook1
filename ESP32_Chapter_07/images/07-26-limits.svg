@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="786" viewBox="0 0 720 393" font-family="Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Classic  ·  Ba vị trí của cùng một núm xoay</title><desc id="d">ADC_11db  ·  W so với GND  ·  Nguồn biến trở 3300 mV</desc>
+<rect width="720" height="393" fill="white"/>
+<text x="24" y="36" font-size="26" text-anchor="start" fill="#152c35" font-weight="700">Classic  ·  Ba vị trí của cùng một núm xoay</text>
+<text x="24" y="66" font-size="19" text-anchor="start" fill="#415c66" font-weight="400">ADC_11db  ·  W so với GND  ·  Nguồn biến trở 3300 mV</text>
+<text x="42" y="103" font-size="20" text-anchor="start" fill="#152c35" font-weight="700">W = 50 mV</text>
+<text x="678" y="103" font-size="20" text-anchor="end" fill="#933f12" font-weight="700">Dưới vùng đo</text>
+<rect x="42" y="119" width="636" height="24" rx="0" fill="#fbead9" stroke="none" stroke-width="2"/>
+<rect x="70.9091" y="119" width="568.545" height="24" rx="0" fill="#ddf2ed" stroke="#152c35" stroke-width="1.8"/>
+<path d="M51.6364 114 L51.6364 148" stroke="#933f12" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="51.6364" cy="131" r="6" fill="#933f12" stroke="none" stroke-width="2.5"/>
+<text x="70.9090909090909" y="168" font-size="17" text-anchor="middle" fill="#415c66" font-weight="400">150</text>
+<text x="639.4545454545455" y="168" font-size="17" text-anchor="middle" fill="#415c66" font-weight="400">3100</text>
+<text x="42" y="197" font-size="20" text-anchor="start" fill="#152c35" font-weight="700">W = 1650 mV</text>
+<text x="678" y="197" font-size="20" text-anchor="end" fill="#09695b" font-weight="700">Trong vùng đo</text>
+<rect x="42" y="213" width="636" height="24" rx="0" fill="#fbead9" stroke="none" stroke-width="2"/>
+<rect x="70.9091" y="213" width="568.545" height="24" rx="0" fill="#ddf2ed" stroke="#152c35" stroke-width="1.8"/>
+<path d="M360 208 L360 242" stroke="#09695b" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="360" cy="225" r="6" fill="#09695b" stroke="none" stroke-width="2.5"/>
+<text x="70.9090909090909" y="262" font-size="17" text-anchor="middle" fill="#415c66" font-weight="400">150</text>
+<text x="639.4545454545455" y="262" font-size="17" text-anchor="middle" fill="#415c66" font-weight="400">3100</text>
+<text x="42" y="291" font-size="20" text-anchor="start" fill="#152c35" font-weight="700">W = 3200 mV</text>
+<text x="678" y="291" font-size="20" text-anchor="end" fill="#933f12" font-weight="700">Trên vùng đo</text>
+<rect x="42" y="307" width="636" height="24" rx="0" fill="#fbead9" stroke="none" stroke-width="2"/>
+<rect x="70.9091" y="307" width="568.545" height="24" rx="0" fill="#ddf2ed" stroke="#152c35" stroke-width="1.8"/>
+<path d="M658.727 302 L658.727 336" stroke="#933f12" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="658.727" cy="319" r="6" fill="#933f12" stroke="none" stroke-width="2.5"/>
+<text x="70.9090909090909" y="356" font-size="17" text-anchor="middle" fill="#415c66" font-weight="400">150</text>
+<text x="639.4545454545455" y="356" font-size="17" text-anchor="middle" fill="#415c66" font-weight="400">3100</text>
+<text x="360" y="382" font-size="19" text-anchor="middle" fill="#415c66" font-weight="700">Dải có viền  ·  150–3100 mV</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="954" viewBox="0 0 720 477" font-family="Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Cùng tám mẫu, hai cách tính trung bình</title><desc id="d">Bốn lần 1000 mV, sau đó bốn lần 2000 mV. Trung bình nhóm bốn mẫu có kết quả khi nhận mẫu 4 và mẫu 8. Trung bình trượt cho các kết quả 1250, 1500, 1750, 2000 mV từ mẫu thứ 5 tới thứ 8.</desc>
+<rect width="720" height="477" fill="white"/>
+<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8"><rect width="8" height="8" fill="#f4f6f7"/><path d="M-1 1L1 -1M0 8L8 0M7 9L9 7" fill="none" stroke="#c4cfd1" stroke-width="1.1"/></pattern></defs>
+<text x="22" y="34" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#152c35">Cùng tám mẫu, khi nào có số mới?</text>
+<text x="22" y="61" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#415c66">Điện áp theo mV  ·  Cả hai cách dùng tối đa bốn mẫu cho mỗi kết quả</text>
+<text x="157" y="99" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#152c35">1</text>
+<line x1="157" y1="109" x2="157" y2="396" stroke="#c2cfd2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="228" y="99" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#152c35">2</text>
+<line x1="228" y1="109" x2="228" y2="396" stroke="#c2cfd2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="299" y="99" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#152c35">3</text>
+<line x1="299" y1="109" x2="299" y2="396" stroke="#c2cfd2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="370" y="99" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#152c35">4</text>
+<line x1="370" y1="109" x2="370" y2="396" stroke="#c2cfd2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="441" y="99" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#152c35">5</text>
+<line x1="441" y1="109" x2="441" y2="396" stroke="#c2cfd2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="512" y="99" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#152c35">6</text>
+<line x1="512" y1="109" x2="512" y2="396" stroke="#c2cfd2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="583" y="99" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#152c35">7</text>
+<line x1="583" y1="109" x2="583" y2="396" stroke="#c2cfd2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="654" y="99" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#152c35">8</text>
+<line x1="654" y1="109" x2="654" y2="396" stroke="#c2cfd2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="23" y="99" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#415c66">Mẫu thứ</text>
+<text x="21" y="151" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#152c35">Đầu vào</text>
+<text x="21" y="173" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#415c66">mV</text>
+<text x="21" y="259" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#152c35">Theo nhóm</text>
+<text x="21" y="281" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#415c66">4 mẫu</text>
+<text x="21" y="368" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#152c35">Trượt</text>
+<text x="21" y="390" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#415c66">Tối đa 4 mẫu</text>
+<line x1="20" y1="208" x2="700" y2="208" stroke="#c2cfd2" stroke-width="1"/>
+<line x1="20" y1="316" x2="700" y2="316" stroke="#c2cfd2" stroke-width="1"/>
+<line x1="20" y1="420" x2="700" y2="420" stroke="#c2cfd2" stroke-width="1"/>
+<polyline points="157.00,177.00 228.00,177.00 299.00,177.00 370.00,177.00 405.00,177.00 405.00,132.00 441.00,132.00 512.00,132.00 583.00,132.00 654.00,132.00" fill="none" stroke="#152c35" stroke-width="2.3" stroke-linejoin="round" />
+<circle cx="157" cy="177.0" r="5.3" fill="#152c35" stroke="white" stroke-width="1.5"/>
+<rect x="134" y="150.0" width="46" height="18" fill="white" stroke="none" stroke-width="1"/>
+<text x="157" y="165.0" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#152c35">1000</text>
+<circle cx="228" cy="177.0" r="5.3" fill="#152c35" stroke="white" stroke-width="1.5"/>
+<rect x="205" y="150.0" width="46" height="18" fill="white" stroke="none" stroke-width="1"/>
+<text x="228" y="165.0" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#152c35">1000</text>
+<circle cx="299" cy="177.0" r="5.3" fill="#152c35" stroke="white" stroke-width="1.5"/>
+<rect x="276" y="150.0" width="46" height="18" fill="white" stroke="none" stroke-width="1"/>
+<text x="299" y="165.0" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#152c35">1000</text>
+<circle cx="370" cy="177.0" r="5.3" fill="#152c35" stroke="white" stroke-width="1.5"/>
+<rect x="347" y="150.0" width="46" height="18" fill="white" stroke="none" stroke-width="1"/>
+<text x="370" y="165.0" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#152c35">1000</text>
+<circle cx="441" cy="132.0" r="5.3" fill="#152c35" stroke="white" stroke-width="1.5"/>
+<rect x="418" y="105.0" width="46" height="18" fill="white" stroke="none" stroke-width="1"/>
+<text x="441" y="120.0" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#152c35">2000</text>
+<circle cx="512" cy="132.0" r="5.3" fill="#152c35" stroke="white" stroke-width="1.5"/>
+<rect x="489" y="105.0" width="46" height="18" fill="white" stroke="none" stroke-width="1"/>
+<text x="512" y="120.0" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#152c35">2000</text>
+<circle cx="583" cy="132.0" r="5.3" fill="#152c35" stroke="white" stroke-width="1.5"/>
+<rect x="560" y="105.0" width="46" height="18" fill="white" stroke="none" stroke-width="1"/>
+<text x="583" y="120.0" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#152c35">2000</text>
+<circle cx="654" cy="132.0" r="5.3" fill="#152c35" stroke="white" stroke-width="1.5"/>
+<rect x="631" y="105.0" width="46" height="18" fill="white" stroke="none" stroke-width="1"/>
+<text x="654" y="120.0" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#152c35">2000</text>
+<polyline points="157.00,397.00 228.00,397.00 299.00,397.00 370.00,397.00 441.00,385.75 512.00,374.50 583.00,363.25 654.00,352.00" fill="none" stroke="#09695b" stroke-width="2.3" stroke-linejoin="round" />
+<circle cx="157" cy="397.0" r="5.3" fill="#09695b" stroke="white" stroke-width="1.5"/>
+<rect x="134" y="370.0" width="46" height="18" fill="white" stroke="none" stroke-width="1"/>
+<text x="157" y="385.0" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#09695b">1000</text>
+<circle cx="228" cy="397.0" r="5.3" fill="#09695b" stroke="white" stroke-width="1.5"/>
+<rect x="205" y="370.0" width="46" height="18" fill="white" stroke="none" stroke-width="1"/>
+<text x="228" y="385.0" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#09695b">1000</text>
+<circle cx="299" cy="397.0" r="5.3" fill="#09695b" stroke="white" stroke-width="1.5"/>
+<rect x="276" y="370.0" width="46" height="18" fill="white" stroke="none" stroke-width="1"/>
+<text x="299" y="385.0" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#09695b">1000</text>
+<circle cx="370" cy="397.0" r="5.3" fill="#09695b" stroke="white" stroke-width="1.5"/>
+<rect x="347" y="370.0" width="46" height="18" fill="white" stroke="none" stroke-width="1"/>
+<text x="370" y="385.0" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#09695b">1000</text>
+<circle cx="441" cy="385.75" r="5.3" fill="#09695b" stroke="white" stroke-width="1.5"/>
+<rect x="418" y="358.75" width="46" height="18" fill="white" stroke="none" stroke-width="1"/>
+<text x="441" y="373.75" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#09695b">1250</text>
+<circle cx="512" cy="374.5" r="5.3" fill="#09695b" stroke="white" stroke-width="1.5"/>
+<rect x="489" y="347.5" width="46" height="18" fill="white" stroke="none" stroke-width="1"/>
+<text x="512" y="362.5" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#09695b">1500</text>
+<circle cx="583" cy="363.25" r="5.3" fill="#09695b" stroke="white" stroke-width="1.5"/>
+<rect x="560" y="336.25" width="46" height="18" fill="white" stroke="none" stroke-width="1"/>
+<text x="583" y="351.25" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#09695b">1750</text>
+<circle cx="654" cy="352.0" r="5.3" fill="#09695b" stroke="white" stroke-width="1.5"/>
+<rect x="631" y="325.0" width="46" height="18" fill="white" stroke="none" stroke-width="1"/>
+<text x="654" y="340.0" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#09695b">2000</text>
+<rect x="130" y="221" width="267" height="80" fill="#faede4" stroke="none" stroke-width="1"/>
+<text x="263.5" y="244" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#a64621">Mẫu 1–4</text>
+<text x="157" y="281" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#415c66">—</text>
+<text x="228" y="281" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#415c66">—</text>
+<text x="299" y="281" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#415c66">—</text>
+<text x="370" y="281" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#a64621">1000</text>
+<rect x="414" y="221" width="267" height="80" fill="#faede4" stroke="none" stroke-width="1"/>
+<text x="547.5" y="244" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#a64621">Mẫu 5–8</text>
+<text x="441" y="281" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#415c66">—</text>
+<text x="512" y="281" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#415c66">—</text>
+<text x="583" y="281" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#415c66">—</text>
+<text x="654" y="281" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#a64621">2000</text>
+<text x="360" y="451" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#415c66">Dấu —  ·  Chưa có kết quả mới từ nhóm này</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="348" viewBox="0 0 400 174" font-family="Arial, sans-serif"><title>Ba bước xấp xỉ liên tiếp</title><rect width="400" height="174" fill="white"/>
+<text x="40" y="19" font-size="12" fill="#202b32" text-anchor="middle" font-weight="700">Thử mã</text>
+<text x="130" y="19" font-size="12" fill="#202b32" text-anchor="middle" font-weight="700">DAC</text>
+<text x="229" y="19" font-size="12" fill="#202b32" text-anchor="middle" font-weight="700">So với mẫu</text>
+<text x="345" y="19" font-size="12" fill="#202b32" text-anchor="middle" font-weight="700">Quyết định</text>
+<rect x="8" y="27" width="384" height="34" fill="#e4f3ed" stroke="none" stroke-width="1.4" rx="2"/>
+<text x="40" y="48" font-size="13" fill="#176953" text-anchor="middle" font-weight="700">100</text>
+<text x="130" y="48" font-size="13" fill="#176953" text-anchor="middle" font-weight="400">1,00 V</text>
+<text x="229" y="48" font-size="13" fill="#176953" text-anchor="middle" font-weight="400">1,00 &lt; 1,36</text>
+<text x="345" y="48" font-size="13" fill="#176953" text-anchor="middle" font-weight="700">Giữ bit 2</text>
+<rect x="8" y="66" width="384" height="34" fill="#f9ebdc" stroke="none" stroke-width="1.4" rx="2"/>
+<text x="40" y="87" font-size="13" fill="#a04919" text-anchor="middle" font-weight="700">110</text>
+<text x="130" y="87" font-size="13" fill="#a04919" text-anchor="middle" font-weight="400">1,50 V</text>
+<text x="229" y="87" font-size="13" fill="#a04919" text-anchor="middle" font-weight="400">1,50 &gt; 1,36</text>
+<text x="345" y="87" font-size="13" fill="#a04919" text-anchor="middle" font-weight="700">Xóa bit 1</text>
+<rect x="8" y="105" width="384" height="34" fill="#e4f3ed" stroke="none" stroke-width="1.4" rx="2"/>
+<text x="40" y="126" font-size="13" fill="#176953" text-anchor="middle" font-weight="700">101</text>
+<text x="130" y="126" font-size="13" fill="#176953" text-anchor="middle" font-weight="400">1,25 V</text>
+<text x="229" y="126" font-size="13" fill="#176953" text-anchor="middle" font-weight="400">1,25 &lt; 1,36</text>
+<text x="345" y="126" font-size="13" fill="#176953" text-anchor="middle" font-weight="700">Giữ bit 0</text>
+<text x="200" y="162" font-size="14" fill="#202b32" text-anchor="middle" font-weight="700">Kết quả   101  =  5</text></svg>

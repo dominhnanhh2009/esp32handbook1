@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="472" viewBox="0 0 400 236" font-family="Arial, sans-serif"><title>Đặc tuyến ADC ba bit</title><rect width="400" height="236" fill="white"/>
+<rect x="244" y="12" width="40" height="184" fill="#f9ebdc" stroke="none" stroke-width="1.4" rx="2"/>
+<path d="M44 187L365 187" stroke="#d3dede" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="31" y="191" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">0</text>
+<text x="64" y="180" font-size="10" fill="#176953" text-anchor="middle" font-weight="700">000</text>
+<path d="M44 164L365 164" stroke="#d3dede" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="31" y="168" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">1</text>
+<text x="104" y="157" font-size="10" fill="#176953" text-anchor="middle" font-weight="700">001</text>
+<path d="M44 141L365 141" stroke="#d3dede" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="31" y="145" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">2</text>
+<text x="144" y="134" font-size="10" fill="#176953" text-anchor="middle" font-weight="700">010</text>
+<path d="M44 118L365 118" stroke="#d3dede" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="31" y="122" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">3</text>
+<text x="184" y="111" font-size="10" fill="#176953" text-anchor="middle" font-weight="700">011</text>
+<path d="M44 95L365 95" stroke="#d3dede" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="31" y="99" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">4</text>
+<text x="224" y="88" font-size="10" fill="#176953" text-anchor="middle" font-weight="700">100</text>
+<path d="M44 72L365 72" stroke="#d3dede" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="31" y="76" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">5</text>
+<text x="264" y="65" font-size="10" fill="#176953" text-anchor="middle" font-weight="700">101</text>
+<path d="M44 49L365 49" stroke="#d3dede" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="31" y="53" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">6</text>
+<text x="304" y="42" font-size="10" fill="#176953" text-anchor="middle" font-weight="700">110</text>
+<path d="M44 26L365 26" stroke="#d3dede" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="31" y="30" font-size="12" fill="#202b32" text-anchor="middle" font-weight="400">7</text>
+<text x="344" y="19" font-size="10" fill="#176953" text-anchor="middle" font-weight="700">111</text>
+<path d="M44 14L44 196" stroke="#d3dede" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="44" y="211" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">0</text>
+<path d="M84 14L84 196" stroke="#d3dede" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="84" y="211" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">0,25</text>
+<path d="M124 14L124 196" stroke="#d3dede" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="124" y="211" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">0,5</text>
+<path d="M164 14L164 196" stroke="#d3dede" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="164" y="211" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">0,75</text>
+<path d="M204 14L204 196" stroke="#d3dede" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="204" y="211" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">1</text>
+<path d="M244 14L244 196" stroke="#d3dede" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="244" y="211" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">1,25</text>
+<path d="M284 14L284 196" stroke="#d3dede" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="284" y="211" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">1,5</text>
+<path d="M324 14L324 196" stroke="#d3dede" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="324" y="211" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">1,75</text>
+<path d="M364 14L364 196" stroke="#d3dede" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="364" y="211" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">2</text>
+<path d="M44 13V196H372" stroke="#202b32" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M44.00 187.00 L84.00 187.00 L84.00 164.00 L124.00 164.00 L124.00 141.00 L164.00 141.00 L164.00 118.00 L204.00 118.00 L204.00 95.00 L244.00 95.00 L244.00 72.00 L284.00 72.00 L284.00 49.00 L324.00 49.00 L324.00 26.00 L364.00 26.00" stroke="#176953" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M261.6 195L261.6 72" stroke="#a04919" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 3"/>
+<circle cx="261.6" cy="72" r="4" fill="#a04919" stroke="none" stroke-width="1.6"/>
+<text x="267" y="128" font-size="12" fill="#a04919" text-anchor="start" font-weight="700">1,36 V</text>
+<text x="13" y="12" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">Mã</text>
+<text x="364" y="230" font-size="11" fill="#202b32" text-anchor="middle" font-weight="400">Vào (V)</text></svg>
