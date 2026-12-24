@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350" font-family="Arial, sans-serif">
+  <title>Bốn bài toán thời gian trong firmware và công cụ tương ứng trên ESP32</title>
+  <rect width="760" height="350" fill="#ffffff"/>
+
+  <text x="380" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Bốn bài toán thời gian trong firmware và công cụ phù hợp trên ESP32</text>
+
+  <!-- Card 1: Delay -->
+  <rect x="18" y="48" width="354" height="114" rx="8" fill="#fbeaea" stroke="#b83b32" stroke-width="1.4"/>
+  <rect x="18" y="48" width="354" height="28" rx="8" fill="#b83b32"/>
+  <rect x="18" y="66" width="354" height="10" fill="#b83b32"/>
+  <text x="32" y="67" font-size="12" font-weight="700" fill="#ffffff">1. Tạm dừng ngắn (Blocking delay)</text>
+  <text x="32" y="96" font-size="11" font-weight="700" fill="#202c31">delay(ms) · delayMicroseconds(us)</text>
+  <text x="32" y="116" font-size="10.2" fill="#505e64">Chặn luồng loop() tại chỗ cho đến khi đủ thời gian.</text>
+  <text x="32" y="133" font-size="10.2" fill="#505e64">Dùng khi khởi tạo phần cứng, nhường CPU ngắn</text>
+  <text x="32" y="149" font-size="10.2" fill="#505e64">hoặc tạo xung cực ngắn vài chục microgiây.</text>
+
+  <!-- Card 2: Periodic -->
+  <rect x="388" y="48" width="354" height="114" rx="8" fill="#e5efeb" stroke="#216956" stroke-width="1.4"/>
+  <rect x="388" y="48" width="354" height="28" rx="8" fill="#216956"/>
+  <rect x="388" y="66" width="354" height="10" fill="#216956"/>
+  <text x="402" y="67" font-size="12" font-weight="700" fill="#ffffff">2. Lập lịch định kì (Periodic scheduling)</text>
+  <text x="402" y="96" font-size="11" font-weight="700" fill="#202c31">millis() / micros() + phép trừ không dấu</text>
+  <text x="402" y="116" font-size="10.2" fill="#505e64">Kiểm tra trong loop() mà không làm dừng tác vụ khác.</text>
+  <text x="402" y="133" font-size="10.2" fill="#505e64">Dùng để nháy LED, đọc cảm biến, gửi log định kì;</text>
+  <text x="402" y="149" font-size="10.2" fill="#505e64">chọn nhịp trôi (last = now) hay cố định (last += T).</text>
+
+  <!-- Card 3: Timeout / One-shot -->
+  <rect x="18" y="176" width="354" height="114" rx="8" fill="#faf0de" stroke="#b85d19" stroke-width="1.4"/>
+  <rect x="18" y="176" width="354" height="28" rx="8" fill="#b85d19"/>
+  <rect x="18" y="194" width="354" height="10" fill="#b85d19"/>
+  <text x="32" y="195" font-size="12" font-weight="700" fill="#ffffff">3. Hẹn một lần &amp; Hết hạn (One-shot / Timeout)</text>
+  <text x="32" y="224" font-size="11" font-weight="700" fill="#202c31">millis() + cờ trạng thái (OneShotTimer)</text>
+  <text x="32" y="244" font-size="10.2" fill="#505e64">Bắt đầu đếm khi có sự kiện, kích hoạt đúng một lần.</text>
+  <text x="32" y="261" font-size="10.2" fill="#505e64">Dùng cho đèn tự tắt sau 3 giây, giới hạn thời gian</text>
+  <text x="32" y="277" font-size="10.2" fill="#505e64">chờ thiết bị phản hồi, chống treo giao tiếp.</text>
+
+  <!-- Card 4: Hardware Stopwatch -->
+  <rect x="388" y="176" width="354" height="114" rx="8" fill="#eef3f7" stroke="#2d5f8a" stroke-width="1.4"/>
+  <rect x="388" y="176" width="354" height="28" rx="8" fill="#2d5f8a"/>
+  <rect x="388" y="194" width="354" height="10" fill="#2d5f8a"/>
+  <text x="402" y="195" font-size="12" font-weight="700" fill="#ffffff">4. Đồng hồ bấm giờ &amp; Đo chính xác (Stopwatch)</text>
+  <text x="402" y="224" font-size="11" font-weight="700" fill="#202c31">Hardware Timer: timerBegin() · timerRead*()</text>
+  <text x="402" y="244" font-size="10.2" fill="#505e64">Bộ đếm 54/64-bit độc lập: dừng, chạy tiếp, đặt về 0.</text>
+  <text x="402" y="261" font-size="10.2" fill="#505e64">Độ phân giải mịn dưới 1 µs (ví dụ 10 MHz = 0,1 µs),</text>
+  <text x="402" y="277" font-size="10.2" fill="#505e64">không tràn sau 71 phút như micros() 32-bit.</text>
+
+  <!-- Bottom forward bridge bar -->
+  <rect x="18" y="304" width="724" height="32" rx="6" fill="#f2f5f6" stroke="#9aa7ac" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="380" y="324" text-anchor="middle" font-size="10.8" fill="#202c31">
+    <tspan font-weight="700">Cần phần cứng tự cắt ngang CPU đúng hạn dù loop() đang bận?</tspan>
+    <tspan fill="#505e64"> → Dùng ngắt Timer &amp; ngắt GPIO ở </tspan>
+    <tspan font-weight="700" fill="#216956">Chương 11</tspan>
+  </text>
+</svg>

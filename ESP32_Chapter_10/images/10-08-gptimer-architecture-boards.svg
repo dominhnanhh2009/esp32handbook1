@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="370" viewBox="0 0 760 370" font-family="Arial, sans-serif">
+  <title>Kiến trúc Hardware Timer (GPTimer) và bản đồ tài nguyên trên bốn board ESP32</title>
+  <rect width="760" height="370" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Bên trong một Hardware Timer (GPTimer) và tài nguyên trên bốn board mục tiêu</text>
+
+  <!-- Top block diagram -->
+  <rect x="18" y="44" width="724" height="122" rx="8" fill="#f8fbfa" stroke="#cfd8dc" stroke-width="1.3"/>
+  <text x="32" y="65" font-size="11.5" font-weight="700" fill="#202c31">Đường đi của một nhịp đếm phần cứng (chạy độc lập với vòng lặp loop())</text>
+
+  <!-- Block 1: Clock Source -->
+  <rect x="32" y="82" width="142" height="66" rx="6" fill="#faf0de" stroke="#b85d19" stroke-width="1.4"/>
+  <text x="103" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#8c4411">Nguồn Clock</text>
+  <text x="103" y="121" text-anchor="middle" font-size="9.6" fill="#202c31">APB: 80 MHz</text>
+  <text x="103" y="136" text-anchor="middle" font-size="9.3" fill="#505e64">(S3/C3 thêm XTAL 40 MHz)</text>
+
+  <!-- Arrow 1 -->
+  <line x1="174" y1="115" x2="206" y2="115" stroke="#505e64" stroke-width="1.8"/>
+  <polygon points="206,110 216,115 206,120" fill="#505e64"/>
+
+  <!-- Block 2: Prescaler -->
+  <rect x="216" y="82" width="152" height="66" rx="6" fill="#e5efeb" stroke="#216956" stroke-width="1.4"/>
+  <text x="292" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#216956">Prescaler (Chia tần)</text>
+  <text x="292" y="121" text-anchor="middle" font-size="9.6" fill="#202c31">Hệ số chia: 2 .. 65 536</text>
+  <text x="292" y="136" text-anchor="middle" font-size="9.3" fill="#505e64">timerBegin(freq) tự chọn</text>
+
+  <!-- Arrow 2 -->
+  <line x1="368" y1="115" x2="400" y2="115" stroke="#505e64" stroke-width="1.8"/>
+  <polygon points="400,110 410,115 400,120" fill="#505e64"/>
+
+  <!-- Block 3: Counter -->
+  <rect x="410" y="82" width="156" height="66" rx="6" fill="#eef3f7" stroke="#2d5f8a" stroke-width="1.4"/>
+  <text x="488" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#2d5f8a">Bộ đếm tăng (+1)</text>
+  <text x="488" y="121" text-anchor="middle" font-size="9.6" fill="#202c31">64-bit (Classic) / 54-bit (S3, C3)</text>
+  <text x="488" y="136" text-anchor="middle" font-size="9.3" fill="#505e64">Start / Stop / Restart / Write</text>
+
+  <!-- Arrow 3 -->
+  <line x1="566" y1="115" x2="598" y2="115" stroke="#505e64" stroke-width="1.8"/>
+  <polygon points="598,110 608,115 598,120" fill="#505e64"/>
+
+  <!-- Block 4: Readout -->
+  <rect x="608" y="82" width="120" height="66" rx="6" fill="#216956"/>
+  <text x="668" y="103" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">Đọc giá trị</text>
+  <text x="668" y="121" text-anchor="middle" font-size="9.5" fill="#e5efeb">timerRead*()</text>
+  <text x="668" y="136" text-anchor="middle" font-size="9.3" fill="#e5efeb">uint64_t / double</text>
+
+  <!-- Bottom 3 SoC / 4 Board Cards -->
+  <!-- Card 1: ESP32 Classic -->
+  <rect x="18" y="182" width="232" height="172" rx="8" fill="#ffffff" stroke="#216956" stroke-width="1.4"/>
+  <rect x="18" y="182" width="232" height="30" rx="8" fill="#216956"/>
+  <rect x="18" y="202" width="232" height="10" fill="#216956"/>
+  <text x="134" y="202" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">ESP32 Classic (D0WD-V3)</text>
+  <text x="32" y="232" font-size="10.4" fill="#202c31"><tspan font-weight="700">Số timer:</tspan> 4 (2 nhóm × 2)</text>
+  <text x="32" y="252" font-size="10.4" fill="#202c31"><tspan font-weight="700">Độ rộng:</tspan> 64-bit</text>
+  <text x="32" y="272" font-size="10.4" fill="#202c31"><tspan font-weight="700">Nguồn clock:</tspan> Chỉ APB 80 MHz</text>
+  <text x="32" y="292" font-size="10.4" fill="#202c31"><tspan font-weight="700">Dải freq:</tspan> 1 221 Hz – 40 MHz</text>
+  <rect x="28" y="304" width="212" height="38" rx="5" fill="#fbeaea"/>
+  <text x="134" y="320" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b83b32">Bẫy: timerBegin(1000) → NULL!</text>
+  <text x="134" y="334" text-anchor="middle" font-size="9.2" fill="#505e64">(80 MHz / 1000 = 80 000 &gt; 65 536)</text>
+
+  <!-- Card 2: ESP32-S3 -->
+  <rect x="264" y="182" width="232" height="172" rx="8" fill="#ffffff" stroke="#2d5f8a" stroke-width="1.4"/>
+  <rect x="264" y="182" width="232" height="30" rx="8" fill="#2d5f8a"/>
+  <rect x="264" y="202" width="232" height="10" fill="#2d5f8a"/>
+  <text x="380" y="202" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">ESP32-S3 (DevKit &amp; SuperMini)</text>
+  <text x="278" y="232" font-size="10.4" fill="#202c31"><tspan font-weight="700">Số timer:</tspan> 4 (2 nhóm × 2)</text>
+  <text x="278" y="252" font-size="10.4" fill="#202c31"><tspan font-weight="700">Độ rộng:</tspan> 54-bit (&gt; 571 năm @1 MHz)</text>
+  <text x="278" y="272" font-size="10.4" fill="#202c31"><tspan font-weight="700">Nguồn clock:</tspan> APB 80 / XTAL 40 MHz</text>
+  <text x="278" y="292" font-size="10.4" fill="#202c31"><tspan font-weight="700">Dải freq:</tspan> 611 Hz – 40 MHz</text>
+  <rect x="274" y="304" width="212" height="38" rx="5" fill="#e5efeb"/>
+  <text x="380" y="320" text-anchor="middle" font-size="9.5" font-weight="700" fill="#216956">Khuyến nghị chung 4 board:</text>
+  <text x="380" y="334" text-anchor="middle" font-size="9.4" fill="#202c31">1 000 000 Hz (1 µs) / 10 MHz (0,1 µs)</text>
+
+  <!-- Card 3: ESP32-C3 -->
+  <rect x="510" y="182" width="232" height="172" rx="8" fill="#ffffff" stroke="#b85d19" stroke-width="1.4"/>
+  <rect x="510" y="182" width="232" height="30" rx="8" fill="#b85d19"/>
+  <rect x="510" y="202" width="232" height="10" fill="#b85d19"/>
+  <text x="626" y="202" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">ESP32-C3 SuperMini</text>
+  <text x="524" y="232" font-size="10.4" fill="#202c31"><tspan font-weight="700">Số timer:</tspan> <tspan font-weight="700" fill="#b83b32">chỉ 2</tspan> (2 nhóm × 1)</text>
+  <text x="524" y="252" font-size="10.4" fill="#202c31"><tspan font-weight="700">Độ rộng:</tspan> 54-bit (&gt; 571 năm @1 MHz)</text>
+  <text x="524" y="272" font-size="10.4" fill="#202c31"><tspan font-weight="700">Nguồn clock:</tspan> APB 80 / XTAL 40 MHz</text>
+  <text x="524" y="292" font-size="10.4" fill="#202c31"><tspan font-weight="700">Dải freq:</tspan> 611 Hz – 40 MHz</text>
+  <rect x="520" y="304" width="212" height="38" rx="5" fill="#faf0de"/>
+  <text x="626" y="320" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8c4411">Ít tài nguyên hơn một nửa!</text>
+  <text x="626" y="334" text-anchor="middle" font-size="9.2" fill="#505e64">Luôn kiểm tra NULL &amp; gọi timerEnd()</text>
+</svg>

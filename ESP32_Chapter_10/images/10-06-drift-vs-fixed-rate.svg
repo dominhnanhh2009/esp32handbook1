@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350" font-family="Arial, sans-serif">
+  <title>So sánh nhịp trôi (last = now) và nhịp cố định (last += interval) khi loop() bị trễ</title>
+  <rect width="760" height="350" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Khi loop() bị trễ 35 ms: nhịp trôi (last = now) vs nhịp cố định (last += 100)</text>
+
+  <!-- Vertical ideal 100 ms grid: x = 130 (0ms), 245 (100ms), 360 (200ms), 475 (300ms), 590 (400ms), 705 (500ms) -> 1.15 px per ms -->
+  <line x1="130" y1="48" x2="130" y2="306" stroke="#cfd8dc" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="245" y1="48" x2="245" y2="306" stroke="#cfd8dc" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="360" y1="48" x2="360" y2="306" stroke="#cfd8dc" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="475" y1="48" x2="475" y2="306" stroke="#cfd8dc" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="590" y1="48" x2="590" y2="306" stroke="#cfd8dc" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="705" y1="48" x2="705" y2="306" stroke="#cfd8dc" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <!-- Time axis labels at bottom -->
+  <text x="130" y="324" text-anchor="middle" font-size="10" fill="#505e64">0 ms</text>
+  <text x="245" y="324" text-anchor="middle" font-size="10" fill="#505e64">100 ms</text>
+  <text x="360" y="324" text-anchor="middle" font-size="10" fill="#505e64">200 ms</text>
+  <text x="475" y="324" text-anchor="middle" font-size="10" fill="#505e64">300 ms</text>
+  <text x="590" y="324" text-anchor="middle" font-size="10" fill="#505e64">400 ms</text>
+  <text x="705" y="324" text-anchor="middle" font-size="10" fill="#505e64">500 ms</text>
+
+  <!-- Blocking highlight zone: 180 ms (x=337) to 235 ms (x=400.25) -->
+  <rect x="337" y="52" width="63" height="250" fill="#fbeaea" opacity="0.72"/>
+  <text x="368.5" y="66" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b83b32">loop() bận</text>
+  <text x="368.5" y="78" text-anchor="middle" font-size="9.2" fill="#b83b32">(trễ 35 ms)</text>
+
+  <!-- Row 1: Drift (last = now) -->
+  <rect x="14" y="92" width="104" height="84" rx="7" fill="#faf0de" stroke="#b85d19" stroke-width="1.4"/>
+  <text x="66" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8c4411">Nhịp trôi</text>
+  <text x="66" y="140" text-anchor="middle" font-size="10" font-family="Consolas, monospace" fill="#202c31">last = now</text>
+  <text x="66" y="158" text-anchor="middle" font-size="9.5" fill="#505e64">(không bắn dồn)</text>
+
+  <line x1="130" y1="134" x2="736" y2="134" stroke="#9aa7ac" stroke-width="1.5"/>
+
+  <!-- Events for Drift: 0(130), 100(245), 235(400), 335(515), 435(630) -->
+  <circle cx="130" cy="134" r="6" fill="#b85d19"/>
+  <text x="130" y="118" text-anchor="middle" font-size="9.8" font-weight="700" fill="#8c4411">0</text>
+
+  <circle cx="245" cy="134" r="6" fill="#b85d19"/>
+  <text x="245" y="118" text-anchor="middle" font-size="9.8" font-weight="700" fill="#8c4411">100</text>
+
+  <circle cx="400" cy="134" r="6.5" fill="#b83b32"/>
+  <text x="415" y="118" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b83b32">235</text>
+
+  <circle cx="515" cy="134" r="6" fill="#b85d19"/>
+  <text x="515" y="118" text-anchor="middle" font-size="9.8" font-weight="700" fill="#8c4411">335</text>
+
+  <circle cx="630" cy="134" r="6" fill="#b85d19"/>
+  <text x="630" y="118" text-anchor="middle" font-size="9.8" font-weight="700" fill="#8c4411">435</text>
+
+  <!-- Interval labels Row 1 -->
+  <text x="187" y="154" text-anchor="middle" font-size="9.4" fill="#505e64">100 ms</text>
+  <text x="315" y="154" text-anchor="middle" font-size="9.4" fill="#b83b32">135 ms</text>
+  <text x="457" y="154" text-anchor="middle" font-size="9.4" fill="#8c4411">100 ms (trôi +35)</text>
+  <text x="572" y="154" text-anchor="middle" font-size="9.4" fill="#8c4411">100 ms (trôi +35)</text>
+
+  <!-- Row 2: Fixed-rate (last += 100) -->
+  <rect x="14" y="202" width="104" height="84" rx="7" fill="#e5efeb" stroke="#216956" stroke-width="1.4"/>
+  <text x="66" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#216956">Nhịp cố định</text>
+  <text x="66" y="250" text-anchor="middle" font-size="10" font-family="Consolas, monospace" fill="#202c31">last += 100</text>
+  <text x="66" y="268" text-anchor="middle" font-size="9.5" fill="#505e64">(giữ lưới pha)</text>
+
+  <line x1="130" y1="244" x2="736" y2="244" stroke="#9aa7ac" stroke-width="1.5"/>
+
+  <!-- Events for Fixed-rate: 0(130), 100(245), 235(400), 300(475), 400(590), 500(705) -->
+  <circle cx="130" cy="244" r="6" fill="#216956"/>
+  <text x="130" y="228" text-anchor="middle" font-size="9.8" font-weight="700" fill="#216956">0</text>
+
+  <circle cx="245" cy="244" r="6" fill="#216956"/>
+  <text x="245" y="228" text-anchor="middle" font-size="9.8" font-weight="700" fill="#216956">100</text>
+
+  <circle cx="400" cy="244" r="6.5" fill="#b83b32"/>
+  <text x="415" y="228" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b83b32">235</text>
+
+  <circle cx="475" cy="244" r="6" fill="#216956"/>
+  <text x="475" y="228" text-anchor="middle" font-size="9.8" font-weight="700" fill="#216956">300</text>
+
+  <circle cx="590" cy="244" r="6" fill="#216956"/>
+  <text x="590" y="228" text-anchor="middle" font-size="9.8" font-weight="700" fill="#216956">400</text>
+
+  <circle cx="705" cy="244" r="6" fill="#216956"/>
+  <text x="705" y="228" text-anchor="middle" font-size="9.8" font-weight="700" fill="#216956">500</text>
+
+  <!-- Interval labels Row 2 -->
+  <text x="187" y="264" text-anchor="middle" font-size="9.4" fill="#505e64">100 ms</text>
+  <text x="315" y="264" text-anchor="middle" font-size="9.4" fill="#b83b32">135 ms</text>
+  <text x="438" y="264" text-anchor="middle" font-size="9.4" font-weight="700" fill="#216956">65 ms (bù)</text>
+  <text x="532" y="264" text-anchor="middle" font-size="9.4" fill="#216956">100 ms</text>
+  <text x="647" y="264" text-anchor="middle" font-size="9.4" fill="#216956">100 ms</text>
+
+  <text x="380" y="343" text-anchor="middle" font-size="10" fill="#505e64">Lưu ý: với nhịp cố định, nếu loop() kẹt lâu hơn nhiều chu kỳ, cần kẹp lại mốc để tránh chạy bù liên tiếp.</text>
+</svg>

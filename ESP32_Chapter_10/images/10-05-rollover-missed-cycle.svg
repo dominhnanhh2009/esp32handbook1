@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="370" viewBox="0 0 760 370" font-family="Arial, sans-serif">
+  <title>Giới hạn của phép trừ không dấu: mất dấu chu kỳ khi vượt quá một vòng đầy 32-bit</title>
+  <rect width="760" height="370" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="15.2" font-weight="700" fill="#202c31">Giới hạn của phép trừ không dấu: mất dấu chu kỳ khi vượt quá một vòng đầy</text>
+
+  <!-- Panel A: Within 1 cycle (OK) -->
+  <rect x="16" y="44" width="356" height="270" rx="8" fill="#f8fbfa" stroke="#216956" stroke-width="1.4"/>
+  <rect x="16" y="44" width="356" height="28" rx="8" fill="#216956"/>
+  <rect x="16" y="62" width="356" height="10" fill="#216956"/>
+  <text x="194" y="63" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">A. Trong 1 chu kỳ — Phép trừ phản ánh ĐÚNG</text>
+
+  <!-- Clock A: center (194, 160), r=62 -->
+  <circle cx="194" cy="160" r="62" fill="#ffffff" stroke="#cfd8dc" stroke-width="2"/>
+  <line x1="194" y1="92" x2="194" y2="104" stroke="#9aa7ac" stroke-width="1.6"/>
+  <text x="194" y="88" text-anchor="middle" font-size="9" fill="#505e64">0x00000000</text>
+
+  <!-- start at +25 deg from top: x = 194 + 62*sin(25) = 220.2, y = 160 - 62*cos(25) = 103.8
+       now   at +75 deg from top: x = 194 + 62*sin(75) = 253.9, y = 160 - 62*cos(75) = 144.0 -->
+  <path d="M 220.2 103.8 A 62 62 0 0 1 253.9 144.0" fill="none" stroke="#216956" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="220.2" cy="103.8" r="5" fill="#b85d19"/>
+  <circle cx="253.9" cy="144.0" r="5" fill="#216956"/>
+
+  <text x="232" y="102" font-size="9.5" font-weight="700" fill="#8c4411">start = 0x10</text>
+  <text x="265" y="148" font-size="9.5" font-weight="700" fill="#216956">now = 0x30</text>
+
+  <text x="194" y="156" text-anchor="middle" font-size="10.2" font-weight="700" fill="#216956">Thực tế trôi qua:</text>
+  <text x="194" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#202c31">32 bước</text>
+
+  <!-- Result Box A -->
+  <rect x="28" y="238" width="332" height="64" rx="6" fill="#e5efeb" stroke="#216956" stroke-width="1"/>
+  <text x="194" y="257" text-anchor="middle" font-size="10.2" font-family="Consolas, monospace" font-weight="700" fill="#216956">(uint32_t)(0x30 - 0x10) = 32</text>
+  <text x="194" y="276" text-anchor="middle" font-size="9.8" fill="#202c31">Kim chưa quay quá 1 vòng → hiệu khớp chính xác</text>
+  <text x="194" y="292" text-anchor="middle" font-size="9.6" fill="#505e64">(tương tự với mọi khoảng &lt; 71,58 phút trên micros()).</text>
+
+  <!-- Panel B: Exceeded 1 full cycle (Silent wrap-around aliasing!) -->
+  <rect x="388" y="44" width="356" height="270" rx="8" fill="#fffaf9" stroke="#b83b32" stroke-width="1.4"/>
+  <rect x="388" y="44" width="356" height="28" rx="8" fill="#b83b32"/>
+  <rect x="388" y="62" width="356" height="10" fill="#b83b32"/>
+  <text x="566" y="63" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">B. Vượt quá 1 vòng đầy — MẤT DẤU ÂM THẦM!</text>
+
+  <!-- Clock B: center (566, 160), r=62 -->
+  <circle cx="566" cy="160" r="62" fill="#ffffff" stroke="#cfd8dc" stroke-width="2"/>
+  <line x1="566" y1="92" x2="566" y2="104" stroke="#b83b32" stroke-width="1.8"/>
+  <text x="566" y="88" text-anchor="middle" font-size="9" font-weight="700" fill="#b83b32">0x00000000 (tràn!)</text>
+
+  <!-- Full 360-deg dashed red loop (inner radius 52) + outer red arc from start to now -->
+  <circle cx="566" cy="160" r="52" fill="none" stroke="#b83b32" stroke-width="2.4" stroke-dasharray="5 3"/>
+  <!-- Arrowhead showing clockwise full turn near 8 o'clock (x=520, y=184) -->
+  <polygon points="517,178 525,187 514,191" fill="#b83b32"/>
+  <text x="488" y="198" text-anchor="end" font-size="9.2" font-weight="700" fill="#b83b32">+1 vòng đầy</text>
+  <text x="488" y="211" text-anchor="end" font-size="8.8" fill="#505e64">(+2³² bước)</text>
+
+  <!-- Same start & now dots on Clock B:
+       start: x = 566 + 62*sin(25) = 592.2, y = 103.8
+       now:   x = 566 + 62*sin(75) = 625.9, y = 144.0 -->
+  <path d="M 592.2 103.8 A 62 62 0 0 1 625.9 144.0" fill="none" stroke="#b83b32" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="592.2" cy="103.8" r="5" fill="#b85d19"/>
+  <circle cx="625.9" cy="144.0" r="5" fill="#b83b32"/>
+
+  <text x="604" y="102" font-size="9.5" font-weight="700" fill="#8c4411">start = 0x10</text>
+  <text x="637" y="148" font-size="9.5" font-weight="700" fill="#b83b32">now = 0x30</text>
+
+  <text x="566" y="152" text-anchor="middle" font-size="9.6" font-weight="700" fill="#b83b32">Thực tế trôi qua:</text>
+  <text x="566" y="167" text-anchor="middle" font-size="9.8" font-weight="700" fill="#202c31">2³² + 32 bước</text>
+  <text x="566" y="181" text-anchor="middle" font-size="8.8" fill="#505e64">(71,58 phút + 32 µs)</text>
+
+  <!-- Result Box B -->
+  <rect x="400" y="238" width="332" height="64" rx="6" fill="#fbeaea" stroke="#b83b32" stroke-width="1"/>
+  <text x="566" y="257" text-anchor="middle" font-size="10.2" font-family="Consolas, monospace" font-weight="700" fill="#b83b32">(uint32_t)(0x30 - 0x10) = 32 (SAI!)</text>
+  <text x="566" y="276" text-anchor="middle" font-size="9.8" fill="#202c31">Cùng hai con số đầu vào → mất trắng 1 chu kỳ tràn!</text>
+  <text x="566" y="292" text-anchor="middle" font-size="9.6" fill="#505e64">Chương trình không hề báo lỗi nhưng đo thiếu 71,58 phút.</text>
+
+  <!-- Footer safety rule -->
+  <rect x="16" y="326" width="728" height="32" rx="6" fill="#faf0de" stroke="#b85d19" stroke-width="1.2"/>
+  <text x="380" y="346" text-anchor="middle" font-size="10.2" fill="#202c31">
+    <tspan font-weight="700" fill="#8c4411">Quy tắc an toàn:</tspan>
+    <tspan> Giữ khoảng đo thực tế &lt; nửa chu kỳ (&lt; 24,85 ngày với millis(); &lt; 35,79 phút với micros()). Đo lâu hơn ở bước µs → dùng </tspan>
+    <tspan font-weight="700" fill="#216956">hw_timer_t</tspan>
+    <tspan>.</tspan>
+  </text>
+</svg>

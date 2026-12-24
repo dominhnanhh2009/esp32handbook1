@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400" font-family="Arial, sans-serif">
+  <title>Sơ đồ hoạt động và trạng thái của hai struct PeriodicTimer và OneShotTimer</title>
+  <rect width="760" height="400" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="15.2" font-weight="700" fill="#202c31">Cách vận hành hai struct dùng lại: PeriodicTimer và OneShotTimer</text>
+
+  <!-- Panel A: PeriodicTimer -->
+  <rect x="16" y="42" width="728" height="154" rx="8" fill="#f8fbfa" stroke="#216956" stroke-width="1.4"/>
+  <rect x="16" y="42" width="728" height="27" rx="8" fill="#216956"/>
+  <rect x="16" y="59" width="728" height="10" fill="#216956"/>
+  <text x="30" y="60" font-size="11.5" font-weight="700" fill="#ffffff">A. PeriodicTimer — Hẹn giờ định kì lặp vô hạn (dùng chung cho cả millis() và micros())</text>
+
+  <!-- Step 1: begin -->
+  <rect x="30" y="92" width="142" height="58" rx="6" fill="#ffffff" stroke="#216956" stroke-width="1.4"/>
+  <text x="101" y="114" text-anchor="middle" font-size="10.5" font-family="Consolas, monospace" font-weight="700" fill="#216956">begin(T, now)</text>
+  <text x="101" y="132" text-anchor="middle" font-size="9.4" fill="#505e64">interval = T</text>
+  <text x="101" y="144" text-anchor="middle" font-size="9.4" fill="#505e64">lastTick = now</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="172" y1="121" x2="210" y2="121" stroke="#216956" stroke-width="1.8"/>
+  <polygon points="210,116 220,121 210,126" fill="#216956"/>
+
+  <!-- Step 2: Check inside loop -->
+  <rect x="220" y="84" width="218" height="74" rx="7" fill="#e5efeb" stroke="#216956" stroke-width="1.6"/>
+  <text x="329" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#216956">Gọi mỗi lượt loop():</text>
+  <text x="329" y="121" text-anchor="middle" font-size="10.2" font-family="Consolas, monospace" font-weight="700" fill="#202c31">readyDrift(now) / readyFixed(now)</text>
+  <text x="329" y="139" text-anchor="middle" font-size="9.6" fill="#505e64">Kiểm tra: (uint32_t)(now - lastTick) &gt;= T</text>
+
+  <!-- Wait self-loop (false) -->
+  <path d="M 294 158 C 294 186, 364 186, 364 158" fill="none" stroke="#9aa7ac" stroke-width="1.5"/>
+  <polygon points="359,165 364,157 369,165" fill="#9aa7ac"/>
+  <text x="329" y="188" text-anchor="middle" font-size="9.3" fill="#505e64">Chưa đủ T → trả false (không chặn loop)</text>
+
+  <!-- Arrow 2 -> 3 (true) -->
+  <line x1="438" y1="121" x2="486" y2="121" stroke="#216956" stroke-width="1.8"/>
+  <polygon points="486,116 496,121 486,126" fill="#216956"/>
+  <text x="464" y="113" text-anchor="middle" font-size="9.5" font-weight="700" fill="#216956">Đủ T</text>
+
+  <!-- Step 3: Trigger & auto-reload -->
+  <rect x="496" y="84" width="232" height="74" rx="7" fill="#ffffff" stroke="#216956" stroke-width="1.6"/>
+  <text x="612" y="104" text-anchor="middle" font-size="10.6" font-weight="700" fill="#216956">Trả về true &amp; tự dời mốc</text>
+  <text x="612" y="122" text-anchor="middle" font-size="9.5" fill="#202c31">• readyDrift: <tspan font-family="Consolas, monospace">lastTick = now</tspan></text>
+  <text x="612" y="137" text-anchor="middle" font-size="9.5" fill="#202c31">• readyFixed: <tspan font-family="Consolas, monospace">lastTick += T</tspan> (kẹp nếu ≥ 2T)</text>
+  <text x="612" y="151" text-anchor="middle" font-size="9.2" fill="#505e64">Tự động đếm tiếp chu kỳ mới</text>
+
+  <!-- Loop-back arrow from Step 3 top to Step 2 top -->
+  <path d="M 612 84 V 74 H 329 V 84" fill="none" stroke="#216956" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <polygon points="325,77 329,85 333,77" fill="#216956"/>
+
+  <!-- Panel B: OneShotTimer -->
+  <rect x="16" y="210" width="728" height="176" rx="8" fill="#fffcf7" stroke="#b85d19" stroke-width="1.4"/>
+  <rect x="16" y="210" width="728" height="27" rx="8" fill="#b85d19"/>
+  <rect x="16" y="227" width="728" height="10" fill="#b85d19"/>
+  <text x="30" y="228" font-size="11.5" font-weight="700" fill="#ffffff">B. OneShotTimer — Máy trạng thái 2 trạng thái cho hẹn giờ một lần &amp; timeout</text>
+
+  <!-- State 1: IDLE -->
+  <rect x="50" y="276" width="184" height="74" rx="10" fill="#f2f5f6" stroke="#9aa7ac" stroke-width="1.8"/>
+  <text x="142" y="300" text-anchor="middle" font-size="12.5" font-weight="700" fill="#505e64">IDLE (Nghỉ)</text>
+  <text x="142" y="319" text-anchor="middle" font-size="10" font-family="Consolas, monospace" fill="#202c31">active = false</text>
+  <text x="142" y="337" text-anchor="middle" font-size="9.3" fill="#505e64">expired(now) luôn trả false</text>
+
+  <!-- State 2: ACTIVE -->
+  <rect x="444" y="276" width="210" height="74" rx="10" fill="#faf0de" stroke="#b85d19" stroke-width="2"/>
+  <text x="549" y="300" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8c4411">ACTIVE (Đang đếm)</text>
+  <text x="549" y="319" text-anchor="middle" font-size="10" font-family="Consolas, monospace" fill="#202c31">active = true</text>
+  <text x="549" y="337" text-anchor="middle" font-size="9.3" fill="#505e64">Chờ (now - startedAt) &gt;= duration</text>
+
+  <!-- Top arrow: IDLE -> ACTIVE (start) -->
+  <line x1="234" y1="292" x2="434" y2="292" stroke="#216956" stroke-width="2"/>
+  <polygon points="434,287 444,292 434,297" fill="#216956"/>
+  <text x="339" y="284" text-anchor="middle" font-size="10" font-weight="700" fill="#216956">start(duration, now)</text>
+
+  <!-- Middle arrow: ACTIVE -> IDLE (cancel) -->
+  <line x1="444" y1="322" x2="244" y2="322" stroke="#505e64" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <polygon points="244,317 234,322 244,327" fill="#505e64"/>
+  <text x="339" y="316" text-anchor="middle" font-size="9.4" fill="#505e64">cancel() — hủy, không kích hoạt</text>
+
+  <!-- Bottom arrow: ACTIVE -> IDLE (expired == true) -->
+  <path d="M 510 350 V 370 H 142 V 358" fill="none" stroke="#b83b32" stroke-width="2"/>
+  <polygon points="137,359 142,350 147,359" fill="#b83b32"/>
+  <rect x="206" y="357" width="268" height="22" rx="4" fill="#fbeaea"/>
+  <text x="340" y="372" text-anchor="middle" font-size="9.6" font-weight="700" fill="#b83b32">expired(now) → trả true ĐÚNG 1 LẦN rồi tự tắt</text>
+
+  <!-- Self-loop on ACTIVE (re-trigger / extend) -->
+  <path d="M 654 294 C 718 294, 718 334, 654 334" fill="none" stroke="#b85d19" stroke-width="1.8"/>
+  <polygon points="661,329 653,334 661,339" fill="#b85d19"/>
+  <text x="698" y="274" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8c4411">Gọi lại start()</text>
+  <text x="698" y="287" text-anchor="middle" font-size="9" fill="#505e64">Tự gia hạn từ now</text>
+</svg>
