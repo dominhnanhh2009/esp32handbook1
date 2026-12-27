@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" font-family="Arial, sans-serif">
+  <title>Bản đồ UART, đường Serial và cặp chân Serial1 an toàn trên 4 board mục tiêu</title>
+  <rect width="760" height="430" fill="#ffffff"/>
+
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Bản đồ UART &amp; đường Serial trên bốn board mục tiêu (Arduino-ESP32 3.3.12)</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">Chiến lược ưu thế: Serial cho PC Console · Serial1 kèm truyền rõ (rxPin, txPin) cho thiết bị ngoài trên cả 4 board</text>
+
+  <!-- Card 1: ESP32 Classic -->
+  <rect x="18" y="56" width="354" height="162" rx="9" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.8"/>
+  <rect x="30" y="66" width="144" height="22" rx="11" fill="#b85d19"/>
+  <text x="102" y="81" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">3 UART · BRIDGE USB</text>
+  <text x="358" y="81" text-anchor="end" font-size="10.2" font-weight="700" fill="#8c4411">SOC_UART_NUM = 3</text>
+
+  <text x="32" y="107" font-size="13.8" font-weight="700" fill="#202c31">ESP32 Classic (D0WD-V3 · 30P)</text>
+  <text x="32" y="125" font-size="10.6" fill="#202c31">Serial = Serial0 (UART0 · GPIO1/3 → CH340/CP2102)</text>
+  <text x="32" y="141" font-size="10.2" fill="#b83b32" font-weight="700">Bẫy mặc định 3.3.12: UART1 RX=26, UART2 TX=25 (đụng DAC!)</text>
+  <text x="32" y="156" font-size="10" fill="#505e64">Phải khớp baud Serial.begin() với monitor_speed</text>
+
+  <rect x="32" y="166" width="326" height="40" rx="6" fill="#ffffff" stroke="#b85d19" stroke-width="1.2"/>
+  <text x="44" y="182" font-size="10.8" font-weight="700" fill="#8c4411">Serial1 của chương: RX = 16, TX = 17  (LED = 23)</text>
+  <text x="44" y="198" font-size="9.8" fill="#505e64">Khớp nhãn RX2/TX2 trên PCB · Né sạch DAC1/2 và USB</text>
+
+  <!-- Card 2: ESP32-S3 DevKit N16R8 -->
+  <rect x="388" y="56" width="354" height="162" rx="9" fill="#e5efeb" stroke="#216956" stroke-width="1.8"/>
+  <rect x="400" y="66" width="150" height="22" rx="11" fill="#216956"/>
+  <text x="475" y="81" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">3 UART · CDC_ON_BOOT=0</text>
+  <text x="728" y="81" text-anchor="end" font-size="10.2" font-weight="700" fill="#216956">SOC_UART_NUM = 3</text>
+
+  <text x="402" y="107" font-size="13.8" font-weight="700" fill="#202c31">ESP32-S3 DevKit N16R8</text>
+  <text x="402" y="125" font-size="10.6" fill="#202c31">Serial = Serial0 (UART0 · GPIO43/44 → cổng UART phải)</text>
+  <text x="402" y="141" font-size="10.2" fill="#b83b32" font-weight="700">Bẫy mặc định 3.3.12: UART2 = 20/19 (trùng native USB!)</text>
+  <text x="402" y="156" font-size="10" fill="#505e64">Phải khớp baud Serial.begin() với monitor_speed (cổng bridge)</text>
+
+  <rect x="402" y="166" width="326" height="40" rx="6" fill="#ffffff" stroke="#216956" stroke-width="1.2"/>
+  <text x="414" y="182" font-size="10.8" font-weight="700" fill="#216956">Serial1 của chương: RX = 1, TX = 2  (LED = 4)</text>
+  <text x="414" y="198" font-size="9.8" fill="#505e64">Đồng nhất với S3 SuperMini · Né USB (19/20) &amp; PSRAM (35–37)</text>
+
+  <!-- Card 3: ESP32-S3 SuperMini N4R2 -->
+  <rect x="18" y="230" width="354" height="150" rx="9" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="30" y="240" width="168" height="22" rx="11" fill="#1d4ed8"/>
+  <text x="114" y="255" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">3 UART · NATIVE USB (CDC=1)</text>
+  <text x="358" y="255" text-anchor="end" font-size="10.2" font-weight="700" fill="#1d4ed8">SOC_UART_NUM = 3</text>
+
+  <text x="32" y="281" font-size="13.8" font-weight="700" fill="#202c31">ESP32-S3 SuperMini N4R2</text>
+  <text x="32" y="299" font-size="10.6" fill="#202c31">Serial = HWCDC (USB Serial/JTAG · không qua UART0)</text>
+  <text x="32" y="315" font-size="10.2" fill="#b83b32" font-weight="700">Bẫy mặc định: UART1 (15/16) ở pad sau; UART2 đụng USB</text>
+
+  <rect x="32" y="326" width="326" height="42" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="44" y="342" font-size="10.8" font-weight="700" fill="#1d4ed8">Serial1 của chương: RX = 1, TX = 2  (LED = 4)</text>
+  <text x="44" y="358" font-size="9.8" fill="#505e64">Nằm gọn trên header mặt trước (khớp mục 02.6, Chương 02)</text>
+
+  <!-- Card 4: ESP32-C3 SuperMini -->
+  <rect x="388" y="230" width="354" height="150" rx="9" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="400" y="240" width="174" height="22" rx="11" fill="#1d4ed8"/>
+  <text x="487" y="255" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">2 UART · NATIVE USB (CDC=1)</text>
+  <text x="728" y="255" text-anchor="end" font-size="10.2" font-weight="700" fill="#b83b32">Không có Serial2!</text>
+
+  <text x="402" y="281" font-size="13.8" font-weight="700" fill="#202c31">ESP32-C3 SuperMini</text>
+  <text x="402" y="299" font-size="10.6" fill="#202c31">Serial = HWCDC (USB Serial/JTAG · không qua UART0)</text>
+  <text x="402" y="315" font-size="10.2" fill="#b83b32" font-weight="700">Bẫy mặc định: UART1 = 19/18 (trùng thẳng native USB!)</text>
+
+  <rect x="402" y="326" width="326" height="42" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="414" y="342" font-size="10.8" font-weight="700" fill="#1d4ed8">Serial1 của chương: RX = 5, TX = 6  (LED = 3)</text>
+  <text x="414" y="358" font-size="9.8" fill="#505e64">Trên header · Né strapping (2, 8, 9), USB (18/19), UART0 (20/21)</text>
+
+  <!-- Footer -->
+  <rect x="18" y="392" width="724" height="28" rx="6" fill="#f2f5f6"/>
+  <text x="380" y="410" text-anchor="middle" font-size="11" font-weight="700" fill="#202c31">Quy tắc vàng: Không bao giờ gọi Serial1.begin(115200) thiếu chân — luôn viết rõ Serial1.begin(115200, SERIAL_8N1, RX_PIN, TX_PIN)</text>
+</svg>

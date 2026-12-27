@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="404" viewBox="0 0 760 404" font-family="Arial, sans-serif">
+  <title>So sánh đường USB-to-UART Bridge và Native USB CDC trên ESP32</title>
+  <rect width="760" height="404" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b85d19"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b83b32"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Hai thế giới phía sau tên gọi Serial: Cầu nối USB-to-UART vs Native USB CDC</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">Ai chỉnh tốc độ cho bộ UART nào, vai trò driver CH340/CP2102 và điểm xảy ra lệch baud trên PCB</text>
+
+  <!-- LANE A: USB-TO-UART BRIDGE -->
+  <rect x="16" y="56" width="728" height="194" rx="9" fill="#fdf8f3" fill-opacity="0.65" stroke="#b85d19" stroke-width="1.6"/>
+  <rect x="28" y="66" width="368" height="22" rx="11" fill="#b85d19"/>
+  <text x="212" y="81" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">A. ĐƯỜNG CẦU NỐI BRIDGE (Classic 30P · S3 DevKit cổng UART)</text>
+  <text x="732" y="81" text-anchor="end" font-size="10" font-weight="700" fill="#8c4411">ARDUINO_USB_CDC_ON_BOOT = 0</text>
+
+  <!-- PC box A -->
+  <rect x="28" y="102" width="122" height="90" rx="7" fill="#ffffff" stroke="#202c31" stroke-width="1.5"/>
+  <text x="89" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#202c31">Máy tính (PC)</text>
+  <text x="89" y="135" text-anchor="middle" font-size="9.2" fill="#505e64">Serial Monitor</text>
+  <rect x="37" y="141" width="104" height="19" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="89" y="154" text-anchor="middle" font-size="9.2" font-family="Consolas, monospace" font-weight="700" fill="#1d4ed8">monitor_speed</text>
+  <rect x="37" y="165" width="104" height="20" rx="4" fill="#fdf8f3" stroke="#b85d19" stroke-width="1"/>
+  <text x="89" y="178" text-anchor="middle" font-size="8.6" font-weight="700" fill="#8c4411">Driver CH340/CP2102</text>
+
+  <!-- USB cable A -->
+  <line x1="150" y1="147" x2="206" y2="147" stroke="#1d4ed8" stroke-width="2.3" marker-end="url(#arr-b)" marker-start="url(#arr-b)"/>
+  <text x="178" y="129" text-anchor="middle" font-size="9.4" font-weight="700" fill="#1d4ed8">Cáp USB</text>
+  <text x="178" y="162" text-anchor="middle" font-size="8.3" fill="#505e64">Giao thức riêng</text>
+  <text x="178" y="173" text-anchor="middle" font-size="8.3" fill="#505e64">của hãng IC</text>
+
+  <!-- Bridge IC box (USB left <-> UART right) -->
+  <rect x="212" y="100" width="224" height="94" rx="7" fill="#ffffff" stroke="#b85d19" stroke-width="1.8"/>
+  <text x="324" y="116" text-anchor="middle" font-size="10.6" font-weight="700" fill="#8c4411">IC cầu nối (CH340C / CP2102)</text>
+
+  <!-- Left sub-box inside Bridge: Đầu USB -->
+  <rect x="220" y="124" width="84" height="62" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="262" y="142" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1d4ed8">Đầu USB</text>
+  <text x="262" y="156" text-anchor="middle" font-size="8.4" fill="#202c31">Nhận gói USB</text>
+  <text x="262" y="168" text-anchor="middle" font-size="8.4" fill="#202c31">&amp; lệnh baud</text>
+  <text x="262" y="180" text-anchor="middle" font-size="8.2" fill="#505e64">từ driver PC</text>
+
+  <!-- Conversion bidirectional arrow inside Bridge -->
+  <line x1="306" y1="155" x2="334" y2="155" stroke="#b85d19" stroke-width="2" marker-end="url(#arr-o)" marker-start="url(#arr-o)"/>
+  <text x="320" y="143" text-anchor="middle" font-size="8" font-weight="700" fill="#8c4411">Chuyển</text>
+  <text x="320" y="171" text-anchor="middle" font-size="8" font-weight="700" fill="#8c4411">đổi</text>
+
+  <!-- Right sub-box inside Bridge: UART nội -->
+  <rect x="336" y="124" width="92" height="62" rx="5" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.3"/>
+  <text x="382" y="142" text-anchor="middle" font-size="9.8" font-weight="700" fill="#8c4411">UART nội</text>
+  <text x="382" y="156" text-anchor="middle" font-size="8.4" fill="#202c31">Phát/thu khung</text>
+  <text x="382" y="168" text-anchor="middle" font-size="8.4" fill="#1d4ed8" font-weight="700">theo tốc độ</text>
+  <text x="382" y="180" text-anchor="middle" font-size="8.3" font-family="Consolas, monospace" fill="#1d4ed8">monitor_speed</text>
+
+  <!-- PCB TX/RX wires between Bridge UART and ESP32 UART0 -->
+  <rect x="446" y="102" width="114" height="90" rx="6" fill="#fbeaea" stroke="#b83b32" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="503" y="117" text-anchor="middle" font-size="8.8" font-weight="700" fill="#b83b32">Mạch đồng PCB</text>
+  <text x="503" y="131" text-anchor="middle" font-size="8.5" font-family="Consolas, monospace" font-weight="700" fill="#202c31">TX ↔ RX (3,3 V)</text>
+  <line x1="436" y1="141" x2="564" y2="141" stroke="#b83b32" stroke-width="2.1" marker-end="url(#arr-r)"/>
+  <line x1="568" y1="160" x2="440" y2="160" stroke="#b83b32" stroke-width="2.1" marker-end="url(#arr-r)"/>
+  <text x="503" y="181" text-anchor="middle" font-size="8.8" font-weight="700" fill="#b83b32">ĐIỂM LỆCH BAUD!</text>
+
+  <!-- ESP32 box A -->
+  <rect x="568" y="100" width="164" height="94" rx="7" fill="#e5efeb" stroke="#216956" stroke-width="1.8"/>
+  <text x="650" y="117" text-anchor="middle" font-size="10.6" font-weight="700" fill="#216956">SoC ESP32 (Serial0)</text>
+  <rect x="577" y="125" width="146" height="60" rx="5" fill="#ffffff" stroke="#216956" stroke-width="1.2"/>
+  <text x="650" y="143" text-anchor="middle" font-size="9.6" font-weight="700" fill="#202c31">UART0 nội của ESP32</text>
+  <text x="650" y="159" text-anchor="middle" font-size="8.8" font-family="Consolas, monospace" fill="#216956" font-weight="700">theo Serial.begin()</text>
+  <text x="650" y="174" text-anchor="middle" font-size="8.3" fill="#505e64">(Classic 1/3 · S3 Dev 43/44)</text>
+
+  <!-- Explanation strip inside Lane A -->
+  <text x="380" y="216" text-anchor="middle" font-size="10" fill="#202c31">Driver PC dịch cổng COM sang giao thức USB của hãng IC để chỉnh <tspan font-weight="700" fill="#8c4411">UART nội của cầu nối</tspan>; firmware chỉnh <tspan font-weight="700" fill="#216956">UART0 của ESP32</tspan>.</text>
+  <text x="380" y="234" text-anchor="middle" font-size="10" font-weight="700" fill="#b83b32">Nếu hai con số khác nhau → hai bộ UART ngay trên cùng mặt PCB nói lệch nhịp → màn hình in ký tự rác!</text>
+
+  <!-- LANE B: NATIVE USB CDC -->
+  <rect x="16" y="262" width="728" height="128" rx="9" fill="#eff6ff" fill-opacity="0.6" stroke="#1d4ed8" stroke-width="1.6"/>
+  <rect x="28" y="272" width="336" height="22" rx="11" fill="#1d4ed8"/>
+  <text x="196" y="287" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">B. ĐƯỜNG NATIVE USB CDC (S3 SuperMini · C3 SuperMini)</text>
+  <text x="732" y="287" text-anchor="end" font-size="10" font-weight="700" fill="#1d4ed8">CDC_ON_BOOT = 1 · USB_MODE = 1</text>
+
+  <!-- PC box B -->
+  <rect x="28" y="308" width="128" height="54" rx="7" fill="#ffffff" stroke="#202c31" stroke-width="1.5"/>
+  <text x="92" y="328" text-anchor="middle" font-size="11" font-weight="700" fill="#202c31">Máy tính (PC)</text>
+  <text x="92" y="346" text-anchor="middle" font-size="9" fill="#216956" font-weight="700">Driver CDC-ACM sẵn OS</text>
+
+  <!-- Direct USB arrow -->
+  <line x1="156" y1="335" x2="424" y2="335" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arr-b)" marker-start="url(#arr-b)"/>
+  <rect x="188" y="310" width="208" height="46" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="292" y="328" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1d4ed8">Chuẩn USB CDC-ACM (D− / D+)</text>
+  <text x="292" y="344" text-anchor="middle" font-size="9" fill="#505e64">Không có CH340/CP2102 · không cần driver rời</text>
+
+  <!-- ESP32 HWCDC box -->
+  <rect x="430" y="304" width="302" height="62" rx="7" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="581" y="322" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1d4ed8">SoC ESP32-S3 / C3 (Serial = HWCDC)</text>
+  <text x="581" y="339" text-anchor="middle" font-size="9.6" fill="#202c31">Khối USB Serial/JTAG tích hợp (không qua UART0!)</text>
+  <text x="581" y="355" text-anchor="middle" font-size="9.1" fill="#216956" font-weight="700">Không có khung Start/Stop trên dây → không lệch baud</text>
+
+  <text x="380" y="382" text-anchor="middle" font-size="9.6" fill="#505e64">Cả hai trường hợp, UART0 (Serial0) và UART1 (Serial1) vật lý vẫn tồn tại độc lập bên trong ESP32 (chi tiết USB ở Chương 17).</text>
+</svg>

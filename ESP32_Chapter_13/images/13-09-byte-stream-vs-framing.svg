@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" font-family="Arial, sans-serif">
+  <title>UART là dòng byte thô: so sánh giao thức văn bản và giao thức gói nhị phân</title>
+  <rect width="760" height="330" fill="#ffffff"/>
+
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">UART chỉ chuyển dòng byte thô — mỗi thiết bị tự quy ước giao thức đóng khung riêng</text>
+
+  <!-- Top raw byte stream bar -->
+  <rect x="20" y="42" width="720" height="58" rx="8" fill="#f2f5f6" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="34" y="61" font-size="10.8" font-weight="700" fill="#202c31">Những gì phần cứng UART thực sự nhìn thấy (Byte Stream không có ranh giới gói):</text>
+  <g font-family="Consolas, monospace" font-size="10.5" text-anchor="middle">
+    <rect x="34" y="69" width="44" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1"/><text x="56" y="84" fill="#202c31">0x4C</text>
+    <rect x="82" y="69" width="44" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1"/><text x="104" y="84" fill="#202c31">0x45</text>
+    <rect x="130" y="69" width="44" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1"/><text x="152" y="84" fill="#202c31">0x44</text>
+    <rect x="178" y="69" width="44" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1"/><text x="200" y="84" fill="#202c31">0x20</text>
+    <rect x="226" y="69" width="44" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1"/><text x="248" y="84" fill="#202c31">0x31</text>
+    <rect x="274" y="69" width="44" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1"/><text x="296" y="84" fill="#202c31">0x2A</text>
+    <rect x="322" y="69" width="44" height="22" rx="3" fill="#fdf8f3" stroke="#b85d19"/><text x="344" y="84" font-weight="700" fill="#8c4411">0x35</text>
+    <rect x="370" y="69" width="44" height="22" rx="3" fill="#fdf8f3" stroke="#b85d19"/><text x="392" y="84" font-weight="700" fill="#8c4411">0x43</text>
+    <rect x="418" y="69" width="44" height="22" rx="3" fill="#e5efeb" stroke="#216956"/><text x="440" y="84" font-weight="700" fill="#216956">0x0A</text>
+    <rect x="466" y="69" width="44" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1"/><text x="488" y="84" fill="#202c31">0x50</text>
+    <rect x="514" y="69" width="44" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1"/><text x="536" y="84" fill="#202c31">0x49</text>
+    <rect x="562" y="69" width="44" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1"/><text x="584" y="84" fill="#202c31">0x4E</text>
+    <text x="676" y="84" font-family="Arial, sans-serif" font-size="10.2" font-weight="700" fill="#b83b32">Đâu là đầu/cuối lệnh?</text>
+  </g>
+
+  <!-- Option A: Text line-based framing -->
+  <rect x="20" y="114" width="352" height="172" rx="9" fill="#e5efeb" fill-opacity="0.55" stroke="#216956" stroke-width="1.6"/>
+  <rect x="32" y="124" width="222" height="21" rx="10" fill="#216956"/>
+  <text x="143" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">A. KHUNG VĂN BẢN (TEXT / LINE-BASED)</text>
+  <text x="34" y="162" font-size="10.2" fill="#505e64">Ví dụ thực tế: lệnh AT (modem/SIM), GPS NMEA ($GPGGA...*CK)</text>
+
+  <!-- Text packet boxes -->
+  <g font-family="Consolas, monospace" font-size="11" text-anchor="middle">
+    <rect x="34" y="174" width="134" height="34" rx="5" fill="#ffffff" stroke="#216956" stroke-width="1.5"/>
+    <text x="101" y="195" font-weight="700" fill="#202c31">LED 1</text>
+
+    <rect x="174" y="174" width="84" height="34" rx="5" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.5"/>
+    <text x="216" y="195" font-weight="700" fill="#8c4411">*5C</text>
+
+    <rect x="264" y="174" width="92" height="34" rx="5" fill="#216956"/>
+    <text x="310" y="195" font-weight="700" fill="#ffffff">\n (0x0A)</text>
+  </g>
+  <g font-size="9.3" text-anchor="middle" fill="#505e64">
+    <text x="101" y="222">Nội dung đọc được</text>
+    <text x="216" y="222">Checksum XOR</text>
+    <text x="310" y="222">Ký tự chốt dòng</text>
+  </g>
+
+  <text x="34" y="248" font-size="10" fill="#202c31">• <tspan font-weight="700" fill="#216956">Ưu điểm:</tspan> Mở Serial Monitor đọc/gõ thử trực tiếp, dễ debug.</text>
+  <text x="34" y="266" font-size="10" fill="#202c31">• <tspan font-weight="700" fill="#8c4411">Đánh đổi:</tspan> Tốn byte hơn (số phải đổi ra chữ ASCII).</text>
+  <text x="34" y="280" font-size="9.5" fill="#216956" font-weight="700">→ Chương 13 dùng kiểu này ở Ví dụ 2 (dùng lại ngay LineReader).</text>
+
+  <!-- Option B: Binary framing -->
+  <rect x="388" y="114" width="352" height="172" rx="9" fill="#eff6ff" fill-opacity="0.6" stroke="#1d4ed8" stroke-width="1.6"/>
+  <rect x="400" y="124" width="218" height="21" rx="10" fill="#1d4ed8"/>
+  <text x="509" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">B. KHUNG NHỊ PHÂN (BINARY PACKET)</text>
+  <text x="402" y="162" font-size="10.2" fill="#505e64">Ví dụ thực tế: cảm biến bụi/CO₂, LiDAR, Modbus RTU, tay cầm</text>
+
+  <!-- Binary packet boxes -->
+  <g font-family="Consolas, monospace" font-size="10.5" text-anchor="middle">
+    <rect x="402" y="174" width="56" height="34" rx="5" fill="#1d4ed8"/>
+    <text x="430" y="195" font-weight="700" fill="#ffffff">0xAA</text>
+
+    <rect x="462" y="174" width="46" height="34" rx="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="485" y="195" font-weight="700" fill="#202c31">LEN</text>
+
+    <rect x="512" y="174" width="48" height="34" rx="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="536" y="195" font-weight="700" fill="#202c31">CMD</text>
+
+    <rect x="564" y="174" width="94" height="34" rx="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="611" y="195" font-weight="700" fill="#202c31">PAYLOAD...</text>
+
+    <rect x="662" y="174" width="64" height="34" rx="5" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.5"/>
+    <text x="694" y="195" font-weight="700" fill="#8c4411">CRC/CHK</text>
+  </g>
+  <g font-size="9.3" text-anchor="middle" fill="#505e64">
+    <text x="430" y="222">Mở đầu</text>
+    <text x="485" y="222">Độ dài</text>
+    <text x="536" y="222">Mã lệnh</text>
+    <text x="611" y="222">Byte thô bất kỳ</text>
+    <text x="694" y="222">Kiểm lỗi</text>
+  </g>
+
+  <text x="402" y="248" font-size="10" fill="#202c31">• <tspan font-weight="700" fill="#1d4ed8">Ưu điểm:</tspan> Gọn băng thông, truyền thẳng byte nhị phân (kể cả 0x0A).</text>
+  <text x="402" y="266" font-size="10" fill="#202c31">• <tspan font-weight="700" fill="#8c4411">Đánh đổi:</tspan> Cần đọc datasheet đúng từng hãng, khó nhìn trực tiếp.</text>
+  <text x="402" y="280" font-size="9.5" fill="#505e64">Không có chuẩn chung bắt buộc — mỗi hãng/dự án tự định nghĩa.</text>
+
+  <!-- Footer -->
+  <rect x="20" y="296" width="720" height="24" rx="6" fill="#f2f5f6"/>
+  <text x="380" y="312" text-anchor="middle" font-size="10.5" font-weight="700" fill="#202c31">Dù chọn văn bản hay nhị phân, mọi giao thức đáng tin cậy trên UART đều cần 3 yếu tố: Ranh giới gói · Kiểm lỗi (Checksum/CRC) · Timeout</text>
+</svg>

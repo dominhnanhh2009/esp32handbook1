@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" font-family="Arial, sans-serif">
+  <title>Mạch Loopback một board và diễn tiến trạng thái của LineReader</title>
+  <rect width="760" height="330" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arr-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#216956"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b85d19"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Ví dụ 1: Kiểm chứng 1 board bằng Loopback &amp; cơ chế chống tràn của LineReader</text>
+
+  <!-- LEFT PANEL: Loopback Wiring -->
+  <rect x="18" y="42" width="320" height="270" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="30" y="52" width="194" height="21" rx="10" fill="#216956"/>
+  <text x="127" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">A. MẠCH LOOPBACK (1 DÂY)</text>
+
+  <!-- PC box -->
+  <rect x="36" y="88" width="96" height="54" rx="7" fill="#ffffff" stroke="#202c31" stroke-width="1.4"/>
+  <text x="84" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#202c31">Máy tính</text>
+  <text x="84" y="128" text-anchor="middle" font-size="9.5" fill="#505e64">Serial Monitor</text>
+
+  <!-- USB arrow -->
+  <line x1="132" y1="115" x2="166" y2="115" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="149" y="106" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1d4ed8">USB</text>
+  <text x="149" y="129" text-anchor="middle" font-size="8.8" fill="#505e64">Serial</text>
+
+  <!-- ESP32 board -->
+  <rect x="166" y="84" width="104" height="128" rx="8" fill="#e5efeb" stroke="#216956" stroke-width="1.8"/>
+  <text x="218" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#202c31">1 Board</text>
+  <text x="218" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#216956">ESP32</text>
+
+  <!-- TX / RX pins on right edge of board -->
+  <rect x="214" y="138" width="56" height="22" rx="4" fill="#ffffff" stroke="#b85d19" stroke-width="1.3"/>
+  <text x="242" y="153" text-anchor="middle" font-size="10" font-family="Consolas, monospace" font-weight="700" fill="#8c4411">TX1</text>
+
+  <rect x="214" y="176" width="56" height="22" rx="4" fill="#ffffff" stroke="#216956" stroke-width="1.3"/>
+  <text x="242" y="191" text-anchor="middle" font-size="10" font-family="Consolas, monospace" font-weight="700" fill="#216956">RX1</text>
+
+  <!-- Loopback wire from TX1 to RX1 -->
+  <path d="M 270 149 L 306 149 L 306 187 L 274 187" fill="none" stroke="#b85d19" stroke-width="2.6" marker-end="url(#arr-o)"/>
+  <text x="303" y="132" text-anchor="middle" font-size="9.2" font-weight="700" fill="#8c4411">1 dây</text>
+  <text x="303" y="143" text-anchor="middle" font-size="9.2" font-weight="700" fill="#8c4411">nối tắt</text>
+
+  <!-- Pin table for 4 boards inside left panel -->
+  <rect x="30" y="224" width="296" height="76" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="42" y="241" font-size="10" font-weight="700" fill="#202c31">Nối trực tiếp TX1 ↔ RX1 (Serial1):</text>
+  <text x="42" y="258" font-size="9.8" font-family="Consolas, monospace" fill="#202c31">Classic       : GPIO17 → GPIO16</text>
+  <text x="42" y="274" font-size="9.8" font-family="Consolas, monospace" fill="#202c31">S3 Dev/Mini   : GPIO2  → GPIO1</text>
+  <text x="42" y="290" font-size="9.8" font-family="Consolas, monospace" fill="#202c31">C3 SuperMini  : GPIO6  → GPIO5</text>
+
+  <!-- RIGHT PANEL: LineReader mechanism -->
+  <rect x="352" y="42" width="390" height="270" rx="9" fill="#fdf8f3" fill-opacity="0.55" stroke="#b85d19" stroke-width="1.5"/>
+  <rect x="364" y="52" width="248" height="21" rx="10" fill="#b85d19"/>
+  <text x="488" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">B. CƠ CHẾ KHÔNG CHẶN CỦA LineReader</text>
+
+  <!-- Step 1: Normal flow -->
+  <text x="366" y="95" font-size="10.8" font-weight="700" fill="#216956">1. Dòng hợp lệ (độ dài &lt; sức chứa buf[N]):</text>
+  <!-- Byte cells -->
+  <g font-family="Consolas, monospace" font-size="10.5" text-anchor="middle">
+    <rect x="366" y="104" width="32" height="28" rx="4" fill="#ffffff" stroke="#216956"/>
+    <text x="382" y="122" fill="#202c31">'P'</text>
+    <rect x="402" y="104" width="32" height="28" rx="4" fill="#ffffff" stroke="#216956"/>
+    <text x="418" y="122" fill="#202c31">'I'</text>
+    <rect x="438" y="104" width="32" height="28" rx="4" fill="#ffffff" stroke="#216956"/>
+    <text x="454" y="122" fill="#202c31">'N'</text>
+    <rect x="474" y="104" width="32" height="28" rx="4" fill="#ffffff" stroke="#216956"/>
+    <text x="490" y="122" fill="#202c31">'G'</text>
+    <rect x="510" y="104" width="36" height="28" rx="4" fill="#f2f5f6" stroke="#94a3b8" stroke-dasharray="3,2"/>
+    <text x="528" y="122" fill="#505e64">\r</text>
+    <rect x="550" y="104" width="36" height="28" rx="4" fill="#e5efeb" stroke="#216956" stroke-width="1.8"/>
+    <text x="568" y="122" font-weight="700" fill="#216956">\n</text>
+  </g>
+  <line x1="590" y1="118" x2="616" y2="118" stroke="#216956" stroke-width="1.8" marker-end="url(#arr-d)"/>
+  <rect x="620" y="101" width="110" height="34" rx="6" fill="#216956"/>
+  <text x="675" y="116" text-anchor="middle" font-size="9.8" font-weight="700" fill="#ffffff">Chốt '\0'</text>
+  <text x="675" y="129" text-anchor="middle" font-size="9.2" fill="#e5efeb">trả về true</text>
+  <text x="528" y="146" text-anchor="middle" font-size="9.2" fill="#505e64">Bỏ qua '\r' tự động</text>
+
+  <!-- Divider -->
+  <line x1="366" y1="162" x2="730" y2="162" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Step 2: Overflow protection -->
+  <text x="366" y="182" font-size="10.8" font-weight="700" fill="#b83b32">2. Khi dòng vượt sức chứa buf[N] (chống vỡ dòng kế):</text>
+  <rect x="366" y="192" width="136" height="30" rx="5" fill="#fbeaea" stroke="#b83b32" stroke-width="1.4"/>
+  <text x="434" y="211" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b83b32">Đầy buf → bật overflow</text>
+
+  <line x1="502" y1="207" x2="526" y2="207" stroke="#b85d19" stroke-width="1.8" marker-end="url(#arr-o)"/>
+
+  <rect x="530" y="192" width="106" height="30" rx="5" fill="#ffffff" stroke="#b85d19" stroke-width="1.4"/>
+  <text x="583" y="211" text-anchor="middle" font-size="9.6" fill="#202c31">Bỏ phần dư...</text>
+
+  <line x1="636" y1="207" x2="656" y2="207" stroke="#b85d19" stroke-width="1.8" marker-end="url(#arr-o)"/>
+
+  <rect x="660" y="192" width="70" height="30" rx="5" fill="#e5efeb" stroke="#216956" stroke-width="1.5"/>
+  <text x="695" y="211" text-anchor="middle" font-size="9.8" font-weight="700" fill="#216956">Gặp '\n'</text>
+
+  <rect x="366" y="234" width="364" height="66" rx="6" fill="#ffffff" stroke="#d8a29e" stroke-width="1.2"/>
+  <text x="378" y="252" font-size="10" font-weight="700" fill="#202c31">Vì sao cần cờ overflow thay vì cắt ngang để đọc tiếp?</text>
+  <text x="378" y="269" font-size="9.6" fill="#505e64">• Nếu cắt ngang, nửa đuôi bị thừa sẽ biến thành một "lệnh giả" ở dòng sau.</text>
+  <text x="378" y="286" font-size="9.6" fill="#505e64">• Nuốt trọn phần dư tới '\n' rồi reset về sạch giúp dòng kế tiếp đúng hoàn toàn.</text>
+</svg>

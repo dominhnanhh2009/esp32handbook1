@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="Arial, sans-serif">
+  <title>Sơ đồ nối dây hai ESP32 giao tiếp UART cho Ví dụ 2</title>
+  <rect width="760" height="360" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arr-tx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b85d19"/>
+    </marker>
+    <marker id="arr-rx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#216956"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Ví dụ 2: Sơ đồ nối chéo 3 dây UART giữa ESP32 A (Controller) và ESP32 B (Target)</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">Logic 3,3 V · Nối chéo TX ↔ RX · Bắt buộc chung GND · Cấm nối TX ↔ TX</text>
+
+  <!-- PC box -->
+  <rect x="20" y="88" width="96" height="64" rx="7" fill="#f8fafc" stroke="#202c31" stroke-width="1.5"/>
+  <text x="68" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#202c31">Máy tính</text>
+  <text x="68" y="132" text-anchor="middle" font-size="9.5" fill="#505e64">Serial Monitor</text>
+  <text x="68" y="145" text-anchor="middle" font-size="9" fill="#1d4ed8">(115 200 baud)</text>
+
+  <!-- USB line PC <-> A -->
+  <line x1="116" y1="120" x2="164" y2="120" stroke="#1d4ed8" stroke-width="2.4"/>
+  <text x="140" y="110" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">USB</text>
+  <text x="140" y="135" text-anchor="middle" font-size="9" fill="#505e64">Serial</text>
+
+  <!-- ESP32 A (Controller) -->
+  <rect x="164" y="64" width="166" height="196" rx="9" fill="#fdf8f3" stroke="#b85d19" stroke-width="2"/>
+  <rect x="176" y="74" width="142" height="22" rx="11" fill="#b85d19"/>
+  <text x="247" y="89" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">ESP32 A · CONTROLLER</text>
+  <text x="247" y="112" text-anchor="middle" font-size="10" fill="#505e64">Nhận lệnh từ người đọc</text>
+  <text x="247" y="126" text-anchor="middle" font-size="10" fill="#505e64">Đóng gói *XX + Timeout</text>
+
+  <!-- Pins on right of A -->
+  <rect x="262" y="142" width="68" height="24" rx="4" fill="#ffffff" stroke="#b85d19" stroke-width="1.4"/>
+  <text x="296" y="158" text-anchor="middle" font-size="10.5" font-family="Consolas, monospace" font-weight="700" fill="#8c4411">TX1</text>
+
+  <rect x="262" y="182" width="68" height="24" rx="4" fill="#ffffff" stroke="#216956" stroke-width="1.4"/>
+  <text x="296" y="198" text-anchor="middle" font-size="10.5" font-family="Consolas, monospace" font-weight="700" fill="#216956">RX1</text>
+
+  <rect x="262" y="222" width="68" height="24" rx="4" fill="#f2f5f6" stroke="#202c31" stroke-width="1.4"/>
+  <text x="296" y="238" text-anchor="middle" font-size="10.5" font-family="Consolas, monospace" font-weight="700" fill="#202c31">GND</text>
+
+  <!-- ESP32 B (Target) -->
+  <rect x="466" y="64" width="166" height="196" rx="9" fill="#e5efeb" stroke="#216956" stroke-width="2"/>
+  <rect x="478" y="74" width="142" height="22" rx="11" fill="#216956"/>
+  <text x="549" y="89" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">ESP32 B · TARGET</text>
+  <text x="549" y="112" text-anchor="middle" font-size="10" fill="#505e64">Kiểm tra checksum *XX</text>
+  <text x="549" y="126" text-anchor="middle" font-size="10" fill="#505e64">Bật/tắt LED · Phản hồi</text>
+
+  <!-- Pins on left of B -->
+  <rect x="466" y="142" width="68" height="24" rx="4" fill="#ffffff" stroke="#b85d19" stroke-width="1.4"/>
+  <text x="500" y="158" text-anchor="middle" font-size="10.5" font-family="Consolas, monospace" font-weight="700" fill="#8c4411">RX1</text>
+
+  <rect x="466" y="182" width="68" height="24" rx="4" fill="#ffffff" stroke="#216956" stroke-width="1.4"/>
+  <text x="500" y="198" text-anchor="middle" font-size="10.5" font-family="Consolas, monospace" font-weight="700" fill="#216956">TX1</text>
+
+  <rect x="466" y="222" width="68" height="24" rx="4" fill="#f2f5f6" stroke="#202c31" stroke-width="1.4"/>
+  <text x="500" y="238" text-anchor="middle" font-size="10.5" font-family="Consolas, monospace" font-weight="700" fill="#202c31">GND</text>
+
+  <!-- Wires between A and B -->
+  <!-- A TX1 -> B RX1 -->
+  <line x1="330" y1="154" x2="460" y2="154" stroke="#b85d19" stroke-width="2.6" marker-end="url(#arr-tx)"/>
+  <text x="398" y="146" text-anchor="middle" font-size="9.8" font-weight="700" fill="#8c4411">Lệnh: TX → RX</text>
+
+  <!-- B TX1 -> A RX1 -->
+  <line x1="466" y1="194" x2="336" y2="194" stroke="#216956" stroke-width="2.6" marker-end="url(#arr-rx)"/>
+  <text x="398" y="186" text-anchor="middle" font-size="9.8" font-weight="700" fill="#216956">Phản hồi: RX ← TX</text>
+
+  <!-- GND <-> GND -->
+  <line x1="330" y1="234" x2="466" y2="234" stroke="#202c31" stroke-width="2.6"/>
+  <text x="398" y="226" text-anchor="middle" font-size="9.8" font-weight="700" fill="#202c31">GND chung (0 V)</text>
+
+  <!-- LED circuit on right of ESP32 B -->
+  <rect x="632" y="142" width="46" height="24" rx="4" fill="#ffffff" stroke="#216956" stroke-width="1.3"/>
+  <text x="655" y="158" text-anchor="middle" font-size="9.5" font-family="Consolas, monospace" font-weight="700" fill="#216956">LED</text>
+  <line x1="678" y1="154" x2="696" y2="154" stroke="#202c31" stroke-width="1.8"/>
+  <!-- Resistor -->
+  <rect x="696" y="147" width="32" height="14" rx="2" fill="#fdf8f3" stroke="#8c4411" stroke-width="1.4"/>
+  <text x="712" y="141" text-anchor="middle" font-size="8.8" fill="#505e64">330 Ω</text>
+  <line x1="728" y1="154" x2="740" y2="154" stroke="#202c31" stroke-width="1.8"/>
+  <line x1="740" y1="154" x2="740" y2="180" stroke="#202c31" stroke-width="1.8"/>
+  <!-- LED symbol -->
+  <polygon points="731,180 749,180 740,196" fill="#f59e0b" stroke="#b85d19" stroke-width="1.3"/>
+  <line x1="731" y1="196" x2="749" y2="196" stroke="#b85d19" stroke-width="1.6"/>
+  <line x1="740" y1="196" x2="740" y2="234" stroke="#202c31" stroke-width="1.8"/>
+  <line x1="632" y1="234" x2="740" y2="234" stroke="#202c31" stroke-width="1.8"/>
+  <text x="710" y="218" text-anchor="middle" font-size="9.2" font-weight="700" fill="#8c4411">LED B</text>
+
+  <!-- Power note for B -->
+  <text x="549" y="278" text-anchor="middle" font-size="9.8" fill="#505e64">Cấp nguồn riêng cho B qua cáp USB khác (cùng máy tính hoặc củ sạc 5 V)</text>
+
+  <!-- Bottom reference strip for 4 boards -->
+  <rect x="20" y="294" width="720" height="54" rx="7" fill="#f2f5f6" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="34" y="313" font-size="10.2" font-weight="700" fill="#202c31">Chọn chân (RX1 / TX1 / LED) theo board ở cả hai phía — hai board có thể khác họ chip (ví dụ Classic nối với C3):</text>
+  <text x="34" y="334" font-size="10" font-family="Consolas, monospace" fill="#202c31">Classic: RX1=16, TX1=17, LED=23  |  S3 DevKit/SuperMini: RX1=1, TX1=2, LED=4  |  C3 SuperMini: RX1=5, TX1=6, LED=3</text>
+</svg>

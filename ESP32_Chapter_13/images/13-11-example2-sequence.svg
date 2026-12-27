@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="Arial, sans-serif">
+  <title>Biểu đồ trình tự 3 kịch bản giao tiếp UART giữa ESP32 A và ESP32 B</title>
+  <rect width="760" height="360" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#216956"/>
+    </marker>
+    <marker id="arr-cmd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b85d19"/>
+    </marker>
+    <marker id="arr-err" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b83b32"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Ví dụ 2: Ba kịch bản hoạt động &amp; xử lý lỗi giữa ESP32 A và ESP32 B</text>
+
+  <!-- Scenario 1 -->
+  <rect x="18" y="42" width="232" height="298" rx="8" fill="#e5efeb" fill-opacity="0.4" stroke="#216956" stroke-width="1.5"/>
+  <rect x="28" y="52" width="212" height="22" rx="11" fill="#216956"/>
+  <text x="134" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">1. LỆNH HỢP LỆ (BÌNH THƯỜNG)</text>
+
+  <!-- Lifelines 1 -->
+  <rect x="34" y="84" width="66" height="24" rx="5" fill="#fdf8f3" stroke="#b85d19"/>
+  <text x="67" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="#8c4411">ESP32 A</text>
+  <rect x="168" y="84" width="66" height="24" rx="5" fill="#ffffff" stroke="#216956"/>
+  <text x="201" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="#216956">ESP32 B</text>
+  <line x1="67" y1="108" x2="67" y2="306" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="201" y1="108" x2="201" y2="306" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <text x="134" y="132" text-anchor="middle" font-size="9.6" font-family="Consolas, monospace" font-weight="700" fill="#8c4411">LED 1*5C\n</text>
+  <line x1="67" y1="140" x2="195" y2="140" stroke="#b85d19" stroke-width="2.2" marker-end="url(#arr-cmd)"/>
+
+  <rect x="132" y="156" width="108" height="40" rx="5" fill="#ffffff" stroke="#216956" stroke-width="1.2"/>
+  <text x="186" y="172" text-anchor="middle" font-size="9.2" font-weight="700" fill="#216956">Kiểm XOR = 0x5C ✓</text>
+  <text x="186" y="187" text-anchor="middle" font-size="9.2" fill="#202c31">Bật LED B (HIGH)</text>
+
+  <text x="134" y="218" text-anchor="middle" font-size="9.6" font-family="Consolas, monospace" font-weight="700" fill="#216956">OK LED=1*65\n</text>
+  <line x1="201" y1="226" x2="73" y2="226" stroke="#216956" stroke-width="2.2" marker-end="url(#arr-ok)"/>
+
+  <rect x="28" y="246" width="116" height="44" rx="5" fill="#ffffff" stroke="#216956" stroke-width="1.2"/>
+  <text x="86" y="263" text-anchor="middle" font-size="9.2" font-weight="700" fill="#216956">Khớp checksum ✓</text>
+  <text x="86" y="279" text-anchor="middle" font-size="9.2" fill="#202c31">In kết quả, tắt chờ</text>
+
+  <text x="134" y="326" text-anchor="middle" font-size="9.5" font-weight="700" fill="#216956">Hoàn tất trong ~2 ms</text>
+
+  <!-- Scenario 2 -->
+  <rect x="264" y="42" width="232" height="298" rx="8" fill="#fdf8f3" fill-opacity="0.65" stroke="#b85d19" stroke-width="1.5"/>
+  <rect x="274" y="52" width="212" height="22" rx="11" fill="#b85d19"/>
+  <text x="380" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">2. NHIỄU / SAI CHECKSUM</text>
+
+  <rect x="280" y="84" width="66" height="24" rx="5" fill="#ffffff" stroke="#b85d19"/>
+  <text x="313" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="#8c4411">ESP32 A</text>
+  <rect x="414" y="84" width="66" height="24" rx="5" fill="#e5efeb" stroke="#216956"/>
+  <text x="447" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="#216956">ESP32 B</text>
+  <line x1="313" y1="108" x2="313" y2="306" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="447" y1="108" x2="447" y2="306" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <text x="380" y="132" text-anchor="middle" font-size="9.6" font-family="Consolas, monospace" font-weight="700" fill="#b83b32">LED 1*FF\n (lỗi)</text>
+  <line x1="313" y1="140" x2="441" y2="140" stroke="#b83b32" stroke-width="2.2" marker-end="url(#arr-err)"/>
+
+  <rect x="374" y="156" width="112" height="40" rx="5" fill="#fbeaea" stroke="#b83b32" stroke-width="1.2"/>
+  <text x="430" y="172" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b83b32">XOR 0x5C ≠ 0xFF ✗</text>
+  <text x="430" y="187" text-anchor="middle" font-size="9.2" fill="#202c31">KHÔNG đổi LED</text>
+
+  <text x="380" y="218" text-anchor="middle" font-size="9.4" font-family="Consolas, monospace" font-weight="700" fill="#b83b32">ERR BAD_CHK*3D\n</text>
+  <line x1="447" y1="226" x2="319" y2="226" stroke="#b83b32" stroke-width="2.2" marker-end="url(#arr-err)"/>
+
+  <rect x="274" y="246" width="118" height="44" rx="5" fill="#ffffff" stroke="#b85d19" stroke-width="1.2"/>
+  <text x="333" y="263" text-anchor="middle" font-size="9.2" font-weight="700" fill="#8c4411">Nhận mã lỗi từ B</text>
+  <text x="333" y="279" text-anchor="middle" font-size="9.2" fill="#202c31">Báo lỗi, sẵn lệnh mới</text>
+
+  <text x="380" y="326" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8c4411">Chặn thực thi sai trạng thái</text>
+
+  <!-- Scenario 3 -->
+  <rect x="510" y="42" width="232" height="298" rx="8" fill="#fbeaea" fill-opacity="0.45" stroke="#b83b32" stroke-width="1.5"/>
+  <rect x="520" y="52" width="212" height="22" rx="11" fill="#b83b32"/>
+  <text x="626" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">3. ĐỨT DÂY / B TẮT NGUỒN</text>
+
+  <rect x="526" y="84" width="66" height="24" rx="5" fill="#fdf8f3" stroke="#b85d19"/>
+  <text x="559" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="#8c4411">ESP32 A</text>
+  <rect x="660" y="84" width="66" height="24" rx="5" fill="#f2f5f6" stroke="#94a3b8"/>
+  <text x="693" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="#505e64">ESP32 B</text>
+  <line x1="559" y1="108" x2="559" y2="306" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="693" y1="108" x2="693" y2="306" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <text x="626" y="132" text-anchor="middle" font-size="9.6" font-family="Consolas, monospace" font-weight="700" fill="#8c4411">PING*10\n</text>
+  <line x1="559" y1="140" x2="622" y2="140" stroke="#b85d19" stroke-width="2.2"/>
+  <text x="634" y="145" font-size="15" font-weight="700" fill="#b83b32">✗</text>
+  <text x="676" y="144" text-anchor="middle" font-size="9" fill="#505e64">Mất tín hiệu</text>
+
+  <!-- Waiting window on A -->
+  <rect x="549" y="146" width="20" height="94" rx="4" fill="#fde68a" stroke="#b85d19" stroke-width="1.2"/>
+  <text x="577" y="184" font-size="9.2" font-weight="700" fill="#8c4411">Đợi non-blocking</text>
+  <text x="577" y="199" font-size="9.2" fill="#505e64">millis() - sentAt</text>
+  <text x="577" y="214" font-size="9.2" font-weight="700" fill="#b83b32">&gt;= 500 ms</text>
+
+  <rect x="520" y="246" width="152" height="44" rx="5" fill="#ffffff" stroke="#b83b32" stroke-width="1.4"/>
+  <text x="596" y="263" text-anchor="middle" font-size="9.4" font-weight="700" fill="#b83b32">Báo TIMEOUT (500 ms)</text>
+  <text x="596" y="279" text-anchor="middle" font-size="9.2" fill="#202c31">Hủy chờ, loop() không treo</text>
+
+  <text x="626" y="326" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b83b32">Khác biệt lớn so với readString()</text>
+</svg>

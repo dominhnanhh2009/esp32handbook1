@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" font-family="Arial, sans-serif">
+  <title>Lệch tốc độ baud làm trôi điểm lấy mẫu trong khung 10 bit</title>
+  <rect width="760" height="340" fill="#ffffff"/>
+
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Tại sao hai đầu phải khớp baud rate? — Hiệu ứng trôi điểm lấy mẫu</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">Cùng chuỗi 10 bit (Start + 8 data + Stop) · Sai số tích lũy qua từng bit cho tới Stop bit</text>
+
+  <!-- Panel A: Matched baud -->
+  <rect x="20" y="58" width="720" height="106" rx="8" fill="#e5efeb" fill-opacity="0.45" stroke="#216956" stroke-width="1.5"/>
+  <rect x="32" y="67" width="218" height="21" rx="10" fill="#216956"/>
+  <text x="141" y="81" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">A. KHỚP BAUD (sai số trong ±2%)</text>
+  <text x="726" y="81" text-anchor="end" font-size="10.5" font-weight="700" fill="#216956">Mọi chấm mẫu nằm gọn giữa ô bit → Đọc đúng 100%</text>
+
+  <!-- 10 bits: x=60..660, each bit = 60px -->
+  <g stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3">
+    <line x1="60" y1="96" x2="60" y2="150"/>
+    <line x1="120" y1="96" x2="120" y2="150"/>
+    <line x1="180" y1="96" x2="180" y2="150"/>
+    <line x1="240" y1="96" x2="240" y2="150"/>
+    <line x1="300" y1="96" x2="300" y2="150"/>
+    <line x1="360" y1="96" x2="360" y2="150"/>
+    <line x1="420" y1="96" x2="420" y2="150"/>
+    <line x1="480" y1="96" x2="480" y2="150"/>
+    <line x1="540" y1="96" x2="540" y2="150"/>
+    <line x1="600" y1="96" x2="600" y2="150"/>
+    <line x1="660" y1="96" x2="660" y2="150"/>
+  </g>
+  <!-- Waveform alternating pattern for clear visual: Start=0, D0=1, D1=0, D2=1, D3=0, D4=1, D5=0, D6=1, D7=0, Stop=1 -->
+  <polyline fill="none" stroke="#202c31" stroke-width="2.4"
+    points="36,104 60,104 60,142 120,142 120,104 180,104 180,142 240,142 240,104 300,104 300,142 360,142 360,104 420,104 420,142 480,142 480,104 540,104 540,142 600,142 600,104 716,104"/>
+  <!-- Sample dots at exact centers: 90, 150, 210, 270, 330, 390, 450, 510, 570, 630 -->
+  <g fill="#216956" stroke="#ffffff" stroke-width="1.3">
+    <circle cx="90" cy="142" r="4.5"/>
+    <circle cx="150" cy="104" r="4.5"/>
+    <circle cx="210" cy="142" r="4.5"/>
+    <circle cx="270" cy="104" r="4.5"/>
+    <circle cx="330" cy="142" r="4.5"/>
+    <circle cx="390" cy="104" r="4.5"/>
+    <circle cx="450" cy="142" r="4.5"/>
+    <circle cx="510" cy="104" r="4.5"/>
+    <circle cx="570" cy="142" r="4.5"/>
+    <circle cx="630" cy="104" r="4.5"/>
+  </g>
+  <g font-family="Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#202c31">
+    <text x="90" y="157">ST</text><text x="150" y="157">D0</text><text x="210" y="157">D1</text>
+    <text x="270" y="157">D2</text><text x="330" y="157">D3</text><text x="390" y="157">D4</text>
+    <text x="450" y="157">D5</text><text x="510" y="157">D6</text><text x="570" y="157">D7</text>
+    <text x="630" y="157" font-weight="700" fill="#216956">STOP</text>
+  </g>
+
+  <!-- Panel B: Drifted baud (+7% receiver slower -> sampling step = 64.2px instead of 60px) -->
+  <rect x="20" y="178" width="720" height="114" rx="8" fill="#fbeaea" fill-opacity="0.45" stroke="#b83b32" stroke-width="1.5"/>
+  <rect x="32" y="187" width="250" height="21" rx="10" fill="#b83b32"/>
+  <text x="157" y="201" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">B. LỆCH BAUD (+7% · QUÁ NGƯỠNG ±5%)</text>
+  <text x="726" y="201" text-anchor="end" font-size="10.5" font-weight="700" fill="#b83b32">Trôi dần sang phải → Đọc nhầm bit cuối / Framing Error</text>
+
+  <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3">
+    <line x1="60" y1="216" x2="60" y2="270"/>
+    <line x1="120" y1="216" x2="120" y2="270"/>
+    <line x1="180" y1="216" x2="180" y2="270"/>
+    <line x1="240" y1="216" x2="240" y2="270"/>
+    <line x1="300" y1="216" x2="300" y2="270"/>
+    <line x1="360" y1="216" x2="360" y2="270"/>
+    <line x1="420" y1="216" x2="420" y2="270"/>
+    <line x1="480" y1="216" x2="480" y2="270"/>
+    <line x1="540" y1="216" x2="540" y2="270"/>
+    <line x1="600" y1="216" x2="600" y2="270"/>
+    <line x1="660" y1="216" x2="660" y2="270"/>
+  </g>
+  <!-- Same TX waveform -->
+  <polyline fill="none" stroke="#202c31" stroke-width="2.4"
+    points="36,224 60,224 60,262 120,262 120,224 180,224 180,262 240,262 240,224 300,224 300,262 360,262 360,224 420,224 420,262 480,262 480,224 540,224 540,262 600,262 600,224 716,224"/>
+  <!-- Drifted sample points: start at 60 + 32 = 92, then step +64.5: 92, 156.5, 221, 285.5, 350, 414.5, 479 (edge!), 543.5 (WRONG! reads D7=0 instead of D6=1!), 608 (WRONG! reads STOP=1 instead of D7=0!), 672.5 -->
+  <g stroke="#ffffff" stroke-width="1.3">
+    <circle cx="92" cy="262" r="4.5" fill="#216956"/>
+    <circle cx="156" cy="224" r="4.5" fill="#216956"/>
+    <circle cx="221" cy="262" r="4.5" fill="#216956"/>
+    <circle cx="286" cy="224" r="4.5" fill="#b85d19"/>
+    <circle cx="350" cy="262" r="4.5" fill="#b85d19"/>
+    <circle cx="415" cy="224" r="4.5" fill="#b85d19"/>
+    <circle cx="479" cy="262" r="5" fill="#b83b32"/>
+    <circle cx="544" cy="262" r="5.5" fill="#b83b32"/>
+    <circle cx="608" cy="224" r="5.5" fill="#b83b32"/>
+    <circle cx="673" cy="224" r="5" fill="#b83b32"/>
+  </g>
+  <!-- Callout box for error zone -->
+  <rect x="468" y="213" width="218" height="58" rx="5" fill="none" stroke="#b83b32" stroke-width="1.6" stroke-dasharray="4,2"/>
+  <text x="577" y="285" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b83b32">Lấn sang ô bit kế tiếp → D6, D7 đọc đảo bit!</text>
+  <text x="92" y="285" text-anchor="middle" font-size="9.5" fill="#505e64">Đầu khung còn khớp</text>
+  <text x="318" y="285" text-anchor="middle" font-size="9.5" fill="#8c4411">Trôi dần sát mép...</text>
+
+  <!-- Footer -->
+  <rect x="20" y="302" width="720" height="28" rx="6" fill="#f2f5f6"/>
+  <text x="380" y="320" text-anchor="middle" font-size="11" font-weight="700" fill="#202c31">Giới hạn khung 10 bit: tổng sai lệch 2 đầu phải nhỏ hơn ~±5% (khuyến nghị ≤ ±2% mỗi bên) — vì vậy khung UART phải ngắn</text>
+</svg>
