@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="365" viewBox="0 0 760 365" font-family="Arial, sans-serif">
+  <title>Giới hạn cờ trạng thái ngắt 1-bit của phần cứng GPIO khi có nhiều cạnh đến lúc ISR chưa thoát</title>
+  <rect width="760" height="365" fill="#ffffff"/>
+
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Cờ trạng thái ngắt 1-bit của GPIO: bắt được 1 cạnh chồng, mất nếu ≥ 2 cạnh</text>
+
+  <!-- Panel A: 1 edge arrives during ISR -> Caught! -->
+  <rect x="16" y="40" width="728" height="146" rx="8" fill="#f8fbfa" stroke="#216956" stroke-width="1.3"/>
+  <text x="30" y="60" font-size="11.4" font-weight="700" fill="#216956">A. Có đúng 1 cạnh mới đến trong lúc ISR #1 đang chạy → Không mất xung</text>
+
+  <text x="122" y="92" text-anchor="end" font-size="9.8" font-weight="700" fill="#202c31">Cạnh FALLING</text>
+  <text x="122" y="128" text-anchor="end" font-size="9.8" font-weight="700" fill="#2b5b84">Cờ HW (1 bit)</text>
+  <text x="122" y="164" text-anchor="end" font-size="9.8" font-weight="700" fill="#b85d19">CPU (ISR)</text>
+
+  <!-- Signal with Edge 1 at x=190, Edge 2 at x=330 -->
+  <path d="M 136 80 H 190 V 96 H 250 V 80 H 330 V 96 H 390 V 80 H 724" fill="none" stroke="#202c31" stroke-width="1.8"/>
+  <circle cx="190" cy="88" r="4" fill="#216956"/>
+  <circle cx="330" cy="88" r="4" fill="#216956"/>
+  <text x="190" y="74" text-anchor="middle" font-size="8.8" font-weight="700" fill="#216956">Cạnh #1</text>
+  <text x="330" y="74" text-anchor="middle" font-size="8.8" font-weight="700" fill="#216956">Cạnh #2</text>
+
+  <!-- 1-bit status flag: 0 -> 1 at 190, cleared to 0 on ISR#1 entry at 212, 0 -> 1 at 330, cleared to 0 on ISR#2 entry at 434 -->
+  <path d="M 136 132 H 190 V 114 H 212 V 132 H 330 V 114 H 434 V 132 H 724" fill="none" stroke="#2b5b84" stroke-width="2"/>
+  <text x="268" y="127" text-anchor="middle" font-size="8.6" fill="#2b5b84">Xóa về 0 trước khi vào ISR</text>
+  <text x="382" y="127" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2b5b84">Chốt lại = 1</text>
+
+  <!-- ISR blocks -->
+  <rect x="212" y="148" width="206" height="24" rx="4" fill="#b85d19"/>
+  <text x="315" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">Đang chạy ISR phục vụ Cạnh #1</text>
+  <rect x="434" y="148" width="206" height="24" rx="4" fill="#216956"/>
+  <text x="537" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">Thoát xong → chạy ngay ISR #2 ✓</text>
+
+  <!-- Panel B: 2+ edges arrive during ISR -> Overflow of 1-bit flag, edges lost! -->
+  <rect x="16" y="198" width="728" height="154" rx="8" fill="#fffaf9" stroke="#b83b32" stroke-width="1.3"/>
+  <text x="30" y="218" font-size="11.4" font-weight="700" fill="#b83b32">B. Có ≥ 2 cạnh mới đến trước khi ISR #1 thoát → Cờ 1-bit bão hòa, mất cạnh thừa!</text>
+
+  <text x="122" y="250" text-anchor="end" font-size="9.8" font-weight="700" fill="#202c31">Cạnh FALLING</text>
+  <text x="122" y="286" text-anchor="end" font-size="9.8" font-weight="700" fill="#b83b32">Cờ HW (1 bit)</text>
+  <text x="122" y="322" text-anchor="end" font-size="9.8" font-weight="700" fill="#b85d19">CPU (ISR)</text>
+
+  <!-- Signal: Edge 1 at x=190, Edge 2 at x=280, Edge 3 at x=340, Edge 4 at x=400 -->
+  <path d="M 136 238 H 190 V 254 H 230 V 238 H 280 V 254 H 310 V 238 H 340 V 254 H 370 V 238 H 400 V 254 H 430 V 238 H 724" fill="none" stroke="#202c31" stroke-width="1.8"/>
+  <circle cx="190" cy="246" r="3.8" fill="#216956"/>
+  <circle cx="280" cy="246" r="3.8" fill="#b85d19"/>
+  <circle cx="340" cy="246" r="3.8" fill="#b83b32"/>
+  <circle cx="400" cy="246" r="3.8" fill="#b83b32"/>
+  <text x="190" y="232" text-anchor="middle" font-size="8.6" font-weight="700" fill="#216956">#1</text>
+  <text x="280" y="232" text-anchor="middle" font-size="8.6" font-weight="700" fill="#8c4411">#2</text>
+  <text x="340" y="232" text-anchor="middle" font-size="8.6" font-weight="700" fill="#b83b32">#3 (mất!)</text>
+  <text x="400" y="232" text-anchor="middle" font-size="8.6" font-weight="700" fill="#b83b32">#4 (mất!)</text>
+
+  <!-- 1-bit status flag saturates at 1! -->
+  <path d="M 136 290 H 190 V 272 H 212 V 290 H 280 V 272 H 460 V 290 H 724" fill="none" stroke="#b83b32" stroke-width="2"/>
+  <rect x="284" y="275" width="172" height="14" rx="2" fill="#fbeaea"/>
+  <text x="370" y="285" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b83b32">1 bit đã = 1, không đếm thêm được!</text>
+
+  <!-- ISR blocks -->
+  <rect x="212" y="306" width="236" height="24" rx="4" fill="#b85d19"/>
+  <text x="330" y="322" text-anchor="middle" font-size="9.4" font-weight="700" fill="#ffffff">ISR #1 chạy quá lâu (hoặc bị khóa chặn)</text>
+  <rect x="460" y="306" width="256" height="24" rx="4" fill="#b83b32"/>
+  <text x="588" y="322" text-anchor="middle" font-size="9.3" font-weight="700" fill="#ffffff">Chỉ chạy thêm ĐÚNG 1 lượt (mất #3, #4)</text>
+
+  <text x="380" y="345" text-anchor="middle" font-size="9.1" fill="#505e64">Hệ quả: ISR phải ngắn hơn khoảng cách tối thiểu giữa 2 xung; nếu xung dày hàng chục kHz–MHz → dùng bộ đếm phần cứng PCNT (Ch. 19).</text>
+</svg>

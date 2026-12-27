@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="335" viewBox="0 0 760 335" font-family="Arial, sans-serif">
+  <title>Cây quyết định chọn công cụ xử lý sự kiện phù hợp trên ESP32</title>
+  <rect width="760" height="335" fill="#ffffff"/>
+
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Khi nào dùng Interrupt — và khi nào nên chọn công cụ khác?</text>
+
+  <!-- Root node -->
+  <rect x="220" y="42" width="320" height="38" rx="8" fill="#202c31"/>
+  <text x="380" y="65" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">Sự kiện / tín hiệu cần theo dõi thuộc loại nào?</text>
+
+  <!-- Branches from root to 4 columns: x=100, 286, 474, 660 -->
+  <path d="M 380 80 V 104 M 100 104 H 660 M 100 104 V 124 M 286 104 V 124 M 474 104 V 124 M 660 104 V 124" fill="none" stroke="#9aa7ac" stroke-width="1.6"/>
+  <polygon points="96,122 100,129 104,122" fill="#9aa7ac"/>
+  <polygon points="282,122 286,129 290,122" fill="#9aa7ac"/>
+  <polygon points="470,122 474,129 478,122" fill="#9aa7ac"/>
+  <polygon points="656,122 660,129 664,122" fill="#9aa7ac"/>
+
+  <!-- Col 1: Slow & loop is light -->
+  <rect x="16" y="130" width="168" height="72" rx="7" fill="#f2f5f6" stroke="#9aa7ac" stroke-width="1.2"/>
+  <text x="100" y="150" text-anchor="middle" font-size="10.2" font-weight="700" fill="#202c31">Chậm (&lt; vài chục Hz)</text>
+  <text x="100" y="167" text-anchor="middle" font-size="9.2" fill="#505e64">Nút nhấn, đèn, log</text>
+  <text x="100" y="182" text-anchor="middle" font-size="9.2" fill="#505e64">&amp; loop() không bị chặn</text>
+
+  <line x1="100" y1="202" x2="100" y2="226" stroke="#505e64" stroke-width="1.5"/>
+  <polygon points="96,224 100,231 104,224" fill="#505e64"/>
+
+  <rect x="16" y="232" width="168" height="84" rx="7" fill="#e5efeb" stroke="#216956" stroke-width="1.3"/>
+  <text x="100" y="253" text-anchor="middle" font-size="10.8" font-weight="700" fill="#216956">Polling + millis()</text>
+  <text x="100" y="271" text-anchor="middle" font-size="9.2" fill="#202c31">Đơn giản, không race</text>
+  <text x="100" y="286" text-anchor="middle" font-size="9.2" fill="#202c31">dễ gỡ lỗi nhất</text>
+  <text x="100" y="305" text-anchor="middle" font-size="8.8" font-weight="700" fill="#505e64">(Chương 06 &amp; 10)</text>
+
+  <!-- Col 2: Discrete edges or strict timer (Chapter 11 sweet spot!) -->
+  <rect x="202" y="130" width="168" height="72" rx="7" fill="#faf0de" stroke="#b85d19" stroke-width="1.3"/>
+  <text x="286" y="150" text-anchor="middle" font-size="10.2" font-weight="700" fill="#8c4411">Xung ngắn / Đúng hạn</text>
+  <text x="286" y="167" text-anchor="middle" font-size="9.2" fill="#505e64">Cạnh rời rạc (tới vài kHz)</text>
+  <text x="286" y="182" text-anchor="middle" font-size="9.2" fill="#505e64">hoặc nhịp jitter thấp</text>
+
+  <line x1="286" y1="202" x2="286" y2="226" stroke="#b85d19" stroke-width="1.8"/>
+  <polygon points="282,224 286,231 290,224" fill="#b85d19"/>
+
+  <rect x="202" y="232" width="168" height="84" rx="7" fill="#b85d19"/>
+  <text x="286" y="253" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">GPIO / Timer ISR</text>
+  <text x="286" y="271" text-anchor="middle" font-size="9" fill="#ffffff">attachInterruptArg()</text>
+  <text x="286" y="286" text-anchor="middle" font-size="9" fill="#ffffff">timerAlarm() + portMUX</text>
+  <text x="286" y="305" text-anchor="middle" font-size="8.8" font-weight="700" fill="#faf0de">(Chương 11 — tại đây)</text>
+
+  <!-- Col 3: Very high frequency pulses or continuous stream -->
+  <rect x="390" y="130" width="168" height="72" rx="7" fill="#eaf1f8" stroke="#2b5b84" stroke-width="1.2"/>
+  <text x="474" y="150" text-anchor="middle" font-size="10.2" font-weight="700" fill="#2b5b84">Dày đặc / Liên tục</text>
+  <text x="474" y="167" text-anchor="middle" font-size="9.2" fill="#505e64">Xung chục kHz–MHz,</text>
+  <text x="474" y="182" text-anchor="middle" font-size="9.2" fill="#505e64">dòng mẫu ADC / audio</text>
+
+  <line x1="474" y1="202" x2="474" y2="226" stroke="#2b5b84" stroke-width="1.5"/>
+  <polygon points="470,224 474,231 478,224" fill="#2b5b84"/>
+
+  <rect x="390" y="232" width="168" height="84" rx="7" fill="#eaf1f8" stroke="#2b5b84" stroke-width="1.3"/>
+  <text x="474" y="253" text-anchor="middle" font-size="10.6" font-weight="700" fill="#2b5b84">Ngoại vi &amp; DMA</text>
+  <text x="474" y="271" text-anchor="middle" font-size="9.1" fill="#202c31">ADC Continuous (Ch. 7.1)</text>
+  <text x="474" y="286" text-anchor="middle" font-size="9.1" fill="#202c31">I²S (Ch. 16) · RMT (Ch. 18)</text>
+  <text x="474" y="302" text-anchor="middle" font-size="9.1" fill="#202c31">PCNT đếm xung (Ch. 19)</text>
+
+  <!-- Col 4: Multi-task event dispatch -->
+  <rect x="576" y="130" width="168" height="72" rx="7" fill="#f2f5f6" stroke="#9aa7ac" stroke-width="1.2"/>
+  <text x="660" y="150" text-anchor="middle" font-size="10.2" font-weight="700" fill="#202c31">Nhiều task / Hàng đợi</text>
+  <text x="660" y="167" text-anchor="middle" font-size="9.2" fill="#505e64">Đánh thức task đang ngủ</text>
+  <text x="660" y="182" text-anchor="middle" font-size="9.2" fill="#505e64">hoặc đẩy gói sự kiện</text>
+
+  <line x1="660" y1="202" x2="660" y2="226" stroke="#505e64" stroke-width="1.5"/>
+  <polygon points="656,224 660,231 664,224" fill="#505e64"/>
+
+  <rect x="576" y="232" width="168" height="84" rx="7" fill="#f2f5f6" stroke="#505e64" stroke-width="1.3"/>
+  <text x="660" y="253" text-anchor="middle" font-size="10.6" font-weight="700" fill="#202c31">FreeRTOS FromISR</text>
+  <text x="660" y="271" text-anchor="middle" font-size="9.1" fill="#505e64">Queue, Semaphore,</text>
+  <text x="660" y="286" text-anchor="middle" font-size="9.1" fill="#505e64">Task Notification</text>
+  <text x="660" y="305" text-anchor="middle" font-size="8.8" font-weight="700" fill="#505e64">(Chương 23 &amp; 24)</text>
+</svg>

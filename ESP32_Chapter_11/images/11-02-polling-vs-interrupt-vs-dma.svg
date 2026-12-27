@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400" font-family="Arial, sans-serif">
+  <title>So sánh Polling, Interrupt và Ngoại vi phần cứng / DMA theo bản chất sự kiện</title>
+  <rect width="760" height="400" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Ba chiến lược thu nhận sự kiện trên ESP32</text>
+
+  <!-- Lane 1: Polling -->
+  <rect x="16" y="42" width="728" height="104" rx="8" fill="#fffaf9" stroke="#b83b32" stroke-width="1.3"/>
+  <text x="30" y="62" font-size="11.8" font-weight="700" fill="#b83b32">1. Thăm dò (Polling trong loop) — CPU tự hỏi định kì; dễ lọt xung ngắn khi loop() bận</text>
+
+  <text x="120" y="92" text-anchor="end" font-size="10.2" font-weight="700" fill="#202c31">Tín hiệu ngoài</text>
+  <text x="120" y="126" text-anchor="end" font-size="10.2" font-weight="700" fill="#505e64">CPU (loop)</text>
+
+  <!-- Signal line with a short pulse during busy block -->
+  <path d="M 134 94 H 286 V 76 H 304 V 94 H 524 V 76 H 558 V 94 H 724" fill="none" stroke="#202c31" stroke-width="1.8"/>
+  <rect x="282" y="72" width="26" height="26" rx="3" fill="#b83b32" fill-opacity="0.16" stroke="#b83b32" stroke-width="1" stroke-dasharray="2 2"/>
+  <text x="314" y="89" text-anchor="start" font-size="9.2" font-weight="700" fill="#b83b32">← Bỏ lỡ!</text>
+  <text x="564" y="89" text-anchor="start" font-size="9.2" font-weight="700" fill="#216956">← Bắt được</text>
+
+  <!-- CPU blocks -->
+  <rect x="134" y="108" width="52" height="24" rx="4" fill="#e5efeb" stroke="#216956" stroke-width="1"/>
+  <text x="160" y="124" text-anchor="middle" font-size="9.5" fill="#216956">Hỏi</text>
+  <rect x="192" y="108" width="234" height="24" rx="4" fill="#b83b32"/>
+  <text x="309" y="124" text-anchor="middle" font-size="9.8" font-weight="700" fill="#ffffff">Tác vụ bận (Serial / cảm biến / delay)</text>
+  <rect x="432" y="108" width="52" height="24" rx="4" fill="#e5efeb" stroke="#216956" stroke-width="1"/>
+  <text x="458" y="124" text-anchor="middle" font-size="9.5" fill="#216956">Hỏi</text>
+  <rect x="490" y="108" width="110" height="24" rx="4" fill="#216956"/>
+  <text x="545" y="124" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">Hỏi trúng xung</text>
+  <rect x="606" y="108" width="118" height="24" rx="4" fill="#f2f5f6" stroke="#9aa7ac" stroke-width="1"/>
+  <text x="665" y="124" text-anchor="middle" font-size="9.5" fill="#505e64">Việc khác...</text>
+
+  <!-- Lane 2: Interrupt -->
+  <rect x="16" y="158" width="728" height="106" rx="8" fill="#f8fbfa" stroke="#216956" stroke-width="1.3"/>
+  <text x="30" y="178" font-size="11.8" font-weight="700" fill="#216956">2. Ngắt phần cứng (Interrupt) — Phần cứng cắt ngang CPU ngay khi sự kiện xảy ra</text>
+
+  <text x="120" y="208" text-anchor="end" font-size="10.2" font-weight="700" fill="#202c31">Tín hiệu ngoài</text>
+  <text x="120" y="244" text-anchor="end" font-size="10.2" font-weight="700" fill="#505e64">CPU + ISR</text>
+
+  <path d="M 134 210 H 286 V 192 H 304 V 210 H 524 V 192 H 542 V 210 H 724" fill="none" stroke="#202c31" stroke-width="1.8"/>
+  <line x1="286" y1="192" x2="286" y2="225" stroke="#b85d19" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <polygon points="282,223 286,230 290,223" fill="#b85d19"/>
+  <line x1="524" y1="192" x2="524" y2="225" stroke="#b85d19" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <polygon points="520,223 524,230 528,223" fill="#b85d19"/>
+
+  <rect x="134" y="228" width="152" height="24" rx="4" fill="#e5efeb" stroke="#216956" stroke-width="1"/>
+  <text x="210" y="244" text-anchor="middle" font-size="9.5" fill="#216956">loop() đang bận</text>
+  <rect x="288" y="228" width="46" height="24" rx="4" fill="#b85d19"/>
+  <text x="311" y="244" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">ISR</text>
+  <rect x="336" y="228" width="188" height="24" rx="4" fill="#e5efeb" stroke="#216956" stroke-width="1"/>
+  <text x="430" y="244" text-anchor="middle" font-size="9.5" fill="#216956">loop() chạy tiếp (xử lý cờ)</text>
+  <rect x="526" y="228" width="46" height="24" rx="4" fill="#b85d19"/>
+  <text x="549" y="244" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">ISR</text>
+  <rect x="574" y="228" width="150" height="24" rx="4" fill="#e5efeb" stroke="#216956" stroke-width="1"/>
+  <text x="649" y="244" text-anchor="middle" font-size="9.5" fill="#216956">loop() chạy tiếp</text>
+
+  <!-- Lane 3: Continuous / Hardware Engine + DMA -->
+  <rect x="16" y="276" width="728" height="108" rx="8" fill="#f6f9fc" stroke="#2b5b84" stroke-width="1.3"/>
+  <text x="30" y="296" font-size="11.8" font-weight="700" fill="#2b5b84">3. Lấy mẫu liên tục / Ngoại vi chuyên dụng (ADC DMA, PCNT, RMT) — Tần suất quá dày cho ISR</text>
+
+  <text x="120" y="326" text-anchor="end" font-size="10.2" font-weight="700" fill="#202c31">Xung / mẫu dày</text>
+  <text x="120" y="362" text-anchor="end" font-size="10.2" font-weight="700" fill="#505e64">Phần cứng &amp; CPU</text>
+
+  <!-- Dense pulse train -->
+  <path d="M 134 328 h10 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h8 v-16 h8 v16 h10" fill="none" stroke="#2b5b84" stroke-width="1.5"/>
+
+  <rect x="134" y="346" width="388" height="24" rx="4" fill="#eaf1f8" stroke="#2b5b84" stroke-width="1.2"/>
+  <text x="328" y="362" text-anchor="middle" font-size="9.6" fill="#2b5b84">Ngoại vi tự đếm / ghi DMA vào bộ đệm (không gọi ISR từng xung)</text>
+  <rect x="528" y="346" width="196" height="24" rx="4" fill="#2b5b84"/>
+  <text x="626" y="362" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffffff">CPU đọc theo lô (Ch. 7.1, 18, 19)</text>
+</svg>

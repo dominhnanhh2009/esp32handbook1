@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400" font-family="Arial, sans-serif">
+  <title>Cơ chế alarm_value, autoreload và bẫy reload_count của timerAlarm()</title>
+  <rect width="760" height="400" fill="#ffffff"/>
+
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Bên trong timerAlarm(timer, alarm_value, autoreload, reload_count)</text>
+
+  <!-- Panel A: Periodic auto-reload reload_count = 0 -->
+  <rect x="16" y="40" width="728" height="106" rx="8" fill="#f8fbfa" stroke="#216956" stroke-width="1.3"/>
+  <text x="30" y="59" font-size="11.2" font-weight="700" fill="#216956">A. Định kì chuẩn: timerAlarm(t, 1000, true, 0) — nạp lại về 0 sau mỗi báo thức (lặp vô hạn)</text>
+
+  <!-- Axis & alarm line -->
+  <line x1="90" y1="130" x2="720" y2="130" stroke="#9aa7ac" stroke-width="1.2"/>
+  <line x1="90" y1="78" x2="720" y2="78" stroke="#b85d19" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="84" y="82" text-anchor="end" font-size="9" font-weight="700" fill="#8c4411">1000</text>
+  <text x="84" y="133" text-anchor="end" font-size="9" fill="#505e64">0</text>
+
+  <!-- Sawtooth 0 -> 1000 -> 0 -> 1000 -> 0 -> 1000 -->
+  <path d="M 90 130 L 240 78 V 130 L 390 78 V 130 L 540 78 V 130 L 690 78 V 130" fill="none" stroke="#216956" stroke-width="2"/>
+  <circle cx="240" cy="78" r="4.5" fill="#b85d19"/>
+  <circle cx="390" cy="78" r="4.5" fill="#b85d19"/>
+  <circle cx="540" cy="78" r="4.5" fill="#b85d19"/>
+  <circle cx="690" cy="78" r="4.5" fill="#b85d19"/>
+  <text x="240" y="71" text-anchor="middle" font-size="8.6" font-weight="700" fill="#8c4411">ISR #1</text>
+  <text x="390" y="71" text-anchor="middle" font-size="8.6" font-weight="700" fill="#8c4411">ISR #2</text>
+  <text x="540" y="71" text-anchor="middle" font-size="8.6" font-weight="700" fill="#8c4411">ISR #3</text>
+  <text x="690" y="71" text-anchor="middle" font-size="8.6" font-weight="700" fill="#8c4411">ISR #4</text>
+  <text x="165" y="124" text-anchor="middle" font-size="8.8" fill="#216956">1000 tick</text>
+  <text x="315" y="124" text-anchor="middle" font-size="8.8" fill="#216956">1000 tick</text>
+  <text x="465" y="124" text-anchor="middle" font-size="8.8" fill="#216956">1000 tick</text>
+
+  <!-- Panel B: One-shot autoreload = false -->
+  <rect x="16" y="156" width="728" height="102" rx="8" fill="#f6f9fc" stroke="#2b5b84" stroke-width="1.3"/>
+  <text x="30" y="175" font-size="11.2" font-weight="700" fill="#2b5b84">B. Bắn một lần (One-shot): timerAlarm(t, 1000, false, 0) — bắn 1 ISR rồi tự tắt alarm</text>
+
+  <line x1="90" y1="242" x2="720" y2="242" stroke="#9aa7ac" stroke-width="1.2"/>
+  <line x1="90" y1="202" x2="720" y2="202" stroke="#b85d19" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="84" y="206" text-anchor="end" font-size="9" font-weight="700" fill="#8c4411">1000</text>
+  <text x="84" y="245" text-anchor="end" font-size="9" fill="#505e64">0</text>
+
+  <!-- Straight ramp past 1000 without reload -->
+  <path d="M 90 242 L 240 202 L 296 187" fill="none" stroke="#2b5b84" stroke-width="2"/>
+  <polygon points="294,183 302,185 296,191" fill="#2b5b84"/>
+  <circle cx="240" cy="202" r="4.5" fill="#b85d19"/>
+  <text x="232" y="192" text-anchor="end" font-size="8.8" font-weight="700" fill="#8c4411">ISR (duy nhất 1 lần)</text>
+  <text x="495" y="226" text-anchor="middle" font-size="9.5" fill="#2b5b84">Bộ đếm vẫn tăng tiếp nhưng phần cứng tự tắt cờ alarm.</text>
+  <text x="495" y="239" text-anchor="middle" font-size="9" fill="#505e64">Muốn hẹn lại: gọi timerWrite(t, 0) rồi gọi lại timerAlarm(...).</text>
+
+  <!-- Panel C: The famous reload_count trap! -->
+  <rect x="16" y="268" width="728" height="118" rx="8" fill="#fffaf9" stroke="#b83b32" stroke-width="1.3"/>
+  <text x="30" y="287" font-size="11.2" font-weight="700" fill="#b83b32">C. Bẫy tài liệu reload_count: timerAlarm(t, 1000, true, 300) ≠ "lặp 300 lần"!</text>
+
+  <line x1="90" y1="362" x2="720" y2="362" stroke="#9aa7ac" stroke-width="1.2"/>
+  <line x1="90" y1="308" x2="720" y2="308" stroke="#b85d19" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <line x1="90" y1="344" x2="720" y2="344" stroke="#b83b32" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="84" y="312" text-anchor="end" font-size="9" font-weight="700" fill="#8c4411">1000</text>
+  <text x="84" y="347" text-anchor="end" font-size="9" font-weight="700" fill="#b83b32">300</text>
+  <text x="84" y="365" text-anchor="end" font-size="9" fill="#505e64">0</text>
+
+  <!-- First cycle 0->1000 (150px), then drops only to 300 (y=344) -> next cycles are 70% width (105px each) forever! -->
+  <path d="M 90 362 L 240 308 V 344 L 345 308 V 344 L 450 308 V 344 L 555 308 V 344 L 660 308 V 344 L 710 326" fill="none" stroke="#b83b32" stroke-width="2"/>
+  <circle cx="240" cy="308" r="4" fill="#b83b32"/>
+  <circle cx="345" cy="308" r="4" fill="#b83b32"/>
+  <circle cx="450" cy="308" r="4" fill="#b83b32"/>
+  <circle cx="555" cy="308" r="4" fill="#b83b32"/>
+  <circle cx="660" cy="308" r="4" fill="#b83b32"/>
+  <text x="165" y="357" text-anchor="middle" font-size="8.6" fill="#505e64">Lần 1: 1000 tick</text>
+  <text x="292" y="357" text-anchor="middle" font-size="8.6" font-weight="700" fill="#b83b32">700 tick</text>
+  <text x="397" y="357" text-anchor="middle" font-size="8.6" font-weight="700" fill="#b83b32">700 tick</text>
+  <text x="502" y="357" text-anchor="middle" font-size="8.6" font-weight="700" fill="#b83b32">700 tick → lặp mãi!</text>
+  <text x="30" y="379" font-size="9.1" font-weight="700" fill="#b83b32">Đặc biệt: nếu autoreload = true và reload_count == alarm_value → ESP-IDF trả ESP_ERR_INVALID_ARG, alarm im lặng không chạy!</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="395" viewBox="0 0 760 395" font-family="Arial, sans-serif">
+  <title>So sánh thời điểm kích hoạt của các chế độ ngắt GPIO trên ESP32</title>
+  <rect width="760" height="395" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Các chế độ ngắt GPIO: Kích hoạt theo cạnh (Edge) vs. theo mức (Level)</text>
+
+  <!-- Vertical alignment guidelines at signal transitions: x=220 (FALLING), x=370 (RISING), x=510 (FALLING), x=630 (RISING) -->
+  <line x1="220" y1="54" x2="220" y2="352" stroke="#cfd8dc" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="370" y1="54" x2="370" y2="352" stroke="#cfd8dc" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="510" y1="54" x2="510" y2="352" stroke="#cfd8dc" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="630" y1="54" x2="630" y2="352" stroke="#cfd8dc" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- Row 0: Input waveform -->
+  <text x="128" y="72" text-anchor="end" font-size="11" font-weight="700" fill="#202c31">Tín hiệu GPIO</text>
+  <text x="128" y="88" text-anchor="end" font-size="9.3" fill="#505e64">(vd: INPUT_PULLUP)</text>
+  <text x="140" y="60" font-size="8.8" fill="#505e64">HIGH</text>
+  <text x="140" y="96" font-size="8.8" fill="#505e64">LOW</text>
+  <path d="M 168 58 H 220 V 94 H 370 V 58 H 510 V 94 H 630 V 58 H 726" fill="none" stroke="#202c31" stroke-width="2.2"/>
+
+  <!-- Divider -->
+  <line x1="20" y1="110" x2="740" y2="110" stroke="#e0e6e8" stroke-width="1.2"/>
+
+  <!-- Row 1: RISING -->
+  <rect x="22" y="122" width="106" height="26" rx="4" fill="#e5efeb" stroke="#216956" stroke-width="1.1"/>
+  <text x="75" y="139" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Consolas, monospace" fill="#216956">RISING</text>
+  <line x1="168" y1="135" x2="726" y2="135" stroke="#cfd8dc" stroke-width="1.2"/>
+  <circle cx="370" cy="135" r="7" fill="#216956"/>
+  <text x="370" y="139" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">↑</text>
+  <circle cx="630" cy="135" r="7" fill="#216956"/>
+  <text x="630" y="139" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">↑</text>
+  <text x="386" y="131" font-size="9.2" fill="#216956">Bắn 1 lần khi LOW → HIGH</text>
+
+  <!-- Row 2: FALLING -->
+  <rect x="22" y="164" width="106" height="26" rx="4" fill="#e5efeb" stroke="#216956" stroke-width="1.1"/>
+  <text x="75" y="181" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Consolas, monospace" fill="#216956">FALLING</text>
+  <line x1="168" y1="177" x2="726" y2="177" stroke="#cfd8dc" stroke-width="1.2"/>
+  <circle cx="220" cy="177" r="7" fill="#216956"/>
+  <text x="220" y="181" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">↓</text>
+  <circle cx="510" cy="177" r="7" fill="#216956"/>
+  <text x="510" y="181" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">↓</text>
+  <text x="236" y="173" font-size="9.2" fill="#216956">Bắn 1 lần khi HIGH → LOW (nút nhấn active LOW)</text>
+
+  <!-- Row 3: CHANGE -->
+  <rect x="22" y="206" width="106" height="26" rx="4" fill="#eaf1f8" stroke="#2b5b84" stroke-width="1.1"/>
+  <text x="75" y="223" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Consolas, monospace" fill="#2b5b84">CHANGE</text>
+  <line x1="168" y1="219" x2="726" y2="219" stroke="#cfd8dc" stroke-width="1.2"/>
+  <circle cx="220" cy="219" r="7" fill="#2b5b84"/>
+  <circle cx="370" cy="219" r="7" fill="#2b5b84"/>
+  <circle cx="510" cy="219" r="7" fill="#2b5b84"/>
+  <circle cx="630" cy="219" r="7" fill="#2b5b84"/>
+  <text x="236" y="215" font-size="9.2" fill="#2b5b84">Bắn ở cả hai cạnh (đo độ rộng xung / encoder)</text>
+
+  <!-- Divider between Edge and Level -->
+  <line x1="20" y1="246" x2="740" y2="246" stroke="#b83b32" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- Row 4: ONLOW -->
+  <rect x="22" y="260" width="106" height="26" rx="4" fill="#fbeaea" stroke="#b83b32" stroke-width="1.2"/>
+  <text x="75" y="277" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Consolas, monospace" fill="#b83b32">ONLOW</text>
+  <line x1="168" y1="273" x2="726" y2="273" stroke="#cfd8dc" stroke-width="1.2"/>
+  <rect x="220" y="261" width="150" height="24" rx="3" fill="#b83b32" fill-opacity="0.22" stroke="#b83b32" stroke-width="1.2"/>
+  <text x="295" y="277" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b83b32">Bắn liên tục! (|||||||)</text>
+  <rect x="510" y="261" width="120" height="24" rx="3" fill="#b83b32" fill-opacity="0.22" stroke="#b83b32" stroke-width="1.2"/>
+  <text x="570" y="277" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b83b32">Bắn liên tục!</text>
+
+  <!-- Row 5: ONHIGH -->
+  <rect x="22" y="302" width="106" height="26" rx="4" fill="#fbeaea" stroke="#b83b32" stroke-width="1.2"/>
+  <text x="75" y="319" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Consolas, monospace" fill="#b83b32">ONHIGH</text>
+  <line x1="168" y1="315" x2="726" y2="315" stroke="#cfd8dc" stroke-width="1.2"/>
+  <rect x="168" y="303" width="52" height="24" rx="3" fill="#b83b32" fill-opacity="0.22" stroke="#b83b32" stroke-width="1.2"/>
+  <rect x="370" y="303" width="140" height="24" rx="3" fill="#b83b32" fill-opacity="0.22" stroke="#b83b32" stroke-width="1.2"/>
+  <text x="440" y="319" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b83b32">Bắn liên tục! (|||||||)</text>
+  <rect x="630" y="303" width="96" height="24" rx="3" fill="#b83b32" fill-opacity="0.22" stroke="#b83b32" stroke-width="1.2"/>
+  <text x="678" y="319" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b83b32">Bắn liên tục!</text>
+
+  <!-- Warning footer -->
+  <rect x="20" y="346" width="720" height="36" rx="6" fill="#faf0de" stroke="#b85d19" stroke-width="1.1"/>
+  <text x="380" y="361" text-anchor="middle" font-size="9.6" font-weight="700" fill="#8c4411">Cảnh báo ONLOW / ONHIGH: thoát ISR là bắn lại ngay chừng nào mức chưa đổi → bão ngắt &amp; Watchdog reset!</text>
+  <text x="380" y="375" text-anchor="middle" font-size="9.2" fill="#505e64">Bắt buộc gọi disableInterrupt(pin) trong ISR (rồi enableInterrupt() lại từ loop). ONLOW_WE / ONHIGH_WE chỉ thêm đánh thức light-sleep (Ch. 36).</text>
+</svg>

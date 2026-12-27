@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="445" viewBox="0 0 760 445" font-family="Arial, sans-serif">
+  <title>So sánh hai chiến lược chống dội nút nhấn với ngắt FALLING: khóa biên 50 ms và lấy mẫu 2 điểm 30 ms</title>
+  <rect width="760" height="445" fill="#ffffff"/>
+
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Chống dội nút nhấn với ngắt FALLING: khóa biên 50 ms vs. lấy mẫu 2 điểm 30 ms</text>
+
+  <!-- Panel A: Method 1 - 50 ms lockout window in ISR -->
+  <rect x="16" y="40" width="728" height="162" rx="8" fill="#f8fbfa" stroke="#216956" stroke-width="1.3"/>
+  <text x="30" y="59" font-size="11.4" font-weight="700" fill="#216956">Cách 1 — Khóa biên thời gian (Lockout 50 ms) bằng micros() ngay trong ISR</text>
+
+  <text x="96" y="88" text-anchor="end" font-size="8.8" fill="#505e64">HIGH (nhả)</text>
+  <text x="96" y="122" text-anchor="end" font-size="8.8" fill="#505e64">LOW (nhấn)</text>
+
+  <!-- Soft yellow highlight bands directly on the time-series waveform during the two 50 ms lockout windows -->
+  <rect x="155" y="67" width="132" height="59" rx="3" fill="#fde68a" fill-opacity="0.48" stroke="#d97706" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <rect x="320" y="67" width="166" height="59" rx="3" fill="#fde68a" fill-opacity="0.48" stroke="#d97706" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <text x="221" y="78" text-anchor="middle" font-size="8.2" font-weight="700" fill="#92400e">Vùng khóa 50 ms</text>
+  <text x="434" y="78" text-anchor="middle" font-size="8.2" font-weight="700" fill="#92400e">Vùng khóa 50 ms</text>
+
+  <!-- Waveform: single glitch at x=155..161, then real press with bounces x=320..390, steady LOW to x=590 -->
+  <path d="M 106 84 H 155 V 118 H 161 V 84 H 320 V 118 H 334 V 84 H 348 V 118 H 362 V 84 H 376 V 118 H 585 V 84 H 724" fill="none" stroke="#202c31" stroke-width="1.9"/>
+
+  <!-- Lockout boxes below waveform -->
+  <circle cx="155" cy="118" r="4.5" fill="#b83b32"/>
+  <rect x="155" y="132" width="132" height="24" rx="4" fill="#fbeaea" stroke="#b83b32" stroke-width="1.1"/>
+  <text x="221" y="148" text-anchor="middle" font-size="8.9" font-weight="700" fill="#b83b32">Dính gai nhiễu + khóa 50 ms</text>
+
+  <circle cx="320" cy="118" r="4.5" fill="#216956"/>
+  <rect x="320" y="132" width="166" height="24" rx="4" fill="#e5efeb" stroke="#216956" stroke-width="1.2"/>
+  <text x="403" y="148" text-anchor="middle" font-size="9" font-weight="700" fill="#216956">Nhận cạnh đầu · Bỏ dội 50 ms ✓</text>
+
+  <rect x="506" y="128" width="224" height="34" rx="5" fill="#ffffff" stroke="#cfd8dc" stroke-width="1"/>
+  <text x="516" y="142" font-size="8.9" fill="#216956">• Ưu: gọn, bắt trọn kể cả khi loop() kẹt.</text>
+  <text x="516" y="155" font-size="8.9" fill="#b83b32">• Nhược: không lọc được gai nhiễu đơn.</text>
+
+  <text x="30" y="188" font-size="9.1" fill="#505e64">Trong ISR: chỉ chấp nhận cạnh FALLING mới nếu (uint32_t)(nowUs - lastAcceptedUs) &gt;= 50000U.</text>
+
+  <!-- Panel B: Method 2 - 2-point sampling (edge at t0 + digitalRead at t0 + 30ms) -->
+  <rect x="16" y="214" width="728" height="218" rx="8" fill="#f6f9fc" stroke="#2b5b84" stroke-width="1.3"/>
+  <text x="30" y="233" font-size="11.4" font-weight="700" fill="#2b5b84">Cách 2 — Lấy mẫu 2 điểm cách nhau 30 ms (cờ ISR tại t₀ + digitalRead() trong loop() tại t₀ + 30 ms)</text>
+
+  <!-- 3 compact scenarios side-by-side in Panel B -->
+  <!-- Case 2.1: Normal good rejection of single glitch + confirm real press -->
+  <rect x="28" y="246" width="224" height="146" rx="6" fill="#ffffff" stroke="#216956" stroke-width="1.1"/>
+  <text x="140" y="263" text-anchor="middle" font-size="9.5" font-weight="700" fill="#216956">Trường hợp chuẩn (hoạt động tốt)</text>
+  <path d="M 42 280 H 72 V 306 H 80 V 280 H 96 V 306 H 236" fill="none" stroke="#202c31" stroke-width="1.7"/>
+  <circle cx="72" cy="306" r="4" fill="#2b5b84"/>
+  <circle cx="176" cy="306" r="4" fill="#216956"/>
+  <line x1="72" y1="312" x2="176" y2="312" stroke="#2b5b84" stroke-width="1.4"/>
+  <text x="72" y="325" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2b5b84">t₀</text>
+  <text x="176" y="325" text-anchor="middle" font-size="8.4" font-weight="700" fill="#216956">t₀+30ms</text>
+  <text x="124" y="338" text-anchor="middle" font-size="8.6" fill="#505e64">30 ms</text>
+  <text x="140" y="357" text-anchor="middle" font-size="8.7" fill="#216956">Cả 2 điểm LOW → xác nhận ✓</text>
+  <text x="140" y="372" text-anchor="middle" font-size="8.5" fill="#505e64">(Gai đơn lẻ: tại t₀+30ms là HIGH</text>
+  <text x="140" y="384" text-anchor="middle" font-size="8.5" fill="#505e64">nên bị loại sạch!)</text>
+
+  <!-- Case 2.2: Weakness 1 - loop() arrives too late! -->
+  <rect x="268" y="246" width="224" height="146" rx="6" fill="#fffaf9" stroke="#b85d19" stroke-width="1.1"/>
+  <text x="380" y="263" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8c4411">Nhược 1: loop() quay lại quá trễ</text>
+  <path d="M 282 280 H 312 V 306 H 384 V 280 H 476" fill="none" stroke="#202c31" stroke-width="1.7"/>
+  <circle cx="312" cy="306" r="4" fill="#2b5b84"/>
+  <circle cx="446" cy="280" r="4.5" fill="#b83b32"/>
+  <line x1="312" y1="314" x2="446" y2="314" stroke="#b83b32" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <text x="312" y="326" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2b5b84">t₀</text>
+  <text x="446" y="326" text-anchor="middle" font-size="8.4" font-weight="700" fill="#b83b32">Đọc trễ!</text>
+  <text x="380" y="346" text-anchor="middle" font-size="8.6" font-weight="700" fill="#8c4411">loop() bị kẹt lâu hơn cú nhấn</text>
+  <text x="380" y="362" text-anchor="middle" font-size="8.5" fill="#505e64">Lúc đọc lại thì tay đã thả lên HIGH</text>
+  <text x="380" y="378" text-anchor="middle" font-size="8.8" font-weight="700" fill="#b83b32">→ Bỏ lỡ lần nhấn thật!</text>
+
+  <!-- Case 2.3: Weakness 2 - 2-point sampling fooled despite rising/falling in between! -->
+  <rect x="508" y="246" width="224" height="146" rx="6" fill="#fffaf9" stroke="#b83b32" stroke-width="1.1"/>
+  <text x="620" y="263" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b83b32">Nhược 2: Đánh lừa 2 điểm lấy mẫu</text>
+  <path d="M 522 280 H 552 V 306 H 562 V 280 H 650 V 306 H 662 V 280 H 716" fill="none" stroke="#202c31" stroke-width="1.7"/>
+  <circle cx="552" cy="306" r="4.2" fill="#b83b32"/>
+  <circle cx="656" cy="306" r="4.2" fill="#b83b32"/>
+  <line x1="552" y1="314" x2="656" y2="314" stroke="#b83b32" stroke-width="1.4"/>
+  <text x="552" y="326" text-anchor="middle" font-size="8.4" font-weight="700" fill="#b83b32">t₀ (gai 1)</text>
+  <text x="656" y="326" text-anchor="middle" font-size="8.4" font-weight="700" fill="#b83b32">t₀+30ms (gai 2)</text>
+  <text x="604" y="276" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2b5b84">Ở giữa là HIGH!</text>
+  <text x="620" y="346" text-anchor="middle" font-size="8.6" fill="#505e64">Đã chuyển cạnh lên HIGH ở giữa,</text>
+  <text x="620" y="361" text-anchor="middle" font-size="8.6" fill="#505e64">nhưng đúng mốc 30 ms lại gặp LOW</text>
+  <text x="620" y="378" text-anchor="middle" font-size="8.8" font-weight="700" fill="#b83b32">→ Xác nhận nhầm dù chưa giữ!</text>
+
+  <text x="380" y="416" text-anchor="middle" font-size="9.1" fill="#505e64">Cần lọc chắc chắn hơn khi loop() nhẹ? Theo dõi trạng thái ổn định liên tục (Chương 06) thay vì chỉ kiểm tra đúng 2 điểm đầu–cuối.</text>
+</svg>
