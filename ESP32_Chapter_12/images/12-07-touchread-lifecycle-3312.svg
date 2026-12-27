@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" font-family="Arial, sans-serif">
+  <title>Vòng đời khởi tạo và đọc dữ liệu của touchRead trên arduino-esp32 3.3.12</title>
+  <rect width="760" height="330" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Điều gì xảy ra bên trong touchRead(pin) trên arduino-esp32 3.3.12 (NG driver)?</text>
+
+  <!-- Row 1: First call -->
+  <rect x="18" y="44" width="724" height="128" rx="9" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.8"/>
+  <rect x="30" y="54" width="224" height="22" rx="11" fill="#b85d19"/>
+  <text x="142" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">LẦN GỌI ĐẦU TIÊN (Khởi tạo lười)</text>
+  <text x="728" y="69" text-anchor="end" font-size="10.8" font-weight="700" fill="#b83b32">KHÔNG chạm tay vào điện cực lúc này!</text>
+
+  <!-- Step boxes row 1 -->
+  <rect x="32" y="88" width="146" height="68" rx="6" fill="#ffffff" stroke="#b85d19" stroke-width="1.3"/>
+  <text x="105" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#202c31">1. Chiếm chân</text>
+  <text x="105" y="123" text-anchor="middle" font-size="9.8" fill="#505e64">perimanClearPinBus()</text>
+  <text x="105" y="138" text-anchor="middle" font-size="9.8" fill="#505e64">Tạo controller + kênh</text>
+  <text x="105" y="150" text-anchor="middle" font-size="9.5" fill="#8c4411">+ bật bộ lọc SMOOTH</text>
+
+  <line x1="178" y1="122" x2="198" y2="122" stroke="#b85d19" stroke-width="2"/>
+  <polygon points="203,122 194,117 194,127" fill="#b85d19"/>
+
+  <rect x="204" y="88" width="184" height="68" rx="6" fill="#faf0de" stroke="#b85d19" stroke-width="1.6"/>
+  <text x="296" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#8c4411">2. Đo Benchmark (3 lượt)</text>
+  <text x="296" y="123" text-anchor="middle" font-size="9.8" fill="#202c31">3× oneshot scanning (chặn ngắn)</text>
+  <text x="296" y="138" text-anchor="middle" font-size="9.8" fill="#202c31">Ghi mức nền + tính sẵn ngưỡng</text>
+  <text x="296" y="150" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b83b32">mặc định (1,5% benchmark)</text>
+
+  <line x1="388" y1="122" x2="408" y2="122" stroke="#b85d19" stroke-width="2"/>
+  <polygon points="413,122 404,117 404,127" fill="#b85d19"/>
+
+  <rect x="414" y="88" width="154" height="68" rx="6" fill="#ffffff" stroke="#216956" stroke-width="1.3"/>
+  <text x="491" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#216956">3. Quét liên tục nền</text>
+  <text x="491" y="123" text-anchor="middle" font-size="9.8" fill="#505e64">Phần cứng tự quét ngầm</text>
+  <text x="491" y="138" text-anchor="middle" font-size="9.8" fill="#505e64">Classic: lọc SW mỗi 10 ms</text>
+  <text x="491" y="150" text-anchor="middle" font-size="9.5" fill="#505e64">S3: lọc IIR phần cứng</text>
+
+  <line x1="568" y1="122" x2="588" y2="122" stroke="#216956" stroke-width="2"/>
+  <polygon points="593,122 584,117 584,127" fill="#216956"/>
+
+  <rect x="594" y="88" width="134" height="68" rx="6" fill="#e5efeb" stroke="#216956" stroke-width="1.5"/>
+  <text x="661" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#216956">4. Trả giá trị</text>
+  <text x="661" y="129" text-anchor="middle" font-size="10" fill="#202c31">Đọc mẫu SMOOTH</text>
+  <text x="661" y="144" text-anchor="middle" font-size="9.8" fill="#505e64">(kiểu uint32_t)</text>
+
+  <!-- Row 2: Subsequent calls -->
+  <rect x="18" y="186" width="724" height="94" rx="9" fill="#e5efeb" stroke="#216956" stroke-width="1.8"/>
+  <rect x="30" y="196" width="224" height="22" rx="11" fill="#216956"/>
+  <text x="142" y="211" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">CÁC LẦN GỌI SAU TRONG loop()</text>
+  <text x="728" y="211" text-anchor="end" font-size="10.8" font-weight="700" fill="#216956">Nhanh, không chờ đo RC lại từ đầu</text>
+
+  <rect x="32" y="228" width="212" height="40" rx="6" fill="#ffffff" stroke="#216956" stroke-width="1.3"/>
+  <text x="138" y="246" text-anchor="middle" font-size="11" font-weight="700" fill="#202c31">Gọi touchRead(pin)</text>
+  <text x="138" y="260" text-anchor="middle" font-size="9.8" fill="#505e64">Kênh đã sẵn trên periman</text>
+
+  <line x1="244" y1="248" x2="274" y2="248" stroke="#216956" stroke-width="2"/>
+  <polygon points="279,248 270,243 270,253" fill="#216956"/>
+
+  <rect x="280" y="228" width="248" height="40" rx="6" fill="#ffffff" stroke="#216956" stroke-width="1.3"/>
+  <text x="404" y="246" text-anchor="middle" font-size="11" font-weight="700" fill="#216956">Đọc ngay thanh ghi / bộ đệm SMOOTH</text>
+  <text x="404" y="260" text-anchor="middle" font-size="9.8" fill="#505e64">touch_channel_read_data(..., SMOOTH)</text>
+
+  <line x1="528" y1="248" x2="558" y2="248" stroke="#216956" stroke-width="2"/>
+  <polygon points="563,248 554,243 554,253" fill="#216956"/>
+
+  <rect x="564" y="228" width="164" height="40" rx="6" fill="#ffffff" stroke="#216956" stroke-width="1.5"/>
+  <text x="646" y="246" text-anchor="middle" font-size="11" font-weight="700" fill="#216956">Trả về ngay</text>
+  <text x="646" y="260" text-anchor="middle" font-size="9.8" fill="#505e64">Mẫu mới cập nhật ~10–20 ms</text>
+
+  <!-- Footer -->
+  <rect x="18" y="292" width="724" height="28" rx="6" fill="#f2f5f6"/>
+  <text x="380" y="310" text-anchor="middle" font-size="11" font-weight="700" fill="#202c31">Lưu ý: touchSetTiming() và touchSetConfig() PHẢI gọi trước lần touchRead() / touchAttachInterruptArg() đầu tiên.</text>
+</svg>

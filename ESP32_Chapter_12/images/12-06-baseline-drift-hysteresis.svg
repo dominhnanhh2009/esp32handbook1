@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="370" viewBox="0 0 760 370" font-family="Arial, sans-serif">
+  <title>Baseline trôi chậm, nhiễu nền, cú chạm và dải hysteresis</title>
+  <rect width="760" height="370" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Baseline trôi chậm, nhiễu nền và vai trò của hai ngưỡng Hysteresis</text>
+
+  <!-- Top chart: Raw signal + slow baseline drift (S3 rising convention shown, with note) -->
+  <rect x="44" y="46" width="694" height="172" rx="6" fill="#f9fbfb" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="56" y="65" font-size="11.5" font-weight="700" fill="#202c31">Độ lệch dương delta so với mức nền (chuẩn hóa chung cho cả Classic và S3)</text>
+
+  <!-- Hysteresis band shaded -->
+  <rect x="76" y="122" width="644" height="28" fill="#fde68a" fill-opacity="0.45"/>
+
+  <!-- Axes -->
+  <line x1="76" y1="202" x2="720" y2="202" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="76" y1="74" x2="76" y2="202" stroke="#64748b" stroke-width="1.4"/>
+  <text x="68" y="205" text-anchor="end" font-size="10" fill="#505e64">0</text>
+  <text x="68" y="182" text-anchor="end" font-size="10" fill="#505e64">Nhiễu</text>
+  <text x="68" y="154" text-anchor="end" font-size="10" font-weight="700" fill="#216956">Off</text>
+  <text x="68" y="126" text-anchor="end" font-size="10" font-weight="700" fill="#b85d19">On</text>
+  <text x="68" y="90" text-anchor="end" font-size="10" fill="#505e64">Cao</text>
+
+  <!-- Threshold lines -->
+  <line x1="76" y1="122" x2="720" y2="122" stroke="#b85d19" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="716" y="117" text-anchor="end" font-size="10" font-weight="700" fill="#8c4411">Ngưỡng VÀO (touchOn = mark + band)</text>
+
+  <line x1="76" y1="150" x2="720" y2="150" stroke="#216956" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="716" y="162" text-anchor="end" font-size="10" font-weight="700" fill="#216956">Ngưỡng RA (touchOff = mark − band)</text>
+
+  <!-- Slow baseline drift dashed reference -->
+  <path d="M 76,192 Q 260,189 460,182 T 720,174" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <text x="84" y="171" font-size="9.8" fill="#505e64">Mức nền trôi chậm (drift)</text>
+
+  <!-- Signal polyline (noise -> touch with ripple near edge -> release -> slow drift) -->
+  <polyline points="76,192 98,187 120,194 142,188 164,193 186,184 208,190 230,178 250,140 264,92 288,88 312,95 336,90 360,136 378,128 394,138 414,96 436,144 456,178 480,183 506,176 534,182 562,175 590,180 620,174 652,178 684,172 716,175" fill="none" stroke="#1d4ed8" stroke-width="2.3"/>
+
+  <!-- Callouts -->
+  <circle cx="256" cy="122" r="4.5" fill="#b85d19"/>
+  <text x="256" y="82" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b85d19">Vượt touchOn → BẬT</text>
+
+  <circle cx="378" cy="134" r="4" fill="#8c4411"/>
+  <rect x="318" y="102" width="124" height="16" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text x="380" y="114" text-anchor="middle" font-size="9.6" font-weight="700" fill="#8c4411">Dao động trong dải đệm</text>
+
+  <circle cx="441" cy="150" r="4.5" fill="#216956"/>
+  <text x="488" y="140" font-size="10.2" font-weight="700" fill="#216956">Tụt dưới touchOff → TẮT</text>
+
+  <!-- Bottom chart: Output state -->
+  <rect x="44" y="230" width="694" height="90" rx="6" fill="#f9fbfb" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="56" y="249" font-size="11.5" font-weight="700" fill="#202c31">Trạng thái nút chạm đầu ra (sạch, không bị nhấp nháy ở đoạn tay rung)</text>
+
+  <line x1="76" y1="304" x2="720" y2="304" stroke="#64748b" stroke-width="1.2"/>
+  <text x="68" y="306" text-anchor="end" font-size="10" fill="#505e64">OFF</text>
+  <text x="68" y="272" text-anchor="end" font-size="10" font-weight="700" fill="#216956">ON</text>
+
+  <!-- Clean digital step output -->
+  <polyline points="76,302 256,302 256,268 441,268 441,302 716,302" fill="none" stroke="#216956" stroke-width="2.8"/>
+
+  <!-- Vertical alignment guides -->
+  <line x1="256" y1="122" x2="256" y2="268" stroke="#b85d19" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="441" y1="150" x2="441" y2="268" stroke="#216956" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <text x="348" y="289" text-anchor="middle" font-size="10.2" font-weight="700" fill="#216956">Giữ nguyên ON (chống nhấp nháy)</text>
+  <text x="580" y="289" text-anchor="middle" font-size="10.2" fill="#505e64">Chỉ cập nhật baseline khi đang OFF</text>
+
+  <!-- Footer -->
+  <rect x="18" y="332" width="724" height="28" rx="6" fill="#f2f5f6"/>
+  <text x="380" y="350" text-anchor="middle" font-size="11" fill="#202c31">Cùng nguyên lý hai ngưỡng pastMark() ở Chương 07.8 — kết hợp bám trôi nền chậm để không phải chỉnh ngưỡng lại mỗi ngày.</text>
+</svg>

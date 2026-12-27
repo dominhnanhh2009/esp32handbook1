@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" font-family="Arial, sans-serif">
+  <title>Bản đồ hỗ trợ cảm biến Touch trên bốn board mục tiêu</title>
+  <rect width="760" height="390" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Bản đồ chân Touch trên bốn board mục tiêu (đối chiếu Chương 02)</text>
+
+  <!-- Card 1: ESP32 Classic -->
+  <rect x="18" y="44" width="354" height="148" rx="9" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.8"/>
+  <rect x="30" y="54" width="136" height="22" rx="11" fill="#b85d19"/>
+  <text x="98" y="69" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">TOUCH v1 · SỐ GIẢM</text>
+  <text x="358" y="69" text-anchor="end" font-size="10.2" font-weight="700" fill="#8c4411">TOUCH_SENSOR_VERSION = 1</text>
+
+  <text x="32" y="96" font-size="14" font-weight="700" fill="#202c31">ESP32 Classic (D0WD-V3 · 30P)</text>
+  <text x="32" y="114" font-size="11" fill="#202c31">9 chân ra header: 2, 4, 12, 13, 14, 15, 27, 32, 33</text>
+  <text x="32" y="131" font-size="10.5" fill="#b83b32">Tránh strapping: GPIO2, 12, 15 (GPIO0/T1 nối BOOT)</text>
+  <rect x="32" y="142" width="326" height="38" rx="6" fill="#ffffff" stroke="#b85d19" stroke-width="1.2"/>
+  <text x="44" y="158" font-size="11" font-weight="700" fill="#8c4411">Chân mặc định của chương: GPIO32 (T9)</text>
+  <text x="44" y="173" font-size="10" fill="#505e64">An toàn: không strapping, không trùng LED23 hay UART/SPI/I²C</text>
+
+  <!-- Card 2: ESP32-S3 DevKit N16R8 -->
+  <rect x="388" y="44" width="354" height="148" rx="9" fill="#e5efeb" stroke="#216956" stroke-width="1.8"/>
+  <rect x="400" y="54" width="136" height="22" rx="11" fill="#216956"/>
+  <text x="468" y="69" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">TOUCH v2 · SỐ TĂNG</text>
+  <text x="728" y="69" text-anchor="end" font-size="10.2" font-weight="700" fill="#216956">TOUCH_SENSOR_VERSION = 2</text>
+
+  <text x="402" y="96" font-size="14" font-weight="700" fill="#202c31">ESP32-S3 DevKit N16R8</text>
+  <text x="402" y="114" font-size="11" fill="#202c31">14 chân ra header: GPIO1 – GPIO14 (T1 – T14)</text>
+  <text x="402" y="131" font-size="10.5" fill="#b83b32">Lưu ý: GPIO3 là strapping; GPIO8–13 trùng I²C/SPI mặc định</text>
+  <rect x="402" y="142" width="326" height="38" rx="6" fill="#ffffff" stroke="#216956" stroke-width="1.2"/>
+  <text x="414" y="158" font-size="11" font-weight="700" fill="#216956">Chân mặc định của chương: GPIO6 (T6)</text>
+  <text x="414" y="173" font-size="10" fill="#505e64">Không strapping, không trùng LED4 / BTN5 / USB / PSRAM</text>
+
+  <!-- Card 3: ESP32-S3 SuperMini N4R2 -->
+  <rect x="18" y="204" width="354" height="134" rx="9" fill="#e5efeb" stroke="#216956" stroke-width="1.8"/>
+  <rect x="30" y="214" width="136" height="22" rx="11" fill="#216956"/>
+  <text x="98" y="229" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">TOUCH v2 · SỐ TĂNG</text>
+  <text x="358" y="229" text-anchor="end" font-size="10.2" font-weight="700" fill="#216956">TOUCH_SENSOR_VERSION = 2</text>
+
+  <text x="32" y="256" font-size="14" font-weight="700" fill="#202c31">ESP32-S3 SuperMini N4R2</text>
+  <text x="32" y="274" font-size="11" fill="#202c31">Header mặt trước: GPIO1 – GPIO13 (T1 – T13)</text>
+  <text x="32" y="290" font-size="10.5" fill="#505e64">GPIO14 (T14) nằm ở solder pad mặt sau PCB</text>
+  <rect x="32" y="300" width="326" height="28" rx="6" fill="#ffffff" stroke="#216956" stroke-width="1.2"/>
+  <text x="44" y="318" font-size="11" font-weight="700" fill="#216956">Chân mặc định: GPIO6 (T6) — đồng nhất với S3 DevKit</text>
+
+  <!-- Card 4: ESP32-C3 SuperMini -->
+  <rect x="388" y="204" width="354" height="134" rx="9" fill="#fbeaea" stroke="#b83b32" stroke-width="1.8"/>
+  <rect x="400" y="214" width="150" height="22" rx="11" fill="#b83b32"/>
+  <text x="475" y="229" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">KHÔNG CÓ TOUCH NỘI</text>
+  <text x="728" y="229" text-anchor="end" font-size="10.8" font-weight="700" fill="#b83b32">Không có touchRead()</text>
+
+  <text x="402" y="256" font-size="14" font-weight="700" fill="#202c31">ESP32-C3 SuperMini</text>
+  <text x="402" y="274" font-size="11" fill="#202c31">SoC ESP32-C3 không tích hợp khối cảm biến điện dung.</text>
+  <rect x="402" y="286" width="326" height="42" rx="6" fill="#ffffff" stroke="#d8a29e" stroke-width="1.2"/>
+  <text x="414" y="303" font-size="10.8" font-weight="700" fill="#b83b32">Phương án thay thế trên C3:</text>
+  <text x="414" y="319" font-size="9.8" fill="#202c31">Nút cơ GPIO (Ch. 06) hoặc module chạm rời (TTP223 → GPIO)</text>
+
+  <!-- Footer -->
+  <rect x="18" y="350" width="724" height="30" rx="6" fill="#f2f5f6"/>
+  <text x="380" y="369" text-anchor="middle" font-size="11.5" font-weight="700" fill="#202c31">Viết code đa board: luôn kiểm tra  #if SOC_TOUCH_SENSOR_SUPPORTED  và tách nhánh theo  SOC_TOUCH_SENSOR_VERSION</text>
+</svg>

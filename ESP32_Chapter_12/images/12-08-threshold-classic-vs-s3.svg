@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350" font-family="Arial, sans-serif">
+  <title>Khác biệt ngữ nghĩa tham số threshold giữa ESP32 Classic và ESP32-S3</title>
+  <rect width="760" height="350" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Cạm bẫy lớn nhất của touchAttachInterruptArg(pin, fn, arg, threshold)</text>
+
+  <!-- Top bar: threshold == 0 (safe unified path) -->
+  <rect x="18" y="44" width="724" height="66" rx="9" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="30" y="54" width="192" height="22" rx="11" fill="#1d4ed8"/>
+  <text x="126" y="69" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">TRƯỜNG HỢP 1: threshold = 0</text>
+  <text x="232" y="69" font-size="11.5" font-weight="700" fill="#1e3a8a">Driver tự tính theo tỷ lệ từ touchSetDefaultThreshold(pct)</text>
+  <text x="32" y="96" font-size="11" fill="#202c31">Mặc định 1,5% (có thể nâng lên 10–20% để đỡ nhạy giả). Classic tự đặt abs = bm × (1 − tỷ lệ); S3 tự đặt delta = bm × tỷ lệ.</text>
+
+  <!-- Left card: Classic threshold > 0 -->
+  <rect x="18" y="124" width="354" height="178" rx="9" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.8"/>
+  <rect x="30" y="136" width="186" height="22" rx="11" fill="#b85d19"/>
+  <text x="123" y="151" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">CLASSIC (v1) · threshold &gt; 0</text>
+  <text x="32" y="178" font-size="13.5" font-weight="700" fill="#8c4411">Là NGƯỠNG TUYỆT ĐỐI (abs_active_thresh)</text>
+
+  <!-- Number line Classic -->
+  <line x1="40" y1="224" x2="346" y2="224" stroke="#64748b" stroke-width="2"/>
+  <rect x="40" y="214" width="160" height="20" fill="#fbeaea" stroke="#b83b32" stroke-width="1"/>
+  <text x="120" y="228" text-anchor="middle" font-size="10" font-weight="700" fill="#b83b32">KÍCH HOẠT CHẠM</text>
+  <line x1="200" y1="200" x2="200" y2="246" stroke="#b85d19" stroke-width="2.4"/>
+  <text x="200" y="196" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8c4411">threshold = 700</text>
+  <circle cx="294" cy="224" r="5" fill="#216956"/>
+  <text x="294" y="246" text-anchor="middle" font-size="10" font-weight="700" fill="#216956">Nền = 1000</text>
+  <text x="40" y="246" font-size="10" fill="#505e64">0</text>
+
+  <text x="32" y="272" font-size="10.8" fill="#202c31">• Ngắt bắn khi số đọc <tspan font-weight="700" fill="#b83b32">tụt dưới 700</tspan>.</text>
+  <text x="32" y="289" font-size="10.5" fill="#505e64">• Ví dụ: nền 1000, chạm còn 500 → chọn threshold = 700.</text>
+
+  <!-- Right card: S3 threshold > 0 -->
+  <rect x="388" y="124" width="354" height="178" rx="9" fill="#e5efeb" stroke="#216956" stroke-width="1.8"/>
+  <rect x="400" y="136" width="186" height="22" rx="11" fill="#216956"/>
+  <text x="493" y="151" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">ESP32-S3 (v2) · threshold &gt; 0</text>
+  <text x="402" y="178" font-size="13.5" font-weight="700" fill="#216956">Là ĐỘ TĂNG TƯƠNG ĐỐI (active_thresh)</text>
+
+  <!-- Number line S3 -->
+  <line x1="410" y1="224" x2="716" y2="224" stroke="#64748b" stroke-width="2"/>
+  <circle cx="468" cy="224" r="5" fill="#216956"/>
+  <text x="468" y="246" text-anchor="middle" font-size="10" font-weight="700" fill="#216956">Nền = 30 000</text>
+
+  <!-- Bracket for delta -->
+  <line x1="468" y1="208" x2="574" y2="208" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="521" y="202" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">+threshold (5 000)</text>
+
+  <rect x="574" y="214" width="142" height="20" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="645" y="228" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">KÍCH HOẠT CHẠM</text>
+  <line x1="574" y1="200" x2="574" y2="246" stroke="#1d4ed8" stroke-width="2.4"/>
+  <text x="574" y="256" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e3a8a">35 000</text>
+
+  <text x="402" y="274" font-size="10.8" fill="#202c31">• Ngắt bắn khi số đọc <tspan font-weight="700" fill="#1d4ed8">tăng thêm ≥ 5 000</tspan> trên nền.</text>
+  <text x="402" y="291" font-size="10.5" fill="#b83b32">• Bẫy: truyền nhầm 35 000 → phải tăng tới 65 000 mới bắn!</text>
+
+  <!-- Footer -->
+  <rect x="18" y="312" width="724" height="28" rx="6" fill="#f2f5f6"/>
+  <text x="380" y="330" text-anchor="middle" font-size="11" font-weight="700" fill="#202c31">Khuyến nghị cho code đa board: gọi touchSetDefaultThreshold(15.0f) trước rồi truyền threshold = 0.</text>
+</svg>

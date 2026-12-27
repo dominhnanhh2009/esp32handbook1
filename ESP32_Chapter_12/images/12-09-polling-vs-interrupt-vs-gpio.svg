@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="Arial, sans-serif">
+  <title>Cây quyết định chọn nút cơ GPIO, Touch Polling hay Touch Interrupt</title>
+  <rect width="760" height="360" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Chọn phương án nào: Nút cơ GPIO, Touch Polling hay Touch Interrupt?</text>
+
+  <!-- Root question -->
+  <rect x="200" y="42" width="360" height="44" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="380" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Board có Touch nội (Classic / S3) và môi trường</text>
+  <text x="380" y="77" text-anchor="middle" font-size="11" fill="#1e3a8a">không đọng nước / không đeo găng cách điện dày?</text>
+
+  <!-- Left branch: NO -->
+  <line x1="255" y1="86" x2="140" y2="144" stroke="#b83b32" stroke-width="2"/>
+  <polygon points="135,147 146,146 141,137" fill="#b83b32"/>
+  <rect x="160" y="100" width="54" height="20" rx="4" fill="#fbeaea" stroke="#b83b32" stroke-width="1"/>
+  <text x="187" y="114" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b83b32">KHÔNG</text>
+
+  <rect x="18" y="150" width="226" height="190" rx="8" fill="#fbeaea" stroke="#b83b32" stroke-width="1.6"/>
+  <text x="131" y="174" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b83b32">Nút cơ GPIO (Chương 06)</text>
+  <text x="131" y="191" text-anchor="middle" font-size="10.5" font-weight="700" fill="#202c31">hoặc IC chạm rời (TTP223)</text>
+  <text x="30" y="218" font-size="10.3" fill="#202c31">• Bắt buộc cho ESP32-C3</text>
+  <text x="30" y="238" font-size="10.3" fill="#202c31">• Cần cảm giác bấm rõ (tactile)</text>
+  <text x="30" y="258" font-size="10.3" fill="#202c31">• Môi trường ẩm, đọng nước</text>
+  <text x="30" y="274" font-size="10.3" fill="#202c31">  hoặc đeo găng tay dày</text>
+  <text x="30" y="294" font-size="10.3" fill="#202c31">• Cần độ chắc chắn tuyệt đối</text>
+  <text x="30" y="318" font-size="10" fill="#505e64">Đọc qua digitalRead / ngắt Ch. 11</text>
+
+  <!-- Right branch: YES -->
+  <line x1="490" y1="86" x2="530" y2="124" stroke="#216956" stroke-width="2"/>
+  <polygon points="535,128 532,117 524,124" fill="#216956"/>
+  <rect x="520" y="94" width="38" height="20" rx="4" fill="#e5efeb" stroke="#216956" stroke-width="1"/>
+  <text x="539" y="108" text-anchor="middle" font-size="10.2" font-weight="700" fill="#216956">CÓ</text>
+
+  <!-- Second question -->
+  <rect x="282" y="130" width="460" height="44" rx="8" fill="#faf0de" stroke="#b85d19" stroke-width="1.6"/>
+  <text x="512" y="149" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8c4411">loop() có thường bị chặn lâu (hoặc cần wake-up trên S3) không?</text>
+  <text x="512" y="165" text-anchor="middle" font-size="10.5" fill="#8c4411">Hay ưu tiên chống trôi nền (drift) &amp; ổn định lâu dài?</text>
+
+  <!-- Sub-left arrow + pill: Polling -->
+  <line x1="418" y1="174" x2="376" y2="220" stroke="#216956" stroke-width="2"/>
+  <polygon points="372,224 382,220 375,213" fill="#216956"/>
+  <rect x="266" y="186" width="218" height="22" rx="4" fill="#e5efeb" stroke="#216956" stroke-width="1"/>
+  <text x="375" y="201" text-anchor="middle" font-size="9.8" font-weight="700" fill="#216956">Ưu tiên ổn định / Classic / loop() mượt</text>
+
+  <rect x="262" y="226" width="232" height="114" rx="8" fill="#e5efeb" stroke="#216956" stroke-width="1.6"/>
+  <text x="378" y="246" text-anchor="middle" font-size="12" font-weight="700" fill="#216956">Touch Polling (Mặc định · Ví dụ 1)</text>
+  <text x="274" y="266" font-size="10.2" fill="#202c31">• Gọi touchRead() mỗi 20 ms</text>
+  <text x="274" y="282" font-size="10.2" fill="#202c31">• Tự bám trôi nền (chống drift tốt nhất)</text>
+  <text x="274" y="298" font-size="10.2" fill="#202c31">• Tự chỉnh hysteresis (Ch. 07.8)</text>
+  <text x="274" y="314" font-size="10.2" fill="#202c31">• Khuyên dùng trên ESP32 Classic</text>
+  <text x="274" y="330" font-size="10" fill="#505e64">• Chép nhanh bằng struct TouchButton</text>
+
+  <!-- Sub-right arrow + pill: Interrupt -->
+  <line x1="604" y1="174" x2="634" y2="220" stroke="#1d4ed8" stroke-width="2"/>
+  <polygon points="637,224 636,213 628,218" fill="#1d4ed8"/>
+  <rect x="506" y="186" width="234" height="22" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="623" y="201" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1d4ed8">loop() bận / ưu tiên S3 / wake-up (Ch. 36)</text>
+
+  <rect x="510" y="226" width="232" height="114" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="626" y="246" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Touch Interrupt (Ví dụ 2)</text>
+  <text x="522" y="266" font-size="10.2" fill="#202c31">• touchAttachInterruptArg(..., 0)</text>
+  <text x="522" y="282" font-size="10.2" fill="#202c31">• + touchSetDefaultThreshold(15.0f)</text>
+  <text x="522" y="298" font-size="10.2" fill="#202c31">• Bắt biến động khi loop() đang bận</text>
+  <text x="522" y="314" font-size="10.2" fill="#202c31">• S3 tự bám benchmark tốt hơn Classic</text>
+  <text x="522" y="330" font-size="10" fill="#b83b32">• Classic có rủi ro drift ngưỡng cứng</text>
+</svg>

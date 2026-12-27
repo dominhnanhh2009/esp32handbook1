@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="Arial, sans-serif">
+  <title>So sánh nguyên lý đếm và chiều thay đổi số đo trên ESP32 Classic và ESP32-S3</title>
+  <rect width="760" height="360" fill="#ffffff"/>
+
+  <text x="380" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Cùng một cú chạm, tại sao ESP32 Classic GIẢM số còn ESP32-S3 TĂNG số?</text>
+
+  <!-- Top panel: ESP32 Classic (Touch v1) -->
+  <rect x="18" y="44" width="724" height="136" rx="9" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.8"/>
+  <rect x="30" y="54" width="236" height="22" rx="11" fill="#b85d19"/>
+  <text x="148" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">ESP32 Classic (Touch v1 · Đếm chu kỳ)</text>
+  <text x="726" y="69" text-anchor="end" font-size="11.5" font-weight="700" fill="#8c4411">Cửa sổ thời gian CỐ ĐỊNH (mặc định 5 ms)</text>
+
+  <!-- Untouched wave v1 -->
+  <text x="34" y="106" font-size="11.5" font-weight="700" fill="#202c31">Chưa chạm</text>
+  <text x="34" y="120" font-size="10" fill="#505e64">(nạp/xả nhanh)</text>
+  <rect x="128" y="88" width="380" height="34" rx="4" fill="#ffffff" stroke="#d9b99b" stroke-width="1"/>
+  <polyline points="134,116 146,94 158,116 170,94 182,116 194,94 206,116 218,94 230,116 242,94 254,116 266,94 278,116 290,94 302,116 314,94 326,116 338,94 350,116 362,94 374,116 386,94 398,116 410,94 422,116 434,94 446,116 458,94 470,116 482,94 494,116 502,98" fill="none" stroke="#216956" stroke-width="2"/>
+  <text x="524" y="109" font-size="12" font-weight="700" fill="#216956">Đếm được NHIỀU chu kỳ</text>
+  <text x="524" y="123" font-size="10.5" fill="#505e64">(ví dụ: ~700 – 1 500)</text>
+
+  <!-- Touched wave v1 -->
+  <text x="34" y="148" font-size="11.5" font-weight="700" fill="#b85d19">Đang chạm</text>
+  <text x="34" y="162" font-size="10" fill="#505e64">(nạp/xả chậm)</text>
+  <rect x="128" y="132" width="380" height="34" rx="4" fill="#ffffff" stroke="#b85d19" stroke-width="1.2"/>
+  <polyline points="134,160 164,138 194,160 224,138 254,160 284,138 314,160 344,138 374,160 404,138 434,160 464,138 494,160 502,154" fill="none" stroke="#b85d19" stroke-width="2.2"/>
+  <text x="524" y="152" font-size="12" font-weight="700" fill="#b83b32">Đếm được ÍT chu kỳ → SỐ GIẢM</text>
+  <text x="524" y="166" font-size="10.5" fill="#505e64">(delta dương = baseline − raw)</text>
+
+  <!-- Bottom panel: ESP32-S3 (Touch v2) -->
+  <rect x="18" y="192" width="724" height="136" rx="9" fill="#f2f8f5" stroke="#216956" stroke-width="1.8"/>
+  <rect x="30" y="202" width="248" height="22" rx="11" fill="#216956"/>
+  <text x="154" y="217" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">ESP32-S3 (Touch v2 · Đếm nhịp clock)</text>
+  <text x="726" y="217" text-anchor="end" font-size="11.5" font-weight="700" fill="#216956">Số lần nạp–xả CỐ ĐỊNH (mặc định 500 lần)</text>
+
+  <!-- Untouched wave v2 -->
+  <text x="34" y="254" font-size="11.5" font-weight="700" fill="#202c31">Chưa chạm</text>
+  <text x="34" y="268" font-size="10" fill="#505e64">(xong nhanh)</text>
+  <rect x="128" y="236" width="210" height="34" rx="4" fill="#ffffff" stroke="#216956" stroke-width="1.2"/>
+  <polyline points="134,264 152,242 170,264 188,242 206,264 224,242 242,264 260,242 278,264 296,242 314,264 332,242" fill="none" stroke="#216956" stroke-width="2"/>
+  <line x1="338" y1="236" x2="338" y2="270" stroke="#216956" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="524" y="257" font-size="12" font-weight="700" fill="#216956">Tốn ÍT nhịp clock</text>
+  <text x="524" y="271" font-size="10.5" fill="#505e64">(ví dụ: ~20 000 – 45 000)</text>
+
+  <!-- Touched wave v2 -->
+  <text x="34" y="296" font-size="11.5" font-weight="700" fill="#216956">Đang chạm</text>
+  <text x="34" y="310" font-size="10" fill="#505e64">(xong chậm)</text>
+  <rect x="128" y="280" width="380" height="34" rx="4" fill="#ffffff" stroke="#216956" stroke-width="1.5"/>
+  <polyline points="134,308 166,286 198,308 230,286 262,308 294,286 326,308 358,286 390,308 422,286 454,308 486,286 502,298" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+  <text x="524" y="300" font-size="12" font-weight="700" fill="#1d4ed8">Tốn NHIỀU nhịp clock → SỐ TĂNG</text>
+  <text x="524" y="314" font-size="10.5" fill="#505e64">(delta dương = raw − baseline)</text>
+
+  <!-- Footer -->
+  <text x="380" y="348" text-anchor="middle" font-size="11" fill="#505e64">Số liệu minh họa quy mô điển hình của driver NG trên arduino-esp32 3.3.12; giá trị thực tế phụ thuộc điện cực và bo mạch.</text>
+</svg>
