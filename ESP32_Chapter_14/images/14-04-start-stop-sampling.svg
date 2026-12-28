@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" font-family="Arial, sans-serif">
+  <title>Dạng sóng vật lý I2C: START, quy tắc lấy mẫu dữ liệu, ACK/NACK ở bit thứ 9 và STOP</title>
+  <rect width="760" height="390" fill="#ffffff"/>
+
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Dạng sóng một byte I²C: START, lấy mẫu theo nhịp SCL, ACK/NACK và STOP</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">Quy tắc lõi: SDA chỉ được đổi mức khi SCL = LOW · Khi SCL = HIGH, SDA phải đứng yên (trừ START và STOP)</text>
+
+  <!-- Highlight bands -->
+  <rect x="66" y="64" width="52" height="218" fill="#fef3c7" rx="4"/>
+  <text x="92" y="79" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400e">START</text>
+
+  <rect x="122" y="64" width="388" height="218" fill="#f8fafc" rx="4"/>
+  <text x="316" y="79" text-anchor="middle" font-size="10.2" font-weight="700" fill="#202c31">7 bit địa chỉ (MSB → LSB) + 1 bit R/W = 8 xung SCL</text>
+
+  <rect x="514" y="64" width="114" height="218" fill="#e5efeb" rx="4"/>
+  <text x="571" y="79" text-anchor="middle" font-size="10.2" font-weight="700" fill="#216956">Bit 9: ACK / NACK</text>
+
+  <rect x="632" y="64" width="104" height="218" fill="#fee2e2" rx="4"/>
+  <text x="684" y="79" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b83b32">STOP</text>
+
+  <!-- Row Labels -->
+  <text x="54" y="128" text-anchor="end" font-size="12" font-weight="700" fill="#1d4ed8">SCL</text>
+  <text x="54" y="141" text-anchor="end" font-size="9" fill="#505e64">3,3 V / 0 V</text>
+
+  <text x="54" y="218" text-anchor="end" font-size="12" font-weight="700" fill="#216956">SDA</text>
+  <text x="54" y="231" text-anchor="end" font-size="9" fill="#505e64">3,3 V / 0 V</text>
+
+  <!-- Guide lines -->
+  <line x1="62" y1="104" x2="736" y2="104" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="62" y1="154" x2="736" y2="154" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="62" y1="194" x2="736" y2="194" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="62" y1="244" x2="736" y2="244" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- SCL Waveform: Idle HIGH -> START (still HIGH) -> 8 pulses (each 48px: 24 LOW, 24 HIGH) -> 9th pulse -> STOP (HIGH) -->
+  <!-- Bit slots start at x=126; widths 48 each: 126..174, 174..222, 222..270, 270..318, 318..366, 366..414, 414..462, 462..510 -->
+  <!-- Bit 9 slot: 510..624 (wider to show clearly: LOW 510..548, HIGH 548..598, LOW 598..640) -->
+  <path d="M 64 104 L 112 104 L 116 154
+           L 138 154 L 140 104 L 164 104 L 166 154
+           L 186 154 L 188 104 L 212 104 L 214 154
+           L 234 154 L 236 104 L 260 104 L 262 154
+           L 282 154 L 284 104 L 308 104 L 310 154
+           L 330 154 L 332 104 L 356 104 L 358 154
+           L 378 154 L 380 104 L 404 104 L 406 154
+           L 426 154 L 428 104 L 452 104 L 454 154
+           L 474 154 L 476 104 L 500 104 L 502 154
+           L 548 154 L 550 104 L 596 104 L 598 154
+           L 648 154 L 650 104 L 734 104"
+        fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+
+  <!-- Pulse numbers on SCL -->
+  <g font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">
+    <text x="152" y="99">1</text>
+    <text x="200" y="99">2</text>
+    <text x="248" y="99">3</text>
+    <text x="296" y="99">4</text>
+    <text x="344" y="99">5</text>
+    <text x="392" y="99">6</text>
+    <text x="440" y="99">7</text>
+    <text x="488" y="99">8</text>
+    <text x="573" y="99">9</text>
+  </g>
+
+  <!-- SDA Waveform: Example 7-bit address 0x3C = 0111100 + W(0) => 0 1 1 1 1 0 0 0 -->
+  <!-- Idle HIGH -> drops at x=92 while SCL=HIGH (START) -->
+  <!-- Bit1(0): LOW, Bit2(1): HIGH, Bit3(1): HIGH, Bit4(1): HIGH, Bit5(1): HIGH, Bit6(0): LOW, Bit7(0): LOW, Bit8 W(0): LOW -->
+  <!-- Bit9 ACK: LOW (solid green); NACK shown as dashed red HIGH -->
+  <!-- STOP: SDA LOW at 648..684 then rises to HIGH at x=684 while SCL=HIGH -->
+  <path d="M 64 194 L 90 194 L 94 244
+           L 174 244 L 178 194
+           L 366 194 L 370 244
+           L 682 244 L 686 194 L 734 194"
+        fill="none" stroke="#216956" stroke-width="2.6"/>
+
+  <!-- NACK dashed option on Bit 9 -->
+  <path d="M 526 244 L 532 194 L 614 194 L 620 244" fill="none" stroke="#b83b32" stroke-width="2" stroke-dasharray="5 3"/>
+
+  <!-- START & STOP vertical arrows -->
+  <circle cx="92" cy="219" r="4" fill="#b45309"/>
+  <text x="92" y="266" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">SDA ↓</text>
+  <text x="92" y="277" text-anchor="middle" font-size="8.6" fill="#92400e">khi SCL=H</text>
+
+  <circle cx="684" cy="219" r="4" fill="#b83b32"/>
+  <text x="684" y="266" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b83b32">SDA ↑</text>
+  <text x="684" y="277" text-anchor="middle" font-size="8.6" fill="#b83b32">khi SCL=H</text>
+
+  <!-- Bit value annotations -->
+  <g font-size="10.2" font-weight="700" text-anchor="middle">
+    <text x="152" y="262" fill="#202c31">A6=0</text>
+    <text x="200" y="262" fill="#202c31">A5=1</text>
+    <text x="248" y="262" fill="#202c31">A4=1</text>
+    <text x="296" y="262" fill="#202c31">A3=1</text>
+    <text x="344" y="262" fill="#202c31">A2=1</text>
+    <text x="392" y="262" fill="#202c31">A1=0</text>
+    <text x="440" y="262" fill="#202c31">A0=0</text>
+    <text x="488" y="262" fill="#b85d19">W=0</text>
+  </g>
+  <text x="316" y="276" text-anchor="middle" font-size="9.5" fill="#505e64">Ví dụ gọi ghế 0x3C (0111100₂) + bit Ghi (0) → byte trên bus là 0x78</text>
+
+  <!-- ACK / NACK labels in Bit 9 -->
+  <text x="573" y="186" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b83b32">NACK (thả HIGH)</text>
+  <text x="573" y="262" text-anchor="middle" font-size="9.8" font-weight="700" fill="#216956">ACK (kéo LOW)</text>
+  <text x="573" y="276" text-anchor="middle" font-size="8.8" fill="#216956">Bên nhận điều khiển SDA</text>
+
+  <!-- Sampling vertical ticks on Bit 2 and Bit 6 -->
+  <line x1="200" y1="104" x2="200" y2="194" stroke="#64748b" stroke-width="1" stroke-dasharray="2 2"/>
+  <circle cx="200" cy="194" r="3.5" fill="#216956"/>
+  <line x1="392" y1="104" x2="392" y2="244" stroke="#64748b" stroke-width="1" stroke-dasharray="2 2"/>
+  <circle cx="392" cy="244" r="3.5" fill="#216956"/>
+
+  <!-- Explanation cards at bottom -->
+  <rect x="18" y="294" width="354" height="52" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="30" y="313" font-size="10.5" font-weight="700" fill="#1d4ed8">Đổi bit lúc nào? → Khi SCL = LOW</text>
+  <text x="30" y="330" font-size="9.6" fill="#202c31">Lúc SCL lên HIGH, đường SDA đứng yên để bên nhận đọc mẫu sạch.</text>
+
+  <rect x="388" y="294" width="354" height="52" rx="7" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.2"/>
+  <text x="400" y="313" font-size="10.5" font-weight="700" fill="#8c4411">Vì sao START / STOP không bao giờ bị nhầm với bit?</text>
+  <text x="400" y="330" font-size="9.6" fill="#202c31">Vì chỉ duy nhất START (↓) và STOP (↑) được phép đổi SDA khi SCL = HIGH.</text>
+
+  <!-- Footer -->
+  <rect x="18" y="356" width="724" height="24" rx="5" fill="#f2f5f6"/>
+  <text x="380" y="372" text-anchor="middle" font-size="10.2" font-weight="700" fill="#202c31">Lưu ý: ACK chỉ chứng tỏ bên nhận đã nhận dạng địa chỉ / byte ở tầng bus — không đảm bảo dữ liệu ứng dụng có nghĩa đúng</text>
+</svg>

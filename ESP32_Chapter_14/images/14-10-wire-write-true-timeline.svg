@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="445" viewBox="0 0 760 445" font-family="Arial, sans-serif">
+  <title>Biểu đồ thời gian đồng trục cho luồng Master Ghi 1 chiều endTransmission(true) và phản ứng thụ động của Slave</title>
+  <rect width="760" height="445" fill="#ffffff"/>
+
+  <text x="380" y="23" text-anchor="middle" font-size="15.2" font-weight="700" fill="#202c31">Master Luồng 1 — Ghi một chiều với endTransmission(true) (One-shot Write)</text>
+  <text x="380" y="40" text-anchor="middle" font-size="10.8" fill="#505e64">Đồng bộ 3 hàng theo trục thời gian t: CPU Master ↔ Dây bus SCL/SDA (ai kéo SDA) ↔ Phản ứng thụ động bên Slave</text>
+
+  <!-- Legend -->
+  <rect x="108" y="49" width="12" height="12" rx="2" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.4"/>
+  <text x="125" y="59" font-size="9.4" font-weight="700" fill="#8c4411">Master kéo SDA</text>
+  <rect x="228" y="49" width="12" height="12" rx="2" fill="#e5efeb" stroke="#216956" stroke-width="1.4"/>
+  <text x="245" y="59" font-size="9.4" font-weight="700" fill="#216956">Slave kéo SDA (ACK / dữ liệu)</text>
+  <rect x="412" y="49" width="12" height="12" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+  <text x="429" y="59" font-size="9.4" font-weight="700" fill="#92400e">START (S)</text>
+  <rect x="504" y="49" width="12" height="12" rx="2" fill="#fee2e2" stroke="#b83b32" stroke-width="1.4"/>
+  <text x="521" y="59" font-size="9.4" font-weight="700" fill="#b83b32">STOP (P) → mốc kích onReceive()</text>
+
+  <!-- ROW 1: MASTER CPU + RAM -->
+  <rect x="18" y="69" width="724" height="96" rx="8" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.5"/>
+  <rect x="28" y="76" width="212" height="18" rx="9" fill="#b85d19"/>
+  <text x="134" y="89" text-anchor="middle" font-size="9.4" font-weight="700" fill="#ffffff">1. CONTROLLER (MASTER) · CPU + RAM</text>
+
+  <rect x="28" y="101" width="124" height="54" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+  <text x="90" y="116" text-anchor="middle" font-size="9.2" font-weight="700" fill="#202c31">beginTransmission</text>
+  <text x="90" y="129" text-anchor="middle" font-size="8.8" font-family="Consolas, monospace" fill="#1d4ed8">(0x60)</text>
+  <text x="90" y="144" text-anchor="middle" font-size="8.3" fill="#505e64">Lưu addr · giữ lock</text>
+
+  <rect x="158" y="101" width="122" height="54" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+  <text x="219" y="116" text-anchor="middle" font-size="9.2" font-weight="700" fill="#202c31">write(b0); write(b1)</text>
+  <text x="219" y="130" text-anchor="middle" font-size="8.4" fill="#505e64">Chép vào txBuffer</text>
+  <text x="219" y="144" text-anchor="middle" font-size="8.3" fill="#505e64">(RAM 128 B · nhanh)</text>
+
+  <rect x="286" y="101" width="322" height="54" rx="5" fill="#fffbeb" stroke="#b85d19" stroke-width="2"/>
+  <text x="447" y="117" text-anchor="middle" font-size="9.8" font-weight="700" fill="#8c4411">endTransmission(true)  —  BLOCK (tối đa 50 ms)</text>
+  <text x="447" y="132" text-anchor="middle" font-size="8.7" fill="#202c31">Đẩy toàn bộ txBuffer ra bus · chờ xong STOP rồi nhả lock</text>
+  <text x="447" y="146" text-anchor="middle" font-size="8.6" font-weight="700" fill="#216956">Trả mã: 0 = OK · 2 = NACK · 5 = Timeout · 4 = Khác</text>
+
+  <rect x="614" y="101" width="118" height="54" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="673" y="121" text-anchor="middle" font-size="9.2" font-weight="700" fill="#475569">Chạy code tiếp</text>
+  <text x="673" y="137" text-anchor="middle" font-size="8.4" fill="#64748b">Không cần đọc ngay</text>
+
+  <!-- Vertical alignment guide lines -->
+  <line x1="286" y1="155" x2="286" y2="255" stroke="#b85d19" stroke-width="1.3" stroke-dasharray="3 3"/>
+  <line x1="590" y1="155" x2="590" y2="338" stroke="#b83b32" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+  <!-- ROW 2: PHYSICAL BUS (SINGLE HORIZONTAL STRIP) -->
+  <rect x="18" y="175" width="724" height="84" rx="8" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="28" y="182" width="248" height="18" rx="9" fill="#1d4ed8"/>
+  <text x="152" y="195" text-anchor="middle" font-size="9.4" font-weight="700" fill="#ffffff">2. DÂY BUS SCL / SDA (1 DẢI NGANG DUY NHẤT)</text>
+
+  <!-- Bus Idle Left -->
+  <rect x="28" y="207" width="252" height="42" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="154" y="225" text-anchor="middle" font-size="9.8" font-weight="700" fill="#475569">BUS VẪN RẢNH (SCL = H, SDA = H)</text>
+  <text x="154" y="240" text-anchor="middle" font-size="8.5" fill="#64748b">beginTransmission() và write() chưa hề chạm vào dây!</text>
+
+  <!-- Bus Active Strip: S | 0x60+W | A | b0 | A | b1 | A | P -->
+  <g font-size="9.2" font-weight="700" text-anchor="middle">
+    <rect x="286" y="207" width="26" height="42" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+    <text x="299" y="232" fill="#92400e">S</text>
+
+    <rect x="315" y="207" width="66" height="42" rx="4" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.5"/>
+    <text x="348" y="226" fill="#8c4411">0x60+W</text>
+    <text x="348" y="240" font-size="8" font-weight="400" fill="#505e64">Master</text>
+
+    <rect x="384" y="207" width="26" height="42" rx="4" fill="#e5efeb" stroke="#216956" stroke-width="1.6"/>
+    <text x="397" y="226" fill="#216956">A</text>
+    <text x="397" y="240" font-size="7.5" fill="#216956">Slv</text>
+
+    <rect x="413" y="207" width="44" height="42" rx="4" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.5"/>
+    <text x="435" y="226" fill="#8c4411">b0</text>
+    <text x="435" y="240" font-size="8" font-weight="400" fill="#505e64">Master</text>
+
+    <rect x="460" y="207" width="26" height="42" rx="4" fill="#e5efeb" stroke="#216956" stroke-width="1.6"/>
+    <text x="473" y="226" fill="#216956">A</text>
+    <text x="473" y="240" font-size="7.5" fill="#216956">Slv</text>
+
+    <rect x="489" y="207" width="44" height="42" rx="4" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.5"/>
+    <text x="511" y="226" fill="#8c4411">b1</text>
+    <text x="511" y="240" font-size="8" font-weight="400" fill="#505e64">Master</text>
+
+    <rect x="536" y="207" width="26" height="42" rx="4" fill="#e5efeb" stroke="#216956" stroke-width="1.6"/>
+    <text x="549" y="226" fill="#216956">A</text>
+    <text x="549" y="240" font-size="7.5" fill="#216956">Slv</text>
+
+    <rect x="565" y="207" width="38" height="42" rx="4" fill="#fee2e2" stroke="#b83b32" stroke-width="1.8"/>
+    <text x="584" y="226" fill="#b83b32">P</text>
+    <text x="584" y="240" font-size="7.6" fill="#b83b32">STOP</text>
+  </g>
+
+  <!-- Bus Idle Right -->
+  <rect x="614" y="207" width="118" height="42" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="673" y="232" text-anchor="middle" font-size="9.4" font-weight="700" fill="#475569">BUS RẢNH LẠI</text>
+
+  <!-- ROW 3: PASSIVE SLAVE REACTION -->
+  <rect x="18" y="269" width="724" height="98" rx="8" fill="#e5efeb" stroke="#216956" stroke-width="1.5"/>
+  <rect x="28" y="276" width="286" height="18" rx="9" fill="#216956"/>
+  <text x="171" y="289" text-anchor="middle" font-size="9.4" font-weight="700" fill="#ffffff">3. TARGET (SLAVE) · PHẢN ỨNG THỤ ĐỘNG &amp; MỐC HÀM</text>
+
+  <rect x="28" y="301" width="252" height="54" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <text x="154" y="324" text-anchor="middle" font-size="9.4" fill="#64748b">Ngủ chờ sự kiện bus (i2c_slave_task)</text>
+  <text x="154" y="340" text-anchor="middle" font-size="8.4" fill="#64748b">loop() của Slave vẫn chạy công việc riêng</text>
+
+  <rect x="286" y="301" width="286" height="54" rx="5" fill="#ffffff" stroke="#216956" stroke-width="1.4"/>
+  <text x="429" y="318" text-anchor="middle" font-size="9.4" font-weight="700" fill="#216956">Phần cứng Slave tự nhận byte vào RX FIFO</text>
+  <text x="429" y="333" text-anchor="middle" font-size="8.6" fill="#202c31">Tự kéo SDA = LOW cho 3 ô [A] (ACK) phản hồi Master</text>
+  <text x="429" y="347" text-anchor="middle" font-size="8.4" fill="#505e64">(CPU chưa chạy onReceive cho tới khi gặp STOP!)</text>
+
+  <!-- Passive callback trigger right at STOP vertical line -->
+  <circle cx="590" cy="328" r="5" fill="#b83b32"/>
+  <rect x="598" y="301" width="134" height="54" rx="5" fill="#dcfce7" stroke="#216956" stroke-width="2"/>
+  <text x="665" y="317" text-anchor="middle" font-size="9.4" font-weight="700" fill="#216956">Tự gọi onReceive(2)</text>
+  <text x="665" y="331" text-anchor="middle" font-size="8.5" font-family="Consolas, monospace" fill="#202c31">available()/read()</text>
+  <text x="665" y="345" text-anchor="middle" font-size="8.2" fill="#92400e">(Classic: slaveWrite)</text>
+
+  <!-- Foreground dashed vertical trigger line from STOP to onReceive dot -->
+  <line x1="590" y1="249" x2="590" y2="323" stroke="#b83b32" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+  <!-- Context Usage Box -->
+  <rect x="18" y="376" width="724" height="58" rx="6" fill="#f2f5f6" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="30" y="394" font-size="10" font-weight="700" fill="#202c31">Khi nào dùng endTransmission(true)?</text>
+  <text x="30" y="410" font-size="9.2" fill="#202c31">• Giao tiếp 1 chiều (one-shot): Master chỉ gửi lệnh/dữ liệu xuống Slave mà chưa cần phản hồi ngay (vd. DAC MCP4725, chỉnh độ sáng, ghi chữ).</text>
+  <text x="30" y="425" font-size="9.2" fill="#202c31">• Hoặc bước 1 khi giao tiếp 2 ESP32: phát STOP để kích onReceive() trên ESP32 B chạy xong (và nạp sẵn phản hồi) trước khi Master gọi requestFrom() ở bước 2.</text>
+</svg>

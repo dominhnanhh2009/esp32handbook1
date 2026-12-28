@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="445" viewBox="0 0 760 445" font-family="Arial, sans-serif">
+  <title>Biểu đồ timeseries sự thụ động của Target (ESP32-S3 / ESP32-C3) trên cùng trục thời gian với bus và vòng loop()</title>
+  <rect width="760" height="445" fill="#ffffff"/>
+
+  <text x="380" y="23" text-anchor="middle" font-size="15.2" font-weight="700" fill="#202c31">Timeseries sự thụ động của Target (S3 / C3): khi nào callback tự chạy song song với loop()?</text>
+  <text x="380" y="40" text-anchor="middle" font-size="10.8" fill="#505e64">Cùng trục thời gian t: bạn KHÔNG bao giờ gọi onReceive() hay onRequest() trong loop() — sự kiện trên bus sẽ tự đánh thức chúng</text>
+
+  <!-- Time axis arrow -->
+  <line x1="126" y1="56" x2="656" y2="56" stroke="#64748b" stroke-width="1.3"/>
+  <polygon points="656,52 664,56 656,60" fill="#64748b"/>
+  <text x="740" y="59" text-anchor="end" font-size="9" font-weight="700" fill="#64748b">Thời gian t →</text>
+
+  <!-- ROW 1: EXTERNAL BUS EVENTS FROM MASTER -->
+  <rect x="18" y="64" width="724" height="84" rx="8" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.5"/>
+  <text x="114" y="102" text-anchor="end" font-size="10" font-weight="700" fill="#8c4411">1. Sự kiện bus</text>
+  <text x="114" y="116" text-anchor="end" font-size="8.6" fill="#505e64">(từ Master)</text>
+
+  <rect x="124" y="84" width="54" height="44" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="151" y="110" text-anchor="middle" font-size="8.6" fill="#64748b">Rảnh</text>
+
+  <!-- Master Write Event -->
+  <rect x="182" y="84" width="102" height="44" rx="5" fill="#ffffff" stroke="#b85d19" stroke-width="1.6"/>
+  <text x="233" y="102" text-anchor="middle" font-size="8.8" font-weight="700" fill="#8c4411">Master ghi lệnh</text>
+  <text x="233" y="117" text-anchor="middle" font-size="8.2" fill="#b83b32" font-weight="700">[0x02, 200] + P</text>
+
+  <rect x="290" y="84" width="174" height="44" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="377" y="110" text-anchor="middle" font-size="8.8" fill="#64748b">Bus rảnh (Master đang làm việc khác)</text>
+
+  <!-- Master Read Event -->
+  <rect x="470" y="84" width="70" height="44" rx="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="505" y="102" text-anchor="middle" font-size="8.6" font-weight="700" fill="#1d4ed8">Addr+R · A</text>
+  <text x="505" y="117" text-anchor="middle" font-size="8" fill="#505e64">Master hỏi</text>
+
+  <rect x="544" y="84" width="106" height="44" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="597" y="102" text-anchor="middle" font-size="8.7" font-weight="700" fill="#92400e">SCL = LOW</text>
+  <text x="597" y="117" text-anchor="middle" font-size="8" fill="#92400e">(Clock stretch)</text>
+
+  <rect x="654" y="84" width="78" height="44" rx="5" fill="#dcfce7" stroke="#216956" stroke-width="1.6"/>
+  <text x="693" y="102" text-anchor="middle" font-size="8.6" font-weight="700" fill="#216956">Đẩy [200]</text>
+  <text x="693" y="117" text-anchor="middle" font-size="8" fill="#216956">+ N + P</text>
+
+  <!-- ROW 2: MAIN loop() OF SLAVE -->
+  <rect x="18" y="160" width="724" height="90" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="114" y="198" text-anchor="end" font-size="10" font-weight="700" fill="#202c31">2. Vòng loop()</text>
+  <text x="114" y="212" text-anchor="end" font-size="8.6" fill="#505e64">(task chính)</text>
+
+  <rect x="124" y="180" width="234" height="48" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+  <text x="241" y="200" text-anchor="middle" font-size="9" fill="#475569">Chạy việc bình thường (kiểm dirty == false)</text>
+  <text x="241" y="216" text-anchor="middle" font-size="8.2" fill="#64748b">Không cần poll Wire · không block chờ Master</text>
+
+  <!-- Tiny portMUX lock window in loop() -->
+  <rect x="364" y="180" width="56" height="48" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+  <text x="392" y="198" text-anchor="middle" font-size="8.2" font-weight="700" fill="#92400e">portMUX</text>
+  <text x="392" y="211" text-anchor="middle" font-size="7.8" fill="#92400e">lấy snap</text>
+  <text x="392" y="222" text-anchor="middle" font-size="7.5" fill="#b83b32">&lt; 1 µs</text>
+
+  <rect x="426" y="180" width="160" height="48" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="506" y="199" text-anchor="middle" font-size="8.9" font-weight="700" fill="#1d4ed8">Xử lý ngoài vùng khóa</text>
+  <text x="506" y="214" text-anchor="middle" font-size="8.2" fill="#202c31">In Serial · vẽ khung OLED · LED</text>
+
+  <rect x="592" y="180" width="140" height="48" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+  <text x="662" y="200" text-anchor="middle" font-size="8.9" fill="#475569">Quay vòng loop() tiếp</text>
+  <text x="662" y="216" text-anchor="middle" font-size="8.1" fill="#64748b">(song song với onRequest)</text>
+
+  <!-- ROW 3: PASSIVE i2c_slave_task -->
+  <rect x="18" y="262" width="724" height="106" rx="8" fill="#e5efeb" stroke="#216956" stroke-width="1.6"/>
+  <text x="114" y="302" text-anchor="end" font-size="10" font-weight="700" fill="#216956">3. Task nền</text>
+  <text x="114" y="316" text-anchor="end" font-size="8.5" font-family="Consolas, monospace" fill="#216956">i2c_slave_task</text>
+  <text x="114" y="330" text-anchor="end" font-size="8.2" fill="#505e64">(thụ động)</text>
+
+  <rect x="124" y="284" width="150" height="58" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4 2"/>
+  <text x="199" y="309" text-anchor="middle" font-size="8.8" fill="#64748b">Ngủ (Blocked · 0% CPU)</text>
+  <text x="199" y="324" text-anchor="middle" font-size="8" fill="#64748b">Đợi ngắt từ phần cứng I²C</text>
+
+  <!-- Trigger 1 dot + onReceive box -->
+  <circle cx="280" cy="313" r="5" fill="#b83b32"/>
+  <rect x="288" y="280" width="150" height="68" rx="6" fill="#dcfce7" stroke="#216956" stroke-width="2"/>
+  <text x="363" y="295" text-anchor="middle" font-size="9.2" font-weight="700" fill="#216956">MỐC 1: onReceive(2)</text>
+  <text x="363" y="309" text-anchor="middle" font-size="8.1" fill="#202c31">1. Wire.read() (ngoài khóa)</text>
+  <rect x="298" y="315" width="130" height="16" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+  <text x="363" y="326" text-anchor="middle" font-size="7.9" font-weight="700" fill="#92400e">2. portMUX: lưu + dirty=true</text>
+  <text x="363" y="342" text-anchor="middle" font-size="7.8" fill="#505e64">3. Thoát → ngủ lại</text>
+
+  <!-- Bridge arrow from dirty=true up to loop() portMUX -->
+  <line x1="392" y1="280" x2="392" y2="232" stroke="#b45309" stroke-width="1.8"/>
+  <polygon points="388,234 392,228 396,234" fill="#b45309"/>
+
+  <rect x="444" y="284" width="88" height="58" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4 2"/>
+  <text x="488" y="310" text-anchor="middle" font-size="8.6" fill="#64748b">Ngủ chờ</text>
+  <text x="488" y="324" text-anchor="middle" font-size="7.8" fill="#64748b">(0% CPU)</text>
+
+  <!-- Trigger 2 dot + onRequest box -->
+  <circle cx="538" cy="313" r="5" fill="#b45309"/>
+  <rect x="546" y="280" width="114" height="68" rx="6" fill="#dcfce7" stroke="#216956" stroke-width="2"/>
+  <text x="603" y="295" text-anchor="middle" font-size="9.2" font-weight="700" fill="#216956">MỐC 2: onRequest()</text>
+  <rect x="554" y="302" width="98" height="16" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+  <text x="603" y="313" text-anchor="middle" font-size="7.8" font-weight="700" fill="#92400e">1. portMUX: đọc biến</text>
+  <text x="603" y="329" text-anchor="middle" font-size="8" font-family="Consolas, monospace" fill="#202c31">2. Wire.write(200)</text>
+  <text x="603" y="342" text-anchor="middle" font-size="7.6" fill="#216956">3. Nhả SCL → đẩy</text>
+
+  <rect x="666" y="284" width="66" height="58" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4 2"/>
+  <text x="699" y="310" text-anchor="middle" font-size="8.4" fill="#64748b">Ngủ tiếp</text>
+
+  <!-- Foreground dashed vertical trigger lines connecting bus events straight to passive callbacks -->
+  <line x1="280" y1="128" x2="280" y2="308" stroke="#b83b32" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.85"/>
+  <line x1="538" y1="128" x2="538" y2="308" stroke="#b45309" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.85"/>
+
+  <!-- Footer rules -->
+  <rect x="18" y="378" width="724" height="56" rx="6" fill="#f2f5f6" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="30" y="395" font-size="9.8" font-weight="700" fill="#202c31">Hai nguyên tắc sống còn nhìn thấy ngay từ biểu đồ thời gian này:</text>
+  <text x="30" y="411" font-size="9.1" fill="#202c31">1. Trong callback (ngoài ô vàng portMUX): gọi Wire.read() / Wire.write() hoàn toàn hợp lệ vì đang ở task nền bình thường (không phải ISR).</text>
+  <text x="30" y="426" font-size="9.1" fill="#b83b32" font-weight="700">2. Trong ô vàng portMUX (&lt; 1 µs): chỉ chép biến RAM — TUYỆT ĐỐI không đặt Wire/Serial vào ô vàng (tắt ngắt gây deadlock / IWDT reset).</text>
+</svg>

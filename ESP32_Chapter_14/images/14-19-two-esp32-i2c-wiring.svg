@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" font-family="Arial, sans-serif">
+  <title>Sơ đồ nối dây hai board ESP32 trên bus I2C kèm hai điện trở pull-up ngoài 4,7 kOhm và GND chung</title>
+  <rect width="760" height="390" fill="#ffffff"/>
+
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Sơ đồ nối dây Ví dụ 2: Hai ESP32 giao tiếp I²C (Controller A ↔ Target B)</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">Nối thẳng SDA ↔ SDA, SCL ↔ SCL, chung GND và kéo hai đường lên đúng MỘT nguồn 3,3 V qua hai trở 4,7 kΩ</text>
+
+  <!-- Board A: Controller -->
+  <rect x="24" y="78" width="210" height="214" rx="10" fill="#fdf8f3" stroke="#b85d19" stroke-width="2"/>
+  <rect x="38" y="88" width="182" height="22" rx="11" fill="#b85d19"/>
+  <text x="129" y="103" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">ESP32 A · CONTROLLER</text>
+  <text x="129" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#202c31">Chạy code Controller</text>
+  <text x="129" y="141" text-anchor="middle" font-size="9.4" fill="#505e64">Cấp nguồn bằng cáp USB A</text>
+
+  <!-- Pins on Board A -->
+  <rect x="144" y="156" width="84" height="24" rx="4" fill="#fef2f2" stroke="#b83b32" stroke-width="1.3"/>
+  <text x="186" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#b83b32">3V3 (nguồn R_p)</text>
+
+  <rect x="144" y="192" width="84" height="24" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="186" y="208" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">SCL</text>
+
+  <rect x="144" y="224" width="84" height="24" rx="4" fill="#e5efeb" stroke="#216956" stroke-width="1.4"/>
+  <text x="186" y="240" text-anchor="middle" font-size="10.5" font-weight="700" fill="#216956">SDA</text>
+
+  <rect x="144" y="256" width="84" height="24" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.4"/>
+  <text x="186" y="272" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">GND</text>
+
+  <!-- Pin table mini inside Board A -->
+  <text x="36" y="172" font-size="9" font-weight="700" fill="#505e64">Chân (SDA/SCL):</text>
+  <text x="36" y="188" font-size="8.8" fill="#202c31">Classic: 21 / 22</text>
+  <text x="36" y="204" font-size="8.8" fill="#202c31">S3 DevKit: 8 / 9</text>
+  <text x="36" y="220" font-size="8.8" fill="#202c31">S3 Mini: 8 / 9</text>
+  <text x="36" y="236" font-size="8.8" font-weight="700" fill="#1d4ed8">C3 Mini: 5 / 6</text>
+
+  <!-- Board B: Target MiniOLED-14 -->
+  <rect x="526" y="78" width="210" height="214" rx="10" fill="#e5efeb" stroke="#216956" stroke-width="2"/>
+  <rect x="540" y="88" width="182" height="22" rx="11" fill="#216956"/>
+  <text x="631" y="103" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">ESP32 B · TARGET (0x3C)</text>
+  <text x="631" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#202c31">Giả lập MiniOLED-14</text>
+  <text x="631" y="141" text-anchor="middle" font-size="9.4" fill="#505e64">Cấp nguồn bằng cáp USB B</text>
+
+  <!-- Pins on Board B -->
+  <rect x="532" y="156" width="84" height="24" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="574" y="172" text-anchor="middle" font-size="9.4" fill="#64748b">3V3 (KHÔNG nối)</text>
+
+  <rect x="532" y="192" width="84" height="24" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="574" y="208" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">SCL</text>
+
+  <rect x="532" y="224" width="84" height="24" rx="4" fill="#e5efeb" stroke="#216956" stroke-width="1.4"/>
+  <text x="574" y="240" text-anchor="middle" font-size="10.5" font-weight="700" fill="#216956">SDA</text>
+
+  <rect x="532" y="256" width="84" height="24" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.4"/>
+  <text x="574" y="272" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">GND</text>
+
+  <!-- Pin table mini inside Board B -->
+  <text x="626" y="172" font-size="9" font-weight="700" fill="#505e64">Địa chỉ 7-bit:</text>
+  <text x="626" y="188" font-size="10.2" font-weight="700" fill="#216956">0x3C</text>
+  <text x="626" y="208" font-size="8.8" fill="#202c31">Chọn cặp chân</text>
+  <text x="626" y="222" font-size="8.8" fill="#202c31">đúng theo loại</text>
+  <text x="626" y="236" font-size="8.8" fill="#202c31">board của B</text>
+  <text x="626" y="254" font-size="8.6" font-weight="700" fill="#216956">In khung OLED</text>
+  <text x="626" y="268" font-size="8.6" fill="#505e64">ra Serial Monitor</text>
+
+  <!-- Center Bus Wires & Pull-up Resistors -->
+  <!-- 3.3V Pull-up supply from Board A only -->
+  <path d="M 228 168 L 252 168 L 252 100 L 426 100" fill="none" stroke="#b83b32" stroke-width="2.2"/>
+  <text x="372" y="92" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b83b32">+3,3 V (chỉ lấy từ 1 board!)</text>
+
+  <!-- R1 pull-up for SCL -->
+  <line x1="336" y1="100" x2="336" y2="116" stroke="#b83b32" stroke-width="2"/>
+  <rect x="328" y="116" width="16" height="36" rx="2" fill="#fef2f2" stroke="#b83b32" stroke-width="1.6"/>
+  <text x="322" y="138" text-anchor="end" font-size="9.5" font-weight="700" fill="#b83b32">R1 = 4,7 kΩ</text>
+  <line x1="336" y1="152" x2="336" y2="204" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="336" cy="204" r="4" fill="#1d4ed8"/>
+
+  <!-- R2 pull-up for SDA -->
+  <line x1="414" y1="100" x2="414" y2="116" stroke="#b83b32" stroke-width="2"/>
+  <rect x="406" y="116" width="16" height="36" rx="2" fill="#fef2f2" stroke="#b83b32" stroke-width="1.6"/>
+  <text x="428" y="138" text-anchor="start" font-size="9.5" font-weight="700" fill="#b83b32">R2 = 4,7 kΩ</text>
+  <line x1="414" y1="152" x2="414" y2="236" stroke="#216956" stroke-width="2"/>
+  <circle cx="414" cy="236" r="4" fill="#216956"/>
+
+  <!-- Horizontal bus wires -->
+  <line x1="228" y1="204" x2="532" y2="204" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="424" y="186" width="98" height="14" rx="2" fill="#ffffff"/>
+  <text x="473" y="196" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1d4ed8">SCL ↔ SCL (thẳng)</text>
+
+  <line x1="228" y1="236" x2="532" y2="236" stroke="#216956" stroke-width="3"/>
+  <text x="380" y="251" text-anchor="middle" font-size="9.4" font-weight="700" fill="#216956">SDA ↔ SDA (nối thẳng cùng tên)</text>
+
+  <line x1="228" y1="268" x2="532" y2="268" stroke="#334155" stroke-width="3"/>
+  <text x="380" y="284" text-anchor="middle" font-size="9.8" font-weight="700" fill="#334155">GND ↔ GND (bắt buộc nối chung)</text>
+
+  <!-- Safety & Sequence Box -->
+  <rect x="24" y="308" width="712" height="44" rx="7" fill="#fef2f2" stroke="#b83b32" stroke-width="1.5"/>
+  <text x="380" y="325" text-anchor="middle" font-size="10.4" font-weight="700" fill="#b83b32">Trình tự an toàn trước khi nối dây: Nạp code xong cho cả A và B → Nối GND trước → Nối SDA, SCL và hai trở 4,7 kΩ lên 3V3 của A</text>
+  <text x="380" y="342" text-anchor="middle" font-size="9.6" fill="#202c31">Không nối chân 3V3 của A sang 3V3 của B (hai mạch ổn áp LDO đấu song song) · Không bao giờ kéo pull-up lên chân 5V!</text>
+
+  <!-- Footer -->
+  <rect x="24" y="360" width="712" height="22" rx="5" fill="#f2f5f6"/>
+  <text x="380" y="375" text-anchor="middle" font-size="9.8" font-weight="700" fill="#202c31">Khác với UART (nối chéo TX ↔ RX), hai đường I²C nối thẳng cùng tên: SDA ↔ SDA và SCL ↔ SCL</text>
+</svg>

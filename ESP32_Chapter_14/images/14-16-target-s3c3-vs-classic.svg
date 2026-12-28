@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" font-family="Arial, sans-serif">
+  <title>Mối liên hệ nhân quả giữa Clock Stretching và Wire.slaveWrite trên ESP32-S3/C3 so với ESP32 Classic</title>
+  <rect width="760" height="470" fill="#ffffff"/>
+
+  <text x="380" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Vì sao ESP32 Classic cần Wire.slaveWrite(), còn S3/C3 chỉ cần onRequest()?</text>
+  <text x="380" y="42" text-anchor="middle" font-size="11" fill="#505e64">So sánh 3 tầng song song (Dây SCL/SDA · TX FIFO phần cứng · CPU i2c_slave_task) đúng lúc Controller gọi requestFrom()</text>
+
+  <!-- TOP PANEL: ESP32-S3 & ESP32-C3 -->
+  <rect x="18" y="54" width="724" height="184" rx="9" fill="#e5efeb" stroke="#216956" stroke-width="1.8"/>
+  <rect x="30" y="63" width="330" height="22" rx="11" fill="#216956"/>
+  <text x="195" y="78" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">ESP32-S3 &amp; C3: CÓ NÚT "TẠM DỪNG" CLOCK STRETCH</text>
+  <text x="728" y="78" text-anchor="end" font-size="9.8" font-weight="700" fill="#216956">Phần cứng giữ SCL để chờ CPU nạp TX FIFO</text>
+
+  <!-- 3 lane labels (Top) -->
+  <text x="112" y="114" text-anchor="end" font-size="9.8" font-weight="700" fill="#1d4ed8">Dây SCL/SDA</text>
+  <text x="112" y="156" text-anchor="end" font-size="9.8" font-weight="700" fill="#b45309">TX FIFO cứng</text>
+  <text x="112" y="198" text-anchor="end" font-size="9.8" font-weight="700" fill="#216956">CPU (task nền)</text>
+
+  <!-- Lane 1 (Bus) Top -->
+  <rect x="122" y="96" width="136" height="30" rx="5" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.4"/>
+  <text x="190" y="115" text-anchor="middle" font-size="9.4" font-weight="700" fill="#8c4411">S · Addr(R) · ACK</text>
+
+  <rect x="264" y="96" width="234" height="30" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="381" y="115" text-anchor="middle" font-size="9.6" font-weight="700" fill="#92400e">Phần cứng ghìm SCL = LOW (Controller đợi!)</text>
+
+  <rect x="504" y="96" width="224" height="30" rx="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="616" y="115" text-anchor="middle" font-size="9.4" font-weight="700" fill="#1d4ed8">8 xung SCL → Đọc đúng byte mới · N · P</text>
+
+  <!-- Lane 2 (TX FIFO) Top -->
+  <rect x="122" y="138" width="256" height="30" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <text x="250" y="157" text-anchor="middle" font-size="9.2" fill="#64748b">TX FIFO đang rỗng — chưa sao vì SCL đang dừng</text>
+
+  <rect x="384" y="138" width="114" height="30" rx="5" fill="#dcfce7" stroke="#216956" stroke-width="1.6"/>
+  <text x="441" y="157" text-anchor="middle" font-size="9.4" font-weight="700" fill="#216956">Nhận byte mới!</text>
+
+  <rect x="504" y="138" width="224" height="30" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.3"/>
+  <text x="616" y="157" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1d4ed8">Đẩy byte tươi từ TX FIFO ra chân SDA</text>
+
+  <!-- Lane 3 (CPU) Top -->
+  <rect x="264" y="180" width="234" height="34" rx="5" fill="#ffffff" stroke="#216956" stroke-width="1.6"/>
+  <text x="381" y="195" text-anchor="middle" font-size="9.6" font-weight="700" fill="#216956">Chạy onRequest() → gọi Wire.write()</text>
+  <text x="381" y="208" text-anchor="middle" font-size="8.6" fill="#505e64">Ghi xong vào TX FIFO → driver nhả SCL lên HIGH</text>
+
+  <!-- Arrow from CPU up to TX FIFO to Bus -->
+  <line x1="441" y1="180" x2="441" y2="170" stroke="#216956" stroke-width="2"/>
+  <polygon points="437,172 441,166 445,172" fill="#216956"/>
+  <line x1="498" y1="138" x2="508" y2="126" stroke="#216956" stroke-width="1.8"/>
+
+  <text x="380" y="230" text-anchor="middle" font-size="9.4" font-weight="700" fill="#216956">Kết quả: onRequest() kịp chuẩn bị dữ liệu "tươi" ngay giữa giao dịch đọc (chỉ cần viết gọn &lt; vài ms để không vượt timeout 50 ms)</text>
+
+  <!-- BOTTOM PANEL: ESP32 CLASSIC -->
+  <rect x="18" y="250" width="724" height="184" rx="9" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.8"/>
+  <rect x="30" y="259" width="346" height="22" rx="11" fill="#b85d19"/>
+  <text x="203" y="274" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">ESP32 CLASSIC: KHÔNG CÓ SLAVE CLOCK STRETCH</text>
+  <text x="728" y="274" text-anchor="end" font-size="9.8" font-weight="700" fill="#b83b32">SCL chạy tuột → phải nạp TX FIFO từ trước!</text>
+
+  <!-- 3 lane labels (Bottom) -->
+  <text x="112" y="310" text-anchor="end" font-size="9.8" font-weight="700" fill="#1d4ed8">Dây SCL/SDA</text>
+  <text x="112" y="352" text-anchor="end" font-size="9.8" font-weight="700" fill="#b45309">TX FIFO cứng</text>
+  <text x="112" y="394" text-anchor="end" font-size="9.8" font-weight="700" fill="#b83b32">CPU (task nền)</text>
+
+  <!-- Lane 1 (Bus) Bottom -->
+  <rect x="122" y="292" width="154" height="30" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <text x="199" y="311" text-anchor="middle" font-size="9.1" fill="#475569">TRƯỚC khi requestFrom()</text>
+
+  <rect x="282" y="292" width="112" height="30" rx="5" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.4"/>
+  <text x="338" y="311" text-anchor="middle" font-size="9.2" font-weight="700" fill="#8c4411">S · Addr(R) · A</text>
+
+  <rect x="398" y="292" width="170" height="30" rx="5" fill="#fef2f2" stroke="#b83b32" stroke-width="1.8"/>
+  <text x="483" y="311" text-anchor="middle" font-size="9.3" font-weight="700" fill="#b83b32">8 xung SCL chạy NGAY · N · P</text>
+
+  <rect x="574" y="292" width="154" height="30" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="651" y="311" text-anchor="middle" font-size="9.1" fill="#475569">Bus đã kết thúc STOP</text>
+
+  <!-- Lane 2 (TX FIFO) Bottom -->
+  <rect x="122" y="334" width="272" height="30" rx="5" fill="#dcfce7" stroke="#216956" stroke-width="1.8"/>
+  <text x="258" y="353" text-anchor="middle" font-size="9.4" font-weight="700" fill="#216956">Phải có sẵn byte (nạp bằng Wire.slaveWrite)</text>
+
+  <rect x="398" y="334" width="170" height="30" rx="5" fill="#fffbeb" stroke="#b85d19" stroke-width="1.5"/>
+  <text x="483" y="347" text-anchor="middle" font-size="8.9" font-weight="700" fill="#8c4411">Phần cứng đẩy ngay TX FIFO!</text>
+  <text x="483" y="359" text-anchor="middle" font-size="8.4" fill="#b83b32">(Rỗng → phát 0x00 / byte cũ)</text>
+
+  <!-- Lane 3 (CPU) Bottom -->
+  <rect x="122" y="376" width="154" height="34" rx="5" fill="#ffffff" stroke="#216956" stroke-width="1.5"/>
+  <text x="199" y="391" text-anchor="middle" font-size="9.2" font-weight="700" fill="#216956">Trong onReceive():</text>
+  <text x="199" y="404" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#216956">Wire.slaveWrite()</text>
+
+  <rect x="574" y="376" width="154" height="34" rx="5" fill="#fef2f2" stroke="#b83b32" stroke-width="1.5"/>
+  <text x="651" y="391" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b83b32">onRequest() mới chạy!</text>
+  <text x="651" y="404" text-anchor="middle" font-size="8.5" fill="#b83b32">(Quá muộn cho lượt đọc này)</text>
+
+  <!-- Arrow from onReceive slaveWrite up to TX FIFO -->
+  <line x1="199" y1="376" x2="199" y2="366" stroke="#216956" stroke-width="2"/>
+  <polygon points="195,368 199,362 203,368" fill="#216956"/>
+
+  <!-- Arrow from STOP down to late onRequest -->
+  <line x1="651" y1="322" x2="651" y2="372" stroke="#b83b32" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <polygon points="647,370 651,376 655,370" fill="#b83b32"/>
+
+  <text x="380" y="426" text-anchor="middle" font-size="9.4" font-weight="700" fill="#8c4411">Đó là mối nối trực tiếp: không có Clock Stretching để "chờ" → bắt buộc nạp trước (preload) TX FIFO bằng Wire.slaveWrite()</text>
+
+  <!-- Footer -->
+  <rect x="18" y="442" width="724" height="22" rx="5" fill="#f2f5f6"/>
+  <text x="380" y="457" text-anchor="middle" font-size="9.8" font-weight="700" fill="#202c31">Khi viết firmware Target chạy được cho cả 4 board: bọc nhánh slaveWrite() bằng #if CONFIG_IDF_TARGET_ESP32 (xem Ví dụ 2A ở mục 14.6)</text>
+</svg>

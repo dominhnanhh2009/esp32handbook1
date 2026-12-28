@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" font-family="Arial, sans-serif">
+  <title>Cơ chế Clock Stretching trong chuẩn I2C: Target kéo ghìm SCL LOW để yêu cầu Controller tạm dừng nhịp</title>
+  <rect width="760" height="380" fill="#ffffff"/>
+
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Clock Stretching trong chuẩn I²C: Target "giơ biển chờ một nhịp" bằng chính đường SCL</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">Vì SCL cũng là open-drain (wired-AND), Target có quyền giữ SCL = LOW buộc Controller dừng phát xung cho tới khi sẵn sàng</text>
+
+  <!-- Phase highlights -->
+  <rect x="116" y="60" width="154" height="224" rx="5" fill="#f8fafc"/>
+  <text x="193" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="#202c31">1. Kết thúc Addr + R + ACK</text>
+
+  <rect x="274" y="60" width="236" height="224" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="392" y="75" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400e">2. VÙNG CLOCK STRETCHING</text>
+  <text x="392" y="89" text-anchor="middle" font-size="9" fill="#92400e">Target ghìm SCL = LOW để chuẩn bị dữ liệu</text>
+
+  <rect x="514" y="60" width="224" height="224" rx="5" fill="#e5efeb"/>
+  <text x="626" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="#216956">3. Target nhả SCL → Đọc tiếp</text>
+
+  <!-- Row Labels -->
+  <text x="108" y="118" text-anchor="end" font-size="10.5" font-weight="700" fill="#b85d19">Controller</text>
+  <text x="108" y="131" text-anchor="end" font-size="8.8" fill="#505e64">(ý định SCL)</text>
+
+  <text x="108" y="180" text-anchor="end" font-size="10.5" font-weight="700" fill="#216956">Target</text>
+  <text x="108" y="193" text-anchor="end" font-size="8.8" fill="#505e64">(kéo SCL)</text>
+
+  <text x="108" y="246" text-anchor="end" font-size="11.5" font-weight="700" fill="#1d4ed8">SCL thật</text>
+  <text x="108" y="259" text-anchor="end" font-size="8.8" fill="#505e64">(wired-AND)</text>
+
+  <!-- Dashed guides -->
+  <g stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="3 3">
+    <line x1="116" y1="102" x2="736" y2="102"/><line x1="116" y1="138" x2="736" y2="138"/>
+    <line x1="116" y1="164" x2="736" y2="164"/><line x1="116" y1="200" x2="736" y2="200"/>
+    <line x1="116" y1="226" x2="736" y2="226"/><line x1="116" y1="264" x2="736" y2="264"/>
+  </g>
+
+  <!-- Row 1: Controller SCL drive (releases HIGH at x=306, sees SCL still LOW, waits until x=514!) -->
+  <path d="M 122 138 L 138 138 L 140 102 L 172 102 L 174 138
+           L 204 138 L 206 102 L 242 102 L 244 138
+           L 304 138 L 306 102 L 548 102 L 550 138
+           L 578 138 L 580 102 L 614 102 L 616 138
+           L 644 138 L 646 102 L 680 102 L 682 138 L 728 138"
+        fill="none" stroke="#b85d19" stroke-width="2.2"/>
+  <text x="156" y="98" text-anchor="middle" font-size="8.6" font-weight="700" fill="#8c4411">Bit 8</text>
+  <text x="224" y="98" text-anchor="middle" font-size="8.6" font-weight="700" fill="#8c4411">ACK(9)</text>
+  <text x="410" y="124" text-anchor="middle" font-size="8.8" font-weight="700" fill="#92400e">Controller nhả SCL, thấy vẫn LOW → ĐỢI</text>
+
+  <!-- Row 2: Target SCL drive (idles HIGH/Hi-Z, pulls LOW from x=278 to x=514 while preparing data) -->
+  <path d="M 122 164 L 278 164 L 280 200 L 512 200 L 514 164 L 728 164"
+        fill="none" stroke="#216956" stroke-width="2.4"/>
+  <text x="395" y="187" text-anchor="middle" font-size="8.9" font-weight="700" fill="#216956">Target kéo SCL xuống GND để chuẩn bị byte</text>
+
+  <!-- Row 3: Actual SCL on wire (AND of Row 1 and Row 2) -->
+  <path d="M 122 264 L 138 264 L 140 226 L 172 226 L 174 264
+           L 204 264 L 206 226 L 242 226 L 244 264
+           L 512 264 L 514 226 L 548 226 L 550 264
+           L 578 264 L 580 226 L 614 226 L 616 264
+           L 644 264 L 646 226 L 680 226 L 682 264 L 728 264"
+        fill="none" stroke="#1d4ed8" stroke-width="2.8"/>
+  <text x="392" y="253" text-anchor="middle" font-size="9.6" font-weight="700" fill="#b83b32">SCL bị kéo dài ở mức LOW (không có cạnh lên!)</text>
+  <text x="531" y="222" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1d4ed8">D7</text>
+  <text x="597" y="222" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1d4ed8">D6</text>
+  <text x="663" y="222" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1d4ed8">D5…</text>
+
+  <!-- Vertical alignment line where Target releases SCL -->
+  <line x1="513" y1="102" x2="513" y2="274" stroke="#216956" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <circle cx="513" cy="226" r="4" fill="#216956"/>
+
+  <!-- Bottom takeaway boxes -->
+  <rect x="18" y="294" width="354" height="44" rx="7" fill="#e5efeb" stroke="#216956" stroke-width="1.2"/>
+  <text x="30" y="312" font-size="10.2" font-weight="700" fill="#216956">Tính năng gốc của chuẩn I²C (không phải chỉ I3C)</text>
+  <text x="30" y="328" font-size="9.4" fill="#202c31">Giúp Target chậm hơn kịp chuẩn bị dữ liệu mà không làm rớt byte.</text>
+
+  <rect x="388" y="294" width="354" height="44" rx="7" fill="#fef2f2" stroke="#b83b32" stroke-width="1.2"/>
+  <text x="400" y="312" font-size="10.2" font-weight="700" fill="#b83b32">Ràng buộc với Controller (timeout 50 ms trên 3.3.12)</text>
+  <text x="400" y="328" font-size="9.4" fill="#202c31">Nếu Target giữ SCL LOW quá lâu (hoặc bị treo), Controller báo mã 5.</text>
+
+  <!-- Footer -->
+  <rect x="18" y="348" width="724" height="24" rx="5" fill="#f2f5f6"/>
+  <text x="380" y="364" text-anchor="middle" font-size="10.2" font-weight="700" fill="#202c31">Điểm then chốt cho ESP32 ở mục 14.4: ESP32-S3 và ESP32-C3 có mạch Target tự kéo SCL, còn ESP32 Classic thì KHÔNG</text>
+</svg>

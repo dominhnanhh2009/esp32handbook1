@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" font-family="Arial, sans-serif">
+  <title>Workflow vòng đời đầy đủ các hàm Wire theo trục thời gian cho Controller (Master) và Target chuẩn (ESP32-S3 / ESP32-C3)</title>
+  <rect width="760" height="470" fill="#ffffff"/>
+
+  <text x="380" y="23" text-anchor="middle" font-size="15.2" font-weight="700" fill="#202c31">Workflow vòng đời đầy đủ: Controller (Master) vs Target chuẩn (ESP32-S3 / C3)</text>
+  <text x="380" y="40" text-anchor="middle" font-size="10.8" fill="#505e64">Trục thời gian từ trên xuống dưới: hàm nào đứng ở setup(), hàm nào chạy ở loop() hay task nền, và lúc nào gọi Wire.end()</text>
+
+  <!-- Phase badges on far left -->
+  <rect x="14" y="64" width="66" height="92" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.3"/>
+  <text x="47" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">PHA 1</text>
+  <text x="47" y="117" text-anchor="middle" font-size="9" font-family="Consolas, monospace" font-weight="700" fill="#1d4ed8">setup()</text>
+  <text x="47" y="131" text-anchor="middle" font-size="8" fill="#505e64">Chạy 1 lần</text>
+
+  <rect x="14" y="166" width="66" height="214" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.3"/>
+  <text x="47" y="256" text-anchor="middle" font-size="9.5" font-weight="700" fill="#202c31">PHA 2</text>
+  <text x="47" y="271" text-anchor="middle" font-size="9" font-weight="700" fill="#202c31">Vận hành</text>
+  <text x="47" y="286" text-anchor="middle" font-size="8" fill="#505e64">Liên tục</text>
+
+  <rect x="14" y="390" width="66" height="44" rx="6" fill="#fef2f2" stroke="#b83b32" stroke-width="1.2"/>
+  <text x="47" y="409" text-anchor="middle" font-size="9" font-weight="700" fill="#b83b32">PHA 3</text>
+  <text x="47" y="423" text-anchor="middle" font-size="8.2" fill="#b83b32">Dừng / Đổi</text>
+
+  <!-- LEFT COLUMN: CONTROLLER (MASTER) -->
+  <rect x="88" y="54" width="320" height="384" rx="9" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.8"/>
+  <rect x="100" y="62" width="296" height="22" rx="11" fill="#b85d19"/>
+  <text x="248" y="77" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">CONTROLLER (MASTER) — CHỦ ĐỘNG GỌI</text>
+
+  <!-- Master Phase 1 -->
+  <rect x="100" y="92" width="296" height="62" rx="6" fill="#ffffff" stroke="#b85d19" stroke-width="1.3"/>
+  <text x="110" y="108" font-size="9.2" font-weight="700" font-family="Consolas, monospace" fill="#8c4411">Wire.begin(SDA_PIN, SCL_PIN, 100000);</text>
+  <text x="110" y="124" font-size="9.2" font-weight="700" font-family="Consolas, monospace" fill="#8c4411">Wire.setTimeOut(50);</text>
+  <text x="110" y="141" font-size="8.4" fill="#505e64">Kiểm tra begin() == true · tùy chọn gọi setClock(400000)</text>
+
+  <!-- Arrow down Master -->
+  <line x1="248" y1="154" x2="248" y2="167" stroke="#b85d19" stroke-width="2"/>
+  <polygon points="244,165 248,171 252,165" fill="#b85d19"/>
+
+  <!-- Master Phase 2: 3 operations in loop() -->
+  <rect x="100" y="172" width="296" height="204" rx="6" fill="#ffffff" stroke="#b85d19" stroke-width="1.3"/>
+  <text x="110" y="188" font-size="9.5" font-weight="700" fill="#8c4411">Trong loop() — Chọn 1 trong 3 luồng (Hình 14.10–14.12):</text>
+
+  <rect x="110" y="196" width="276" height="50" rx="5" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.1"/>
+  <text x="118" y="211" font-size="9.1" font-weight="700" fill="#8c4411">A. Ghi 1 chiều (One-shot)</text>
+  <text x="118" y="225" font-size="8.4" font-family="Consolas, monospace" fill="#202c31">beginTransmission → write → endTransmission(true)</text>
+  <text x="118" y="238" font-size="8.1" fill="#505e64">Kiểm mã trả về == 0 (0=OK, 2=NACK, 5=Timeout)</text>
+
+  <rect x="110" y="254" width="276" height="50" rx="5" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.1"/>
+  <text x="118" y="269" font-size="9.1" font-weight="700" fill="#1d4ed8">B. Đọc thẳng (Read)</text>
+  <text x="118" y="283" font-size="8.4" font-family="Consolas, monospace" fill="#202c31">requestFrom(addr, len, true) → available()/read()</text>
+  <text x="118" y="296" font-size="8.1" fill="#505e64">Kiểm got == len và kiểm Wire.read() &gt;= 0</text>
+
+  <rect x="110" y="312" width="276" height="54" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="118" y="327" font-size="9.1" font-weight="700" fill="#1d4ed8">C. Đọc thanh ghi IC thật (Repeated START)</text>
+  <text x="118" y="341" font-size="8.2" font-family="Consolas, monospace" fill="#202c31">beginTrans → write(reg) → endTrans(false)</text>
+  <text x="118" y="354" font-size="8.2" font-family="Consolas, monospace" fill="#202c31">→ requestFrom(cùng addr, len, true) → read()</text>
+
+  <!-- Arrow down Master Phase 3 -->
+  <line x1="248" y1="376" x2="248" y2="391" stroke="#b83b32" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <polygon points="244,389 248,395 252,389" fill="#b83b32"/>
+
+  <rect x="100" y="396" width="296" height="32" rx="5" fill="#fef2f2" stroke="#b83b32" stroke-width="1.2"/>
+  <text x="248" y="416" text-anchor="middle" font-size="9" font-weight="700" fill="#b83b32">Wire.end()  —  Giải phóng RAM &amp; trả chân về periman</text>
+
+  <!-- RIGHT COLUMN: TARGET (SLAVE S3 & C3) -->
+  <rect x="418" y="54" width="328" height="384" rx="9" fill="#e5efeb" stroke="#216956" stroke-width="1.8"/>
+  <rect x="430" y="62" width="304" height="22" rx="11" fill="#216956"/>
+  <text x="582" y="77" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">TARGET (SLAVE S3 &amp; C3) — THỤ ĐỘNG THEO BUS</text>
+
+  <!-- Slave Phase 1 -->
+  <rect x="430" y="92" width="304" height="62" rx="6" fill="#ffffff" stroke="#216956" stroke-width="1.3"/>
+  <text x="440" y="107" font-size="9" font-weight="700" font-family="Consolas, monospace" fill="#216956">Wire.onReceive(cbRx); Wire.onRequest(cbTx);</text>
+  <text x="440" y="123" font-size="9" font-weight="700" font-family="Consolas, monospace" fill="#216956">Wire.begin(ADDR, SDA_PIN, SCL_PIN, 100000);</text>
+  <text x="440" y="140" font-size="8.4" fill="#b83b32" font-weight="700">Đăng ký 2 callback TRƯỚC · begin() sinh i2c_slave_task</text>
+
+  <!-- Arrow down Slave -->
+  <line x1="582" y1="154" x2="582" y2="167" stroke="#216956" stroke-width="2"/>
+  <polygon points="578,165 582,171 586,165" fill="#216956"/>
+
+  <!-- Slave Phase 2: Two parallel contexts connected via portMUX -->
+  <rect x="430" y="172" width="304" height="204" rx="6" fill="#ffffff" stroke="#216956" stroke-width="1.3"/>
+  <text x="440" y="188" font-size="9.4" font-weight="700" fill="#216956">Hai luồng chạy SONG SONG (giao nhau qua portMUX):</text>
+
+  <!-- Task nen box -->
+  <rect x="440" y="196" width="284" height="86" rx="5" fill="#e5efeb" stroke="#216956" stroke-width="1.4"/>
+  <text x="448" y="211" font-size="9" font-weight="700" fill="#216956">Task nền i2c_slave_task (thụ động chờ sự kiện bus)</text>
+  <text x="448" y="226" font-size="8.3" fill="#202c31">• Master ghi + STOP → tự gọi onReceive(n):</text>
+  <text x="456" y="239" font-size="8.1" font-family="Consolas, monospace" fill="#202c31">Wire.read() (ngoài khóa) → lưu state (trong portMUX)</text>
+  <text x="448" y="255" font-size="8.3" fill="#202c31">• Master đọc (clock stretch) → tự gọi onRequest():</text>
+  <text x="456" y="268" font-size="8.1" font-family="Consolas, monospace" fill="#202c31">đọc state (trong portMUX) → Wire.write() (ngoài khóa)</text>
+
+  <!-- portMUX bridge badge -->
+  <rect x="500" y="287" width="164" height="20" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+  <text x="582" y="301" text-anchor="middle" font-size="8.6" font-weight="700" fill="#92400e">↕ Biến chia sẻ (portMUX &lt; 1 µs)</text>
+
+  <!-- loop() box -->
+  <rect x="440" y="313" width="284" height="54" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
+  <text x="448" y="328" font-size="9" font-weight="700" fill="#202c31">Vòng loop() chính (chạy độc lập)</text>
+  <text x="448" y="342" font-size="8.3" fill="#202c31">• Vào portMUX lấy snapshot + xóa cờ dirty (&lt; 1 µs)</text>
+  <text x="448" y="356" font-size="8.3" fill="#505e64">• Ra ngoài khóa mới in Serial / cập nhật LED / màn hình</text>
+
+  <!-- Arrow down Slave Phase 3 -->
+  <line x1="582" y1="376" x2="582" y2="391" stroke="#b83b32" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <polygon points="578,389 582,395 586,389" fill="#b83b32"/>
+
+  <rect x="430" y="396" width="304" height="32" rx="5" fill="#fef2f2" stroke="#b83b32" stroke-width="1.2"/>
+  <text x="582" y="416" text-anchor="middle" font-size="9" font-weight="700" fill="#b83b32">Wire.end()  —  Hủy i2c_slave_task &amp; giải phóng chân</text>
+
+  <!-- Footer -->
+  <rect x="14" y="444" width="732" height="20" rx="5" fill="#f2f5f6"/>
+  <text x="380" y="458" text-anchor="middle" font-size="9.5" font-weight="700" fill="#202c31">Lưu ý: Cột phải áp dụng cho ESP32-S3 và ESP32-C3 · Ngoại lệ Target của ESP32 Classic được tách riêng ở Hình 14.16 và Hình 14.17</text>
+</svg>

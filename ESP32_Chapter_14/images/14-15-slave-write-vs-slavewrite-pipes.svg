@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" viewBox="0 0 760 410" font-family="Arial, sans-serif">
+  <title>Giải phẫu đường ống Wire.write so với Wire.slaveWrite ở chế độ Target (Slave) trong Arduino-ESP32 3.3.12</title>
+  <rect width="760" height="410" fill="#ffffff"/>
+
+  <text x="380" y="23" text-anchor="middle" font-size="15.2" font-weight="700" fill="#202c31">Giải phẫu ống dẫn dữ liệu bên Slave: Wire.write() vs Wire.slaveWrite()</text>
+  <text x="380" y="40" text-anchor="middle" font-size="10.8" fill="#505e64">Vì sao cùng lệnh Wire.write() lại chạy được trong onRequest(), nhưng NẰM CHẾT TRONG RAM nếu gọi ở onReceive()?</text>
+
+  <!-- PIPE 1: Wire.write() inside onRequest() -> WORKS on S3/C3 -->
+  <rect x="18" y="54" width="724" height="96" rx="8" fill="#e5efeb" stroke="#216956" stroke-width="1.8"/>
+  <rect x="30" y="62" width="290" height="20" rx="10" fill="#216956"/>
+  <text x="175" y="76" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffffff">✔ 1. Gọi Wire.write() BÊN TRONG onRequest() (S3 / C3)</text>
+  <text x="728" y="76" text-anchor="end" font-size="9.2" font-weight="700" fill="#216956">Hoạt động nhờ wrapper tự đẩy hộ!</text>
+
+  <rect x="30" y="90" width="130" height="48" rx="5" fill="#ffffff" stroke="#216956" stroke-width="1.4"/>
+  <text x="95" y="109" text-anchor="middle" font-size="9.2" font-weight="700" font-family="Consolas, monospace" fill="#216956">Wire.write(val)</text>
+  <text x="95" y="125" text-anchor="middle" font-size="8.3" fill="#505e64">Code của bạn viết</text>
+
+  <line x1="160" y1="114" x2="180" y2="114" stroke="#216956" stroke-width="2"/>
+  <polygon points="180,110 188,114 180,118" fill="#216956"/>
+
+  <rect x="188" y="90" width="118" height="48" rx="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.3"/>
+  <text x="247" y="109" text-anchor="middle" font-size="9.2" font-weight="700" fill="#202c31">txBuffer (RAM)</text>
+  <text x="247" y="125" text-anchor="middle" font-size="8.2" fill="#505e64">Chép tạm trên RAM</text>
+
+  <line x1="306" y1="114" x2="326" y2="114" stroke="#216956" stroke-width="2"/>
+  <polygon points="326,110 334,114 326,118" fill="#216956"/>
+
+  <rect x="334" y="90" width="174" height="48" rx="5" fill="#dcfce7" stroke="#216956" stroke-width="1.6"/>
+  <text x="421" y="107" text-anchor="middle" font-size="8.9" font-weight="700" fill="#216956">Wrapper onRequestService</text>
+  <text x="421" y="121" text-anchor="middle" font-size="8.3" font-family="Consolas, monospace" fill="#202c31">tự gọi slaveWrite() hộ!</text>
+  <text x="421" y="133" text-anchor="middle" font-size="7.8" fill="#505e64">(Wire.cpp dòng 658–660)</text>
+
+  <line x1="508" y1="114" x2="528" y2="114" stroke="#216956" stroke-width="2"/>
+  <polygon points="528,110 536,114 528,118" fill="#216956"/>
+
+  <rect x="536" y="90" width="194" height="48" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="633" y="109" text-anchor="middle" font-size="9.3" font-weight="700" fill="#1d4ed8">Hardware TX FIFO → SDA</text>
+  <text x="633" y="125" text-anchor="middle" font-size="8.3" fill="#216956" font-weight="700">Nhả SCL → đẩy byte ra Master ✔</text>
+
+  <!-- PIPE 2: Wire.write() inside onReceive() / loop() -> DEAD END! -->
+  <rect x="18" y="160" width="724" height="96" rx="8" fill="#fef2f2" stroke="#b83b32" stroke-width="1.8"/>
+  <rect x="30" y="168" width="336" height="20" rx="10" fill="#b83b32"/>
+  <text x="198" y="182" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffffff">✖ 2. Gọi Wire.write() ở onReceive() / setup() / loop() của Slave</text>
+  <text x="728" y="182" text-anchor="end" font-size="9.2" font-weight="700" fill="#b83b32">Bẫy chết người: KHÔNG đi ra phần cứng!</text>
+
+  <rect x="30" y="196" width="130" height="48" rx="5" fill="#ffffff" stroke="#b83b32" stroke-width="1.4"/>
+  <text x="95" y="215" text-anchor="middle" font-size="9.2" font-weight="700" font-family="Consolas, monospace" fill="#b83b32">Wire.write(val)</text>
+  <text x="95" y="231" text-anchor="middle" font-size="8.3" fill="#505e64">Gọi nhầm chỗ!</text>
+
+  <line x1="160" y1="220" x2="180" y2="220" stroke="#b83b32" stroke-width="2"/>
+  <polygon points="180,216 188,220 180,224" fill="#b83b32"/>
+
+  <rect x="188" y="196" width="118" height="48" rx="5" fill="#ffffff" stroke="#b83b32" stroke-width="1.5"/>
+  <text x="247" y="215" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b83b32">txBuffer (RAM)</text>
+  <text x="247" y="231" text-anchor="middle" font-size="8.2" fill="#b83b32">Nằm chết tại đây!</text>
+
+  <!-- Red wall / dead end -->
+  <line x1="306" y1="220" x2="328" y2="220" stroke="#b83b32" stroke-width="2" stroke-dasharray="3 2"/>
+  <rect x="334" y="196" width="396" height="48" rx="5" fill="#fee2e2" stroke="#b83b32" stroke-width="1.6"/>
+  <text x="532" y="214" text-anchor="middle" font-size="9.4" font-weight="700" fill="#b83b32">✖ CỤT ĐƯỜNG! onReceiveService không gọi slaveWrite()</text>
+  <text x="532" y="231" text-anchor="middle" font-size="8.6" fill="#202c31">Còn beginTransmission() &amp; endTransmission() bị KHÓA ở Slave mode (trả lỗi mã 4)!</text>
+
+  <!-- PIPE 3: Wire.slaveWrite() -> STRAIGHT TO HARDWARE TX FIFO -->
+  <rect x="18" y="266" width="724" height="98" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+  <rect x="30" y="274" width="346" height="20" rx="10" fill="#b45309"/>
+  <text x="203" y="288" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffffff">✔ 3. Gọi Wire.slaveWrite(buf, len) ở onReceive() / setup()</text>
+  <text x="728" y="288" text-anchor="end" font-size="9.2" font-weight="700" fill="#92400e">Bắt buộc trên ESP32 Classic Target!</text>
+
+  <rect x="30" y="302" width="166" height="50" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+  <text x="113" y="320" text-anchor="middle" font-size="9.2" font-weight="700" font-family="Consolas, monospace" fill="#92400e">Wire.slaveWrite(b, n)</text>
+  <text x="113" y="335" text-anchor="middle" font-size="8.2" fill="#505e64">Không cần beginTrans/</text>
+  <text x="113" y="346" text-anchor="middle" font-size="8.2" fill="#505e64">endTrans · bỏ qua txBuffer</text>
+
+  <!-- Long direct arrow bypassing txBuffer -->
+  <line x1="196" y1="327" x2="432" y2="327" stroke="#b45309" stroke-width="2.6"/>
+  <polygon points="432,322 442,327 432,332" fill="#b45309"/>
+  <rect x="228" y="309" width="182" height="20" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+  <text x="319" y="323" text-anchor="middle" font-size="8.6" font-weight="700" fill="#92400e">Bơm THẲNG xuống phần cứng!</text>
+  <text x="319" y="344" text-anchor="middle" font-size="8" fill="#92400e">(Riêng Classic: tự gọi i2c_ll_txfifo_rst xóa cũ)</text>
+
+  <rect x="444" y="302" width="286" height="50" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="587" y="320" text-anchor="middle" font-size="9.4" font-weight="700" fill="#1d4ed8">Hardware TX FIFO (32 B) + tx_queue</text>
+  <text x="587" y="337" text-anchor="middle" font-size="8.4" fill="#216956" font-weight="700">Nằm sẵn chờ Master kéo requestFrom() ✔</text>
+
+  <!-- Footer -->
+  <rect x="18" y="374" width="724" height="26" rx="5" fill="#f2f5f6"/>
+  <text x="380" y="391" text-anchor="middle" font-size="10" font-weight="700" fill="#202c31">Tóm gọn 1 dòng: Trong onRequest() (S3/C3) dùng Wire.write() · Ngoài onRequest() (Classic onReceive/setup) bắt buộc dùng Wire.slaveWrite()</text>
+</svg>

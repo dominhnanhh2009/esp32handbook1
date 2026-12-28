@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" font-family="Arial, sans-serif">
+  <title>Vì sao hai ESP32 giao tiếp thanh ghi cần tách hai giao dịch thay vì Repeated START</title>
+  <rect width="760" height="440" fill="#ffffff"/>
+
+  <text x="380" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Đọc thanh ghi từ một ESP32 Target: Repeated START vs tách 2 giao dịch</text>
+  <text x="380" y="42" text-anchor="middle" font-size="11" fill="#505e64">Ví dụ ESP32 A muốn đổi từ thanh ghi cũ (0x00) sang đọc thanh ghi CONTRAST (0x02) trên ESP32 B</text>
+
+  <!-- TOP PANEL: Repeated START problem with ESP32 software Target -->
+  <rect x="18" y="54" width="724" height="162" rx="9" fill="#fef2f2" stroke="#b83b32" stroke-width="1.8"/>
+  <rect x="30" y="63" width="398" height="22" rx="11" fill="#b83b32"/>
+  <text x="229" y="78" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">(A) DÙNG REPEATED START VỚI ESP32 TARGET: DỄ ĐỌC NHẦM REG CŨ</text>
+  <text x="728" y="78" text-anchor="end" font-size="9.4" font-weight="700" fill="#b83b32">Chỉ phù hợp cho IC phần cứng thật</text>
+
+  <text x="108" y="114" text-anchor="end" font-size="9.8" font-weight="700" fill="#1d4ed8">Bus I²C</text>
+  <text x="108" y="158" text-anchor="end" font-size="9.8" font-weight="700" fill="#202c31">ESP32 B</text>
+  <text x="108" y="170" text-anchor="end" font-size="8.6" fill="#505e64">(task nền)</text>
+
+  <!-- Bus Row (A) -->
+  <rect x="118" y="96" width="168" height="30" rx="5" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.4"/>
+  <text x="202" y="115" text-anchor="middle" font-size="9.4" font-weight="700" fill="#8c4411">S · 0x3C+W · [0x02]</text>
+
+  <rect x="290" y="96" width="38" height="30" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+  <text x="309" y="115" text-anchor="middle" font-size="9.6" font-weight="700" fill="#92400e">Sr</text>
+
+  <rect x="332" y="96" width="218" height="30" rx="5" fill="#ffffff" stroke="#b83b32" stroke-width="1.8"/>
+  <text x="441" y="115" text-anchor="middle" font-size="9.4" font-weight="700" fill="#b83b32">0x3C+R → Đọc ngay lập tức! · P</text>
+
+  <!-- ESP32 B Row (A) -->
+  <rect x="290" y="140" width="260" height="36" rx="5" fill="#ffffff" stroke="#b83b32" stroke-width="1.4" stroke-dasharray="4 2"/>
+  <text x="420" y="156" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b83b32">onReceive() chưa kịp chạy xong!</text>
+  <text x="420" y="169" text-anchor="middle" font-size="8.6" fill="#505e64">selectedReg vẫn là 0x00 · Classic chưa gọi slaveWrite()</text>
+
+  <rect x="558" y="140" width="170" height="36" rx="5" fill="#fee2e2" stroke="#b83b32" stroke-width="1.4"/>
+  <text x="643" y="156" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b83b32">Trả sai giá trị cũ (0x14)</text>
+  <text x="643" y="169" text-anchor="middle" font-size="8.5" fill="#505e64">thay vì CONTRAST (200)!</text>
+
+  <text x="380" y="204" text-anchor="middle" font-size="9.4" fill="#202c31">Nguyên nhân: IC thật giải mã thanh ghi bằng mạch logic (nano-giây), còn ESP32 B cần thời gian đánh thức FreeRTOS task nền (i2c_slave_task).</text>
+
+  <!-- BOTTOM PANEL: Split into 2 transactions + delay(2) -->
+  <rect x="18" y="228" width="724" height="168" rx="9" fill="#e5efeb" stroke="#216956" stroke-width="1.8"/>
+  <rect x="30" y="237" width="430" height="22" rx="11" fill="#216956"/>
+  <text x="245" y="252" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">(B) TÁCH 2 GIAO DỊCH + delay(2): ỔN ĐỊNH TRÊN MỌI TỔ HỢP 4 BOARD</text>
+  <text x="728" y="252" text-anchor="end" font-size="9.4" font-weight="700" fill="#216956">Cách dùng trong Ví dụ 2 (14.6)</text>
+
+  <text x="108" y="288" text-anchor="end" font-size="9.8" font-weight="700" fill="#1d4ed8">Bus I²C</text>
+  <text x="108" y="332" text-anchor="end" font-size="9.8" font-weight="700" fill="#202c31">ESP32 B</text>
+  <text x="108" y="344" text-anchor="end" font-size="8.6" fill="#505e64">(task nền)</text>
+
+  <!-- Bus Row (B) -->
+  <rect x="118" y="270" width="168" height="30" rx="5" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.5"/>
+  <text x="202" y="289" text-anchor="middle" font-size="9.2" font-weight="700" fill="#8c4411">1. S · 0x3C+W · [0x02] · P</text>
+
+  <rect x="292" y="270" width="212" height="30" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.4" stroke-dasharray="4 2"/>
+  <text x="398" y="289" text-anchor="middle" font-size="9.4" font-weight="700" fill="#92400e">Controller chờ delay(2) ms</text>
+
+  <rect x="510" y="270" width="218" height="30" rx="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="619" y="289" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1d4ed8">2. S · 0x3C+R → Đọc đúng 200 · N · P</text>
+
+  <!-- ESP32 B Row (B) -->
+  <rect x="292" y="314" width="212" height="40" rx="5" fill="#ffffff" stroke="#216956" stroke-width="1.8"/>
+  <text x="398" y="330" text-anchor="middle" font-size="9.2" font-weight="700" fill="#216956">onReceive() chạy xong trọn vẹn!</text>
+  <text x="398" y="344" text-anchor="middle" font-size="8.3" fill="#202c31">selectedReg=0x02 · Classic: slaveWrite(200)</text>
+
+  <rect x="510" y="314" width="218" height="40" rx="5" fill="#dcfce7" stroke="#216956" stroke-width="1.5"/>
+  <text x="619" y="330" text-anchor="middle" font-size="9" font-weight="700" fill="#216956">S3/C3 trả ở onRequest · Classic đẩy FIFO</text>
+  <text x="619" y="344" text-anchor="middle" font-size="8.6" font-weight="700" fill="#216956">Cả 4 board đều trả chính xác 200!</text>
+
+  <!-- Arrow STOP -> onReceive -->
+  <line x1="280" y1="300" x2="306" y2="314" stroke="#216956" stroke-width="1.8"/>
+
+  <text x="380" y="382" text-anchor="middle" font-size="9.4" font-weight="700" fill="#216956">Gọi trên Controller A: endTransmission(true) → delay(2) → requestFrom(0x3C, 1, true)</text>
+
+  <!-- Footer -->
+  <rect x="18" y="406" width="724" height="24" rx="5" fill="#f2f5f6"/>
+  <text x="380" y="422" text-anchor="middle" font-size="10.1" font-weight="700" fill="#202c31">Quy tắc chọn: Giao tiếp IC phần cứng thật (BMP280, DS3231…) → dùng Repeated START (14.5) · Hai ESP32 với nhau → tách 2 giao dịch (14.6)</text>
+</svg>

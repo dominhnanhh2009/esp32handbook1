@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" font-family="Arial, sans-serif">
+  <title>Bản đồ thanh ghi và luồng giao dịch của module giả tưởng MiniOLED-14 trên I2C</title>
+  <rect width="760" height="420" fill="#ffffff"/>
+
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Module giả tưởng MiniOLED-14 (0x3C): mọi thư viện thiết bị chỉ là chuỗi transaction Wire</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">Ví dụ mô phỏng có đặc tả rõ ràng trên ESP32 B — giúp hiểu cách cảm biến, màn hình OLED và IC thật giao tiếp qua thanh ghi</text>
+
+  <!-- Left: Controller API layer -->
+  <rect x="18" y="60" width="218" height="296" rx="9" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.8"/>
+  <rect x="30" y="70" width="194" height="22" rx="11" fill="#b85d19"/>
+  <text x="127" y="85" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">ESP32 A · HÀM ĐIỀU KHIỂN</text>
+
+  <rect x="30" y="104" width="194" height="50" rx="6" fill="#ffffff" stroke="#b85d19" stroke-width="1.2"/>
+  <text x="40" y="121" font-size="10" font-weight="700" font-family="Consolas, monospace" fill="#8c4411">readWhoAmI()</text>
+  <text x="40" y="136" font-size="9" fill="#505e64">Ghi [0x00] → Đọc 1 B</text>
+  <text x="40" y="148" font-size="9" font-weight="700" fill="#216956">Kỳ vọng mã định danh 0x14</text>
+
+  <rect x="30" y="162" width="194" height="50" rx="6" fill="#ffffff" stroke="#b85d19" stroke-width="1.2"/>
+  <text x="40" y="179" font-size="10" font-weight="700" font-family="Consolas, monospace" fill="#8c4411">setContrast(200)</text>
+  <text x="40" y="194" font-size="9" fill="#505e64">Ghi 2 B: [0x02, 200]</text>
+  <text x="40" y="206" font-size="9" fill="#505e64">Chỉnh độ sáng 0..255</text>
+
+  <rect x="30" y="220" width="194" height="54" rx="6" fill="#ffffff" stroke="#b85d19" stroke-width="1.2"/>
+  <text x="40" y="237" font-size="10" font-weight="700" font-family="Consolas, monospace" fill="#8c4411">writeText("HELLO")</text>
+  <text x="40" y="252" font-size="9" fill="#505e64">Ghi: [0x10, 'H','E','L','L','O']</text>
+  <text x="40" y="265" font-size="9" fill="#505e64">Tối đa 16 ký tự in ra khung</text>
+
+  <rect x="30" y="282" width="194" height="62" rx="6" fill="#fef2f2" stroke="#b83b32" stroke-width="1.2"/>
+  <text x="40" y="299" font-size="9.8" font-weight="700" fill="#b83b32">Kiểm thử phá lỗi (Edge cases)</text>
+  <text x="40" y="314" font-size="8.9" fill="#202c31">• Gọi sai địa chỉ 0x3D → NACK (2)</text>
+  <text x="40" y="327" font-size="8.9" fill="#202c31">• Ghi vào 0x00 (RO) → cờ ERR</text>
+  <text x="40" y="340" font-size="8.9" fill="#202c31">• Chuỗi &gt; 16 ký tự → cắt + cờ ERR</text>
+
+  <!-- Center arrows -->
+  <line x1="236" y1="129" x2="278" y2="129" stroke="#1d4ed8" stroke-width="2.2"/>
+  <polygon points="278,125 286,129 278,133" fill="#1d4ed8"/>
+  <line x1="286" y1="141" x2="244" y2="141" stroke="#216956" stroke-width="2.2"/>
+  <polygon points="244,137 236,141 244,145" fill="#216956"/>
+  <text x="261" y="121" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1d4ed8">I²C</text>
+
+  <line x1="236" y1="187" x2="278" y2="187" stroke="#b85d19" stroke-width="2.2"/>
+  <polygon points="278,183 286,187 278,191" fill="#b85d19"/>
+
+  <line x1="236" y1="247" x2="278" y2="247" stroke="#b85d19" stroke-width="2.2"/>
+  <polygon points="278,243 286,247 278,251" fill="#b85d19"/>
+
+  <line x1="236" y1="312" x2="278" y2="312" stroke="#b83b32" stroke-width="2" stroke-dasharray="4 2"/>
+  <polygon points="278,308 286,312 278,316" fill="#b83b32"/>
+
+  <!-- Right: Target Register Map + Simulated OLED Console -->
+  <rect x="288" y="60" width="454" height="296" rx="9" fill="#e5efeb" stroke="#216956" stroke-width="1.8"/>
+  <rect x="300" y="70" width="246" height="22" rx="11" fill="#216956"/>
+  <text x="423" y="85" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">ESP32 B · BẢN ĐỒ THANH GHI (0x3C)</text>
+  <text x="730" y="85" text-anchor="end" font-size="9.6" font-weight="700" fill="#216956">Mô hình giả tưởng</text>
+
+  <!-- Register Table inside SVG -->
+  <rect x="300" y="100" width="430" height="22" rx="4" fill="#202c31"/>
+  <text x="310" y="115" font-size="9.5" font-weight="700" fill="#ffffff">Mã Reg</text>
+  <text x="366" y="115" font-size="9.5" font-weight="700" fill="#ffffff">Tên thanh ghi</text>
+  <text x="472" y="115" font-size="9.5" font-weight="700" fill="#ffffff">Quyền</text>
+  <text x="524" y="115" font-size="9.5" font-weight="700" fill="#ffffff">Chức năng / Giá trị</text>
+
+  <rect x="300" y="124" width="430" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="310" y="140" font-size="9.4" font-family="Consolas, monospace" font-weight="700" fill="#1d4ed8">0x00</text>
+  <text x="366" y="140" font-size="9.4" font-weight="700" fill="#202c31">WHO_AM_I</text>
+  <text x="472" y="140" font-size="9.2" font-weight="700" fill="#b83b32">RO</text>
+  <text x="524" y="140" font-size="9.2" fill="#202c31">Luôn trả 0x14 (nhận diện module)</text>
+
+  <rect x="300" y="148" width="430" height="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="310" y="164" font-size="9.4" font-family="Consolas, monospace" font-weight="700" fill="#1d4ed8">0x01</text>
+  <text x="366" y="164" font-size="9.4" font-weight="700" fill="#202c31">CTRL</text>
+  <text x="472" y="164" font-size="9.2" font-weight="700" fill="#216956">RW</text>
+  <text x="524" y="164" font-size="9.2" fill="#202c31">Bit 0: 1=Bật màn hình, 0=Tắt</text>
+
+  <rect x="300" y="172" width="430" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="310" y="188" font-size="9.4" font-family="Consolas, monospace" font-weight="700" fill="#1d4ed8">0x02</text>
+  <text x="366" y="188" font-size="9.4" font-weight="700" fill="#202c31">CONTRAST</text>
+  <text x="472" y="188" font-size="9.2" font-weight="700" fill="#216956">RW</text>
+  <text x="524" y="188" font-size="9.2" fill="#202c31">Độ tương phản 0..255 (mặc định 128)</text>
+
+  <rect x="300" y="196" width="430" height="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="310" y="212" font-size="9.4" font-family="Consolas, monospace" font-weight="700" fill="#1d4ed8">0x10</text>
+  <text x="366" y="212" font-size="9.4" font-weight="700" fill="#202c31">TEXT_BUF</text>
+  <text x="472" y="212" font-size="9.2" font-weight="700" fill="#b85d19">WO</text>
+  <text x="524" y="212" font-size="9.2" fill="#202c31">Ghi 1..16 ký tự ASCII để hiển thị</text>
+
+  <rect x="300" y="220" width="430" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="310" y="236" font-size="9.4" font-family="Consolas, monospace" font-weight="700" fill="#1d4ed8">0x20</text>
+  <text x="366" y="236" font-size="9.4" font-weight="700" fill="#202c31">STATUS</text>
+  <text x="472" y="236" font-size="9.2" font-weight="700" fill="#b83b32">RO</text>
+  <text x="524" y="236" font-size="8.6" fill="#202c31">0x00=OK · 0x01=Sai reg · 0x02=RO · 0x03=Dài</text>
+
+  <!-- Simulated OLED Screen preview -->
+  <rect x="300" y="254" width="430" height="90" rx="7" fill="#1e293b" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="314" y="272" font-size="9.4" font-weight="700" fill="#94a3b8">SERIAL MONITOR CỦA ESP32 B (KHUNG MÔ PHỎNG MÀN HÌNH):</text>
+  <text x="314" y="292" font-size="11" font-family="Consolas, monospace" fill="#38bdf8">+------------------+</text>
+  <text x="314" y="309" xml:space="preserve" font-size="11" font-family="Consolas, monospace" fill="#e2e8f0">| HELLO ESP32 I2C  |  [PWR=ON CTR=200]</text>
+  <text x="314" y="326" font-size="11" font-family="Consolas, monospace" fill="#38bdf8">+------------------+  [ERR=0x00 OK]</text>
+
+  <!-- Footer -->
+  <rect x="18" y="368" width="724" height="38" rx="6" fill="#f2f5f6"/>
+  <text x="380" y="384" text-anchor="middle" font-size="10.2" font-weight="700" fill="#202c31">MiniOLED-14 là thiết bị giả tưởng phục vụ học tập — không phải đặc tả của SSD1306 ngoài đời thật</text>
+  <text x="380" y="399" text-anchor="middle" font-size="9.4" fill="#505e64">Khi gặp cảm biến thật (BMP280, MPU6050, DS3231…), bạn mở datasheet xem bảng Register Map và áp dụng y hệt mô hình này</text>
+</svg>

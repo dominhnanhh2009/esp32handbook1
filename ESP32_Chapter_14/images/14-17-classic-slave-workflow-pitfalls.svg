@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="455" viewBox="0 0 760 455" font-family="Arial, sans-serif">
+  <title>Workflow riêng và ba vấn đề nan giải đặc thù khi dùng ESP32 Classic làm I2C Target</title>
+  <rect width="760" height="455" fill="#ffffff"/>
+
+  <text x="380" y="23" text-anchor="middle" font-size="15.2" font-weight="700" fill="#202c31">Ngoại lệ ESP32 Classic Target: Workflow riêng &amp; ba vấn đề nan giải cần lường trước</text>
+  <text x="380" y="40" text-anchor="middle" font-size="10.8" fill="#505e64">Vì phần cứng Classic không có Clock Stretching và driver chỉ kích onRequest() tại ngắt STOP, mọi thứ phải nạp trước từ onReceive()</text>
+
+  <!-- TOP: CLASSIC TARGET WORKFLOW -->
+  <rect x="18" y="54" width="724" height="164" rx="9" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.8"/>
+  <rect x="30" y="63" width="320" height="22" rx="11" fill="#b85d19"/>
+  <text x="190" y="78" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">WORKFLOW BẮT BUỘC CỦA ESP32 CLASSIC TARGET</text>
+  <text x="728" y="78" text-anchor="end" font-size="9.4" font-weight="700" fill="#b83b32">Giao thức 2 pha rõ lượt (Ghi → Nghỉ → Đọc)</text>
+
+  <!-- Step 1: setup -->
+  <rect x="30" y="95" width="144" height="86" rx="6" fill="#ffffff" stroke="#b85d19" stroke-width="1.4"/>
+  <text x="102" y="111" text-anchor="middle" font-size="9.4" font-weight="700" fill="#8c4411">1. Trong setup()</text>
+  <text x="102" y="126" text-anchor="middle" font-size="8.3" font-family="Consolas, monospace" fill="#202c31">onReceive(cbRx)</text>
+  <text x="102" y="139" text-anchor="middle" font-size="8.3" font-family="Consolas, monospace" fill="#202c31">begin(ADDR,21,22)</text>
+  <text x="102" y="155" text-anchor="middle" font-size="8.3" font-weight="700" font-family="Consolas, monospace" fill="#b83b32">slaveWrite(init)</text>
+  <text x="102" y="170" text-anchor="middle" font-size="7.9" fill="#505e64">Nạp sẵn byte đầu</text>
+
+  <line x1="174" y1="138" x2="188" y2="138" stroke="#b85d19" stroke-width="2"/>
+  <polygon points="188,134 196,138 188,142" fill="#b85d19"/>
+
+  <!-- Step 2: onReceive -->
+  <rect x="196" y="95" width="194" height="86" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+  <text x="293" y="111" text-anchor="middle" font-size="9.4" font-weight="700" fill="#92400e">2. Khi Master ghi + STOP</text>
+  <text x="293" y="126" text-anchor="middle" font-size="8.8" font-weight="700" fill="#216956">onReceive() làm GẤP 3 việc:</text>
+  <text x="293" y="141" text-anchor="middle" font-size="8.2" fill="#202c31">a) Đọc nhanh Wire.read()</text>
+  <text x="293" y="154" text-anchor="middle" font-size="8.2" fill="#202c31">b) Lưu state + tính byte trả lời</text>
+  <text x="293" y="168" text-anchor="middle" font-size="8.3" font-weight="700" font-family="Consolas, monospace" fill="#b83b32">c) Gọi Wire.slaveWrite()</text>
+
+  <line x1="390" y1="138" x2="404" y2="138" stroke="#b85d19" stroke-width="2"/>
+  <polygon points="404,134 412,138 404,142" fill="#b85d19"/>
+
+  <!-- Step 3: Master waits then reads -->
+  <rect x="412" y="95" width="154" height="86" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="489" y="111" text-anchor="middle" font-size="9.4" font-weight="700" fill="#1d4ed8">3. Sau delay(2) ms</text>
+  <text x="489" y="127" text-anchor="middle" font-size="8.4" fill="#202c31">Master gọi requestFrom</text>
+  <text x="489" y="143" text-anchor="middle" font-size="8.4" font-weight="700" fill="#216956">Phần cứng Classic đẩy</text>
+  <text x="489" y="156" text-anchor="middle" font-size="8.4" font-weight="700" fill="#216956">ngay TX FIFO đã nạp!</text>
+  <text x="489" y="170" text-anchor="middle" font-size="7.9" fill="#505e64">(Không dừng SCL)</text>
+
+  <line x1="566" y1="138" x2="580" y2="138" stroke="#b83b32" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <polygon points="580,134 588,138 580,142" fill="#b83b32"/>
+
+  <!-- Step 4: onRequest late -->
+  <rect x="588" y="95" width="140" height="86" rx="6" fill="#fef2f2" stroke="#b83b32" stroke-width="1.4"/>
+  <text x="658" y="112" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b83b32">4. Sau STOP mới nổ</text>
+  <text x="658" y="128" text-anchor="middle" font-size="9" font-weight="700" font-family="Consolas, monospace" fill="#b83b32">onRequest()</text>
+  <text x="658" y="145" text-anchor="middle" font-size="8.1" fill="#505e64">Tuyệt đối luôn chạy sau</text>
+  <text x="658" y="158" text-anchor="middle" font-size="8.1" fill="#505e64">STOP (do HAL Classic),</text>
+  <text x="658" y="171" text-anchor="middle" font-size="8.1" fill="#505e64">chỉ ích cho lượt kế tiếp!</text>
+
+  <text x="380" y="206" text-anchor="middle" font-size="9.2" font-weight="700" fill="#8c4411">Song song đó: vòng loop() chính vẫn nhận snapshot qua portMUX để in Serial / cập nhật ngoại vi (không gọi slaveWrite bừa bãi từ loop!)</text>
+
+  <!-- BOTTOM: 3 THORNY PITFALLS CARDS -->
+  <text x="20" y="242" font-size="11.5" font-weight="700" fill="#b83b32">Ba vấn đề nan giải đặc thù khi dùng ESP32 Classic làm Target:</text>
+
+  <!-- Pitfall 1 -->
+  <rect x="18" y="252" width="234" height="162" rx="8" fill="#fef2f2" stroke="#b83b32" stroke-width="1.5"/>
+  <rect x="28" y="261" width="214" height="20" rx="10" fill="#b83b32"/>
+  <text x="135" y="275" text-anchor="middle" font-size="9.3" font-weight="700" fill="#ffffff">1. RACE CONDITION VỚI MASTER</text>
+  <text x="28" y="298" font-size="9" font-weight="700" fill="#202c31">onReceive() phải xong trước</text>
+  <text x="28" y="311" font-size="9" font-weight="700" fill="#202c31">khi Master gọi requestFrom()</text>
+  <text x="28" y="329" font-size="8.6" fill="#505e64">• Nếu Master dùng Repeated START</text>
+  <text x="28" y="342" font-size="8.6" fill="#505e64">  hoặc chờ không đủ lâu:</text>
+  <text x="28" y="357" font-size="8.6" font-weight="700" fill="#b83b32">• Classic bắn ra 0x00 / byte cũ</text>
+  <text x="28" y="370" font-size="8.6" font-weight="700" fill="#b83b32">  nhưng bus VẪN trả ACK!</text>
+  <text x="28" y="388" font-size="8.4" fill="#216956" font-weight="700">→ Bắt buộc: STOP + delay(2) ms</text>
+  <text x="28" y="401" font-size="8.4" fill="#216956">  và giữ onReceive() thật gọn.</text>
+
+  <!-- Pitfall 2 -->
+  <rect x="263" y="252" width="234" height="162" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="273" y="261" width="214" height="20" rx="10" fill="#b45309"/>
+  <text x="380" y="275" text-anchor="middle" font-size="9.3" font-weight="700" fill="#ffffff">2. KHÔNG ĐỌC "TƯƠI" TỨC THÌ</text>
+  <text x="273" y="298" font-size="9" font-weight="700" fill="#202c31">Không thể tính dữ liệu đúng</text>
+  <text x="273" y="311" font-size="9" font-weight="700" fill="#202c31">khoảnh khắc Master hỏi đọc</text>
+  <text x="273" y="329" font-size="8.6" fill="#505e64">• Nếu Master gọi thẳng requestFrom</text>
+  <text x="273" y="342" font-size="8.6" fill="#505e64">  không gửi mã lệnh trước:</text>
+  <text x="273" y="357" font-size="8.6" fill="#92400e">• Classic chỉ trả được giá trị đã</text>
+  <text x="273" y="370" font-size="8.6" fill="#92400e">  nạp sẵn từ trước (có thể đã cũ).</text>
+  <text x="273" y="388" font-size="8.4" fill="#216956" font-weight="700">→ Nếu cần Slave đọc "tươi" linh hoạt,</text>
+  <text x="273" y="401" font-size="8.4" fill="#216956">  hãy ưu tiên dùng ESP32-S3 hoặc C3.</text>
+
+  <!-- Pitfall 3 -->
+  <rect x="508" y="252" width="234" height="162" rx="8" fill="#fef2f2" stroke="#b83b32" stroke-width="1.5"/>
+  <rect x="518" y="261" width="214" height="20" rx="10" fill="#b83b32"/>
+  <text x="625" y="275" text-anchor="middle" font-size="9.3" font-weight="700" fill="#ffffff">3. BẪY RESET TX FIFO TRONG loop()</text>
+  <text x="518" y="298" font-size="9" font-weight="700" fill="#202c31">slaveWrite() trên Classic tự</text>
+  <text x="518" y="311" font-size="9" font-weight="700" fill="#202c31">gọi i2c_ll_txfifo_rst() xóa FIFO!</text>
+  <text x="518" y="329" font-size="8.6" fill="#505e64">• Nếu loop() gọi slaveWrite() liên</text>
+  <text x="518" y="342" font-size="8.6" fill="#505e64">  tục đúng lúc Master đang đọc:</text>
+  <text x="518" y="357" font-size="8.6" font-weight="700" fill="#b83b32">• Khung dữ liệu bị cắt ngang hoặc</text>
+  <text x="518" y="370" font-size="8.6" font-weight="700" fill="#b83b32">  lệch byte giữa chừng!</text>
+  <text x="518" y="388" font-size="8.4" fill="#216956" font-weight="700">→ Chỉ gọi slaveWrite() theo lượt</text>
+  <text x="518" y="401" font-size="8.4" fill="#216956">  (ngay trong onReceive hoặc setup).</text>
+
+  <!-- Footer -->
+  <rect x="18" y="424" width="724" height="23" rx="5" fill="#f2f5f6"/>
+  <text x="380" y="439" text-anchor="middle" font-size="9.7" font-weight="700" fill="#202c31">Lời khuyên thực tế: ESP32 Classic làm Controller (Master) hoàn toàn xuất sắc; chỉ khi đóng vai Target (Slave) mới có ngoại lệ này</text>
+</svg>

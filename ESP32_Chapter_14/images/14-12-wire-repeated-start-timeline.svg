@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="450" viewBox="0 0 760 450" font-family="Arial, sans-serif">
+  <title>Biểu đồ thời gian đồng trục cho luồng Master Repeated START endTransmission(false) nối tiếp requestFrom với 1 dải bus ngang duy nhất</title>
+  <rect width="760" height="450" fill="#ffffff"/>
+
+  <text x="380" y="23" text-anchor="middle" font-size="15.2" font-weight="700" fill="#202c31">Master Luồng 3 — Ghi-rồi-đọc bằng Repeated START: endTransmission(false) + requestFrom()</text>
+  <text x="380" y="40" text-anchor="middle" font-size="10.8" fill="#505e64">Cùng hệ trục với Hình 14.10 &amp; 14.11: dải tín hiệu S và Sr nối đuôi nhau trên 1 hàng ngang, không có STOP ở giữa</text>
+
+  <!-- Legend -->
+  <rect x="92" y="49" width="12" height="12" rx="2" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.4"/>
+  <text x="109" y="59" font-size="9.4" font-weight="700" fill="#8c4411">Master kéo SDA</text>
+  <rect x="212" y="49" width="12" height="12" rx="2" fill="#e5efeb" stroke="#216956" stroke-width="1.4"/>
+  <text x="229" y="59" font-size="9.4" font-weight="700" fill="#216956">Target kéo SDA (ACK / Byte)</text>
+  <rect x="394" y="49" width="12" height="12" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+  <text x="411" y="59" font-size="9.4" font-weight="700" fill="#92400e">START (S) / Repeated START (Sr)</text>
+  <rect x="596" y="49" width="12" height="12" rx="2" fill="#fee2e2" stroke="#b83b32" stroke-width="1.4"/>
+  <text x="613" y="59" font-size="9.4" font-weight="700" fill="#b83b32">NACK / STOP</text>
+
+  <!-- ROW 1: MASTER CPU + RAM -->
+  <rect x="18" y="69" width="724" height="96" rx="8" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.5"/>
+  <rect x="28" y="76" width="212" height="18" rx="9" fill="#b85d19"/>
+  <text x="134" y="89" text-anchor="middle" font-size="9.4" font-weight="700" fill="#ffffff">1. CONTROLLER (MASTER) · CPU + RAM</text>
+
+  <rect x="28" y="101" width="90" height="54" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+  <text x="73" y="116" text-anchor="middle" font-size="8.8" font-weight="700" fill="#202c31">beginTrans</text>
+  <text x="73" y="129" text-anchor="middle" font-size="8.6" font-family="Consolas, monospace" fill="#1d4ed8">(0x3C)</text>
+  <text x="73" y="144" text-anchor="middle" font-size="8" fill="#505e64">Giữ lock</text>
+
+  <rect x="122" y="101" width="66" height="54" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+  <text x="155" y="118" text-anchor="middle" font-size="8.8" font-weight="700" fill="#202c31">write</text>
+  <text x="155" y="131" text-anchor="middle" font-size="8.6" font-family="Consolas, monospace" fill="#1d4ed8">(0x00)</text>
+  <text x="155" y="144" text-anchor="middle" font-size="8" fill="#505e64">RAM txBuf</text>
+
+  <rect x="192" y="101" width="94" height="54" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+  <text x="239" y="116" text-anchor="middle" font-size="8.7" font-weight="700" fill="#92400e">endTrans</text>
+  <text x="239" y="129" text-anchor="middle" font-size="8.6" font-family="Consolas, monospace" fill="#b45309">(false)</text>
+  <text x="239" y="144" text-anchor="middle" font-size="8" font-weight="700" fill="#92400e">nonStop=true!</text>
+
+  <rect x="290" y="101" width="364" height="54" rx="5" fill="#fffbeb" stroke="#b85d19" stroke-width="2"/>
+  <text x="472" y="117" text-anchor="middle" font-size="9.6" font-weight="700" fill="#8c4411">Wire.requestFrom(0x3C, 1, true)  —  BLOCK (tối đa 50 ms)</text>
+  <text x="472" y="132" text-anchor="middle" font-size="8.5" fill="#202c31">Bắn nguyên tử i2c_master_transmit_receive(): Write → Sr → Read → STOP</text>
+  <text x="472" y="146" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b83b32">Bắt buộc gọi liền ngay sau endTransmission(false) với ĐÚNG cùng địa chỉ 0x3C!</text>
+
+  <rect x="658" y="101" width="74" height="54" rx="5" fill="#e5efeb" stroke="#216956" stroke-width="1.5"/>
+  <text x="695" y="118" text-anchor="middle" font-size="9" font-weight="700" fill="#216956">Wire.read()</text>
+  <text x="695" y="132" text-anchor="middle" font-size="8" fill="#505e64">Rút từ RAM</text>
+  <text x="695" y="145" text-anchor="middle" font-size="8" font-weight="700" fill="#216956">Non-block</text>
+
+  <!-- Alignment lines -->
+  <line x1="290" y1="155" x2="290" y2="255" stroke="#b85d19" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <line x1="454" y1="249" x2="454" y2="338" stroke="#b45309" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <line x1="654" y1="155" x2="654" y2="255" stroke="#b83b32" stroke-width="1.4" stroke-dasharray="3 3"/>
+
+  <!-- ROW 2: PHYSICAL BUS (1 SINGLE HORIZONTAL STRIP S -> Sr -> P!) -->
+  <rect x="18" y="175" width="724" height="84" rx="8" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="28" y="182" width="314" height="18" rx="9" fill="#1d4ed8"/>
+  <text x="185" y="195" text-anchor="middle" font-size="9.4" font-weight="700" fill="#ffffff">2. DÂY BUS SCL / SDA (S VÀ Sr NỐI ĐUÔI 1 HÀNG NGANG)</text>
+
+  <!-- Bus Idle Left (covers beginTrans + write + endTrans(false)!) -->
+  <rect x="28" y="207" width="258" height="42" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="157" y="225" text-anchor="middle" font-size="9.6" font-weight="700" fill="#475569">BUS VẪN RẢNH (SCL = H, SDA = H)</text>
+  <text x="157" y="240" text-anchor="middle" font-size="8.3" fill="#92400e">Kể cả endTransmission(false) cũng CHƯA phát ra dây!</text>
+
+  <!-- SINGLE HORIZONTAL STRIP: x=290 to x=654 (total width = 364px!) -->
+  <!-- S(19) + 0x3C+W(46) + A(18) + 0x00(34) + A(18) + Sr(24) + 0x3C+R(46) + A(18) + Byte(42) + N(20) + P(21) + 10 gaps*3=30 => ~336..364px -->
+  <g font-size="8.8" font-weight="700" text-anchor="middle">
+    <rect x="290" y="207" width="20" height="42" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+    <text x="300" y="232" fill="#92400e">S</text>
+
+    <rect x="313" y="207" width="48" height="42" rx="3" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.4"/>
+    <text x="337" y="226" fill="#8c4411">0x3C+W</text>
+    <text x="337" y="239" font-size="7.4" font-weight="400" fill="#505e64">Mst</text>
+
+    <rect x="364" y="207" width="20" height="42" rx="3" fill="#e5efeb" stroke="#216956" stroke-width="1.5"/>
+    <text x="374" y="226" fill="#216956">A</text>
+    <text x="374" y="239" font-size="7" fill="#216956">Slv</text>
+
+    <rect x="387" y="207" width="36" height="42" rx="3" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.4"/>
+    <text x="405" y="226" fill="#8c4411">0x00</text>
+    <text x="405" y="239" font-size="7.4" font-weight="400" fill="#505e64">Reg</text>
+
+    <rect x="426" y="207" width="20" height="42" rx="3" fill="#e5efeb" stroke="#216956" stroke-width="1.5"/>
+    <text x="436" y="226" fill="#216956">A</text>
+    <text x="436" y="239" font-size="7" fill="#216956">Slv</text>
+
+    <rect x="449" y="207" width="26" height="42" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="462" y="226" fill="#92400e">Sr</text>
+    <text x="462" y="239" font-size="7" fill="#92400e">Đổi</text>
+
+    <rect x="478" y="207" width="48" height="42" rx="3" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.4"/>
+    <text x="502" y="226" fill="#8c4411">0x3C+R</text>
+    <text x="502" y="239" font-size="7.4" font-weight="400" fill="#505e64">Mst</text>
+
+    <rect x="529" y="207" width="20" height="42" rx="3" fill="#e5efeb" stroke="#216956" stroke-width="1.5"/>
+    <text x="539" y="226" fill="#216956">A</text>
+    <text x="539" y="239" font-size="7" fill="#216956">Slv</text>
+
+    <rect x="552" y="207" width="46" height="42" rx="3" fill="#e5efeb" stroke="#216956" stroke-width="1.6"/>
+    <text x="575" y="226" fill="#216956">Byte</text>
+    <text x="575" y="239" font-size="7.4" fill="#216956">Slv kéo</text>
+
+    <rect x="601" y="207" width="24" height="42" rx="3" fill="#fdf8f3" stroke="#b83b32" stroke-width="1.5"/>
+    <text x="613" y="226" fill="#b83b32">N</text>
+    <text x="613" y="239" font-size="7" fill="#b83b32">Mst</text>
+
+    <rect x="628" y="207" width="24" height="42" rx="3" fill="#fee2e2" stroke="#b83b32" stroke-width="1.6"/>
+    <text x="640" y="232" fill="#b83b32">P</text>
+  </g>
+
+  <!-- Bus Idle Right -->
+  <rect x="658" y="207" width="74" height="42" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="695" y="225" text-anchor="middle" font-size="8.6" font-weight="700" fill="#475569">BUS RẢNH</text>
+  <text x="695" y="239" text-anchor="middle" font-size="7.8" fill="#64748b">Đọc RAM</text>
+
+  <!-- ROW 3: HARDWARE IC TARGET REACTION -->
+  <rect x="18" y="269" width="724" height="98" rx="8" fill="#e5efeb" stroke="#216956" stroke-width="1.5"/>
+  <rect x="28" y="276" width="356" height="18" rx="9" fill="#216956"/>
+  <text x="206" y="289" text-anchor="middle" font-size="9.4" font-weight="700" fill="#ffffff">3. TARGET (IC PHẦN CỨNG THẬT: BMP280, DS3231…) · PHẢN ỨNG TỨC THÌ</text>
+
+  <rect x="28" y="301" width="258" height="54" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <text x="157" y="324" text-anchor="middle" font-size="9.2" fill="#64748b">IC Target đang rảnh chờ địa chỉ 0x3C</text>
+  <text x="157" y="340" text-anchor="middle" font-size="8.3" fill="#64748b">(chưa thấy tín hiệu gì trên dây)</text>
+
+  <rect x="290" y="301" width="158" height="54" rx="5" fill="#ffffff" stroke="#216956" stroke-width="1.4"/>
+  <text x="369" y="319" text-anchor="middle" font-size="9.1" font-weight="700" fill="#216956">Kéo [A] + chốt con trỏ</text>
+  <text x="369" y="334" text-anchor="middle" font-size="8.5" fill="#202c31">Mạch số chốt reg = 0x00</text>
+  <text x="369" y="347" text-anchor="middle" font-size="8.1" fill="#216956">ngay trong nano-giây!</text>
+
+  <circle cx="454" cy="328" r="5" fill="#b45309"/>
+  <rect x="462" y="301" width="190" height="54" rx="5" fill="#dcfce7" stroke="#216956" stroke-width="1.8"/>
+  <text x="557" y="319" text-anchor="middle" font-size="9.1" font-weight="700" fill="#216956">Gặp Sr → đổi sang chiều phát</text>
+  <text x="557" y="334" text-anchor="middle" font-size="8.5" fill="#202c31">Kéo [A], lập tức đẩy [Byte] của reg 0x00</text>
+  <text x="557" y="347" text-anchor="middle" font-size="8.1" fill="#505e64">Thấy Master phát NACK → nhả SDA</text>
+
+  <rect x="658" y="301" width="74" height="54" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <text x="695" y="324" text-anchor="middle" font-size="8.6" fill="#64748b">Kết thúc</text>
+  <text x="695" y="339" text-anchor="middle" font-size="8" fill="#64748b">chờ phiên sau</text>
+
+  <!-- Foreground dashed vertical trigger line from Sr to Target read phase -->
+  <line x1="454" y1="249" x2="454" y2="323" stroke="#b45309" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+  <!-- Context Usage Box -->
+  <rect x="18" y="376" width="724" height="64" rx="6" fill="#f2f5f6" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="30" y="393" font-size="10" font-weight="700" fill="#202c31">Khi nào dùng Repeated START — và khi nào KHÔNG nên dùng?</text>
+  <text x="30" y="409" font-size="9.1" fill="#202c31">• Dùng làm chuẩn mặc định khi đọc thanh ghi từ IC phần cứng thật (BMP280, DS3231, MPU6050…): giữ nguyên quyền bus trong 1 giao dịch nguyên tử (mục 14.5).</text>
+  <text x="30" y="424" font-size="9.1" fill="#b83b32" font-weight="700">• Với Target là một ESP32 khác chạy phần mềm: tách 2 giao dịch (Hình 14.10 → delay(2) → Hình 14.11) để onReceive() kịp chạy xong (xem Hình 14.20).</text>
+</svg>

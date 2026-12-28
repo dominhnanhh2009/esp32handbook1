@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" font-family="Arial, sans-serif">
+  <title>Bản đồ quyền hạn và bộ đệm của lớp TwoWire: phần dùng chung, chỉ Master và chỉ Slave</title>
+  <rect width="760" height="440" fill="#ffffff"/>
+
+  <text x="380" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Bản đồ lớp Wire (TwoWire): cùng một đối tượng nhưng tách rõ 3 vùng hàm</text>
+  <text x="380" y="42" text-anchor="middle" font-size="11" fill="#505e64">Nguồn gốc gây lú của Wire: gộp chung Master và Slave vào 1 class — xem bản đồ này để biết chính xác vai trò nào gọi hàm nào</text>
+
+  <!-- TOP: SHARED ZONE -->
+  <rect x="18" y="54" width="724" height="96" rx="9" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="30" y="63" width="290" height="22" rx="11" fill="#1d4ed8"/>
+  <text x="175" y="78" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">PHẦN DÙNG CHUNG (CẢ MASTER &amp; SLAVE)</text>
+  <text x="728" y="78" text-anchor="end" font-size="9.6" font-weight="700" fill="#1d4ed8">Bộ đệm mặc định: 128 B RAM mỗi chiều</text>
+
+  <rect x="30" y="93" width="218" height="46" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="40" y="109" font-size="9.8" font-weight="700" font-family="Consolas, monospace" fill="#1d4ed8">Wire.available() / read()</text>
+  <text x="40" y="123" font-size="8.9" fill="#202c31">Rút dần byte từ rxBuffer trên RAM</text>
+  <text x="40" y="134" font-size="8.5" fill="#505e64">(Master: sau requestFrom · Slave: trong onReceive)</text>
+
+  <rect x="260" y="93" width="224" height="46" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="270" y="109" font-size="9.8" font-weight="700" font-family="Consolas, monospace" fill="#1d4ed8">Wire.setTimeOut(ms) / end()</text>
+  <text x="270" y="123" font-size="8.9" fill="#202c31">Đặt timeout (mặc định 50 ms) · Dừng bus</text>
+  <text x="270" y="134" font-size="8.5" fill="#505e64">Gọi end() trước khi đổi chân hoặc đổi vai trò</text>
+
+  <rect x="496" y="93" width="234" height="46" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="506" y="109" font-size="9.8" font-weight="700" font-family="Consolas, monospace" fill="#1d4ed8">setBufferSize() / flush()</text>
+  <text x="506" y="123" font-size="8.9" fill="#202c31">Đổi cỡ đệm (&gt;= 32 B) trước begin()</text>
+  <text x="506" y="134" font-size="8.5" fill="#b83b32">flush() chỉ xóa đệm RAM (khác Serial.flush!)</text>
+
+  <!-- BOTTOM LEFT: CONTROLLER (MASTER) ONLY -->
+  <rect x="18" y="162" width="354" height="238" rx="9" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.8"/>
+  <rect x="30" y="171" width="176" height="22" rx="11" fill="#b85d19"/>
+  <text x="118" y="186" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffffff">CHỈ CONTROLLER (MASTER)</text>
+  <text x="358" y="186" text-anchor="end" font-size="9.1" font-weight="700" fill="#8c4411">Chủ động gọi trong loop()</text>
+
+  <rect x="30" y="201" width="330" height="38" rx="6" fill="#ffffff" stroke="#b85d19" stroke-width="1.2"/>
+  <text x="40" y="217" font-size="9.8" font-weight="700" font-family="Consolas, monospace" fill="#8c4411">Wire.begin(sda, scl, freq) · setClock()</text>
+  <text x="40" y="231" font-size="8.8" fill="#505e64">Khởi tạo Master (100 kHz mặc định) · chỉ Master mới chỉnh xung SCL</text>
+
+  <rect x="30" y="246" width="330" height="52" rx="6" fill="#ffffff" stroke="#b85d19" stroke-width="1.2"/>
+  <text x="40" y="262" font-size="9.6" font-weight="700" font-family="Consolas, monospace" fill="#8c4411">beginTransmission() → write() → endTransmission()</text>
+  <text x="40" y="276" font-size="8.8" fill="#202c31">Chuẩn bị địa chỉ + đổ txBuffer trên RAM → endTransmission(true)</text>
+  <text x="40" y="289" font-size="8.8" fill="#202c31">mới phát ra dây (hoặc false giữ bus chờ requestFrom bên dưới)</text>
+
+  <rect x="30" y="305" width="330" height="44" rx="6" fill="#ffffff" stroke="#b85d19" stroke-width="1.2"/>
+  <text x="40" y="321" font-size="9.8" font-weight="700" font-family="Consolas, monospace" fill="#8c4411">Wire.requestFrom(addr, len, sendStop)</text>
+  <text x="40" y="336" font-size="8.8" fill="#202c31">Phát S (hoặc Sr) + Addr(R), chờ nhận đủ len byte vào rxBuffer</text>
+
+  <rect x="30" y="357" width="330" height="32" rx="5" fill="#fef2f2" stroke="#b83b32" stroke-width="1.2"/>
+  <text x="195" y="377" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b83b32">✖ Gọi các hàm Master khi đang ở Slave mode → lỗi mã 4 / bị bỏ qua!</text>
+
+  <!-- BOTTOM RIGHT: TARGET (SLAVE) ONLY -->
+  <rect x="388" y="162" width="354" height="238" rx="9" fill="#e5efeb" stroke="#216956" stroke-width="1.8"/>
+  <rect x="400" y="171" width="154" height="22" rx="11" fill="#216956"/>
+  <text x="477" y="186" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffffff">CHỈ TARGET (SLAVE)</text>
+  <text x="728" y="186" text-anchor="end" font-size="9.1" font-weight="700" fill="#216956">Thụ động trong i2c_slave_task</text>
+
+  <rect x="400" y="201" width="330" height="44" rx="6" fill="#ffffff" stroke="#216956" stroke-width="1.2"/>
+  <text x="410" y="217" font-size="9.6" font-weight="700" font-family="Consolas, monospace" fill="#216956">onReceive(cb) · onRequest(cb) → begin(addr, …)</text>
+  <text x="410" y="232" font-size="8.8" fill="#505e64">Đăng ký 2 callback TRƯỚC, rồi gọi begin(addr, sda, scl, freq)</text>
+
+  <rect x="400" y="252" width="330" height="46" rx="6" fill="#ffffff" stroke="#216956" stroke-width="1.2"/>
+  <text x="410" y="268" font-size="9.8" font-weight="700" font-family="Consolas, monospace" fill="#216956">Wire.write(…)  [CHỈ TRONG onRequest()!]</text>
+  <text x="410" y="283" font-size="8.8" fill="#202c31">Chép vào txBuffer → cuối onRequest() driver tự đẩy ra TX FIFO (S3/C3)</text>
+
+  <rect x="400" y="305" width="330" height="44" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.4"/>
+  <text x="410" y="321" font-size="9.8" font-weight="700" font-family="Consolas, monospace" fill="#92400e">Wire.slaveWrite(buf, len)</text>
+  <text x="410" y="336" font-size="8.8" fill="#92400e">Đẩy THẲNG vào Hardware TX FIFO (bắt buộc cho Classic ở onReceive)</text>
+
+  <rect x="400" y="357" width="330" height="32" rx="5" fill="#fef2f2" stroke="#b83b32" stroke-width="1.2"/>
+  <text x="565" y="377" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b83b32">✖ Slave KHÔNG dùng beginTransmission() / endTransmission()!</text>
+
+  <!-- Footer -->
+  <rect x="18" y="408" width="724" height="24" rx="5" fill="#f2f5f6"/>
+  <text x="380" y="424" text-anchor="middle" font-size="10.2" font-weight="700" fill="#202c31">Ghi nhớ nhanh: Một đối tượng Wire tại một thời điểm chỉ đóng ĐÚNG 1 vai trò (Master hoặc Slave) tùy overload Wire.begin() bạn gọi</text>
+</svg>
