@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="456" viewBox="0 0 760 456" font-family="Arial, sans-serif">
+  <title>Bản đồ bộ SPI người dùng, bẫy tên bus và chân mặc định trên bốn board mục tiêu</title>
+  <rect width="760" height="456" fill="#ffffff"/>
+
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Bản đồ SPI trên bốn board mục tiêu (Arduino-ESP32 3.3.12 · Chương 02)</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">SPI0 &amp; SPI1 dành riêng cho Flash/PSRAM (Chương 04) · Chỉ dùng đối tượng SPI mặc định cho thống nhất cả 4 board</text>
+
+  <!-- Card 1: ESP32 Classic -->
+  <rect x="18" y="56" width="354" height="162" rx="9" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.8"/>
+  <rect x="30" y="66" width="166" height="22" rx="11" fill="#b85d19"/>
+  <text x="113" y="81" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">2 BUS · VSPI (SPI) &amp; HSPI</text>
+  <text x="358" y="81" text-anchor="end" font-size="9.6" font-weight="700" fill="#505e64">min ~153 Hz</text>
+
+  <text x="32" y="108" font-size="13.2" font-weight="700" fill="#202c31">ESP32 Classic (D0WD-V3 · 30P)</text>
+  <text x="32" y="126" font-size="10.2" font-family="Consolas, monospace" fill="#202c31">SCK=18  MISO=19  MOSI=23  CS=5</text>
+  <text x="32" y="143" font-size="9.6" fill="#505e64">Đối tượng mặc định SPI gắn với VSPI (SPI3)</text>
+
+  <rect x="32" y="154" width="326" height="52" rx="6" fill="#ffffff" stroke="#b85d19" stroke-width="1.2"/>
+  <text x="44" y="170" font-size="9.6" font-weight="700" fill="#8c4411">Lưu ý phần cứng:</text>
+  <text x="44" y="185" font-size="9.2" fill="#202c31">• GPIO5 là strapping pin (cần HIGH lúc boot — khớp CS nghỉ!).</text>
+  <text x="44" y="199" font-size="9.2" fill="#b83b32">• Bus phụ HSPI mặc định đụng GPIO12 (strapping nguồn Flash).</text>
+
+  <!-- Card 2: ESP32-S3 DevKit N16R8 -->
+  <rect x="388" y="56" width="354" height="162" rx="9" fill="#e5efeb" stroke="#216956" stroke-width="1.8"/>
+  <rect x="400" y="66" width="166" height="22" rx="11" fill="#216956"/>
+  <text x="483" y="81" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">2 BUS · FSPI (SPI) &amp; HSPI</text>
+  <text x="728" y="81" text-anchor="end" font-size="9.6" font-weight="700" fill="#b83b32">min 78,1 kHz!</text>
+
+  <text x="402" y="108" font-size="13.2" font-weight="700" fill="#202c31">ESP32-S3 DevKit N16R8</text>
+  <text x="402" y="126" font-size="10.2" font-family="Consolas, monospace" fill="#202c31">SCK=12  MISO=13  MOSI=11  CS=10</text>
+  <text x="402" y="143" font-size="9.6" fill="#505e64">Đối tượng mặc định SPI gắn với FSPI (SPI2); không có VSPI</text>
+
+  <rect x="402" y="154" width="326" height="52" rx="6" fill="#ffffff" stroke="#216956" stroke-width="1.2"/>
+  <text x="414" y="170" font-size="9.6" font-weight="700" fill="#216956">Lưu ý phần cứng:</text>
+  <text x="414" y="185" font-size="9.2" fill="#202c31">• Né sạch Octal PSRAM (35–37), USB (19/20) và strapping.</text>
+  <text x="414" y="199" font-size="9.2" fill="#505e64">• Bus phụ HSPI (SPI3) không có chân mặc định → phải truyền chân.</text>
+
+  <!-- Card 3: ESP32-S3 SuperMini N4R2 -->
+  <rect x="18" y="230" width="354" height="162" rx="9" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="30" y="240" width="166" height="22" rx="11" fill="#1d4ed8"/>
+  <text x="113" y="255" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">2 BUS · FSPI (SPI) &amp; HSPI</text>
+  <text x="358" y="255" text-anchor="end" font-size="9.6" font-weight="700" fill="#b83b32">min 78,1 kHz!</text>
+
+  <text x="32" y="282" font-size="13.2" font-weight="700" fill="#202c31">ESP32-S3 SuperMini N4R2</text>
+  <text x="32" y="300" font-size="10.2" font-family="Consolas, monospace" fill="#202c31">SCK=12  MISO=13  MOSI=11  CS=10</text>
+  <text x="32" y="317" font-size="9.6" fill="#505e64">Cả 4 chân GPIO10–13 nằm thẳng hàng trên header trái</text>
+
+  <rect x="32" y="328" width="326" height="52" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="44" y="344" font-size="9.6" font-weight="700" fill="#1d4ed8">Lưu ý phần cứng:</text>
+  <text x="44" y="359" font-size="9.2" fill="#202c31">• Đồng nhất hoàn toàn mã nguồn &amp; chân với S3 DevKit N16R8.</text>
+  <text x="44" y="373" font-size="9.2" fill="#505e64">• Khi cần thêm CS2 trên header: dùng GPIO4, GPIO5 hoặc GPIO6.</text>
+
+  <!-- Card 4: ESP32-C3 SuperMini -->
+  <rect x="388" y="230" width="354" height="162" rx="9" fill="#fffaf9" stroke="#b83b32" stroke-width="1.8"/>
+  <rect x="400" y="240" width="176" height="22" rx="11" fill="#b83b32"/>
+  <text x="488" y="255" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">CHỈ 1 BUS · FSPI (KHÔNG HSPI)</text>
+  <text x="728" y="255" text-anchor="end" font-size="9.6" font-weight="700" fill="#b83b32">min 78,1 kHz!</text>
+
+  <text x="402" y="282" font-size="13.2" font-weight="700" fill="#202c31">ESP32-C3 SuperMini</text>
+  <text x="402" y="300" font-size="10.2" font-family="Consolas, monospace" fill="#202c31">SCK=4   MISO=5   MOSI=6   CS=7</text>
+  <text x="402" y="317" font-size="9.6" fill="#505e64">Bẫy: tạo SPIClass mySpi; mặc định gọi HSPI → luôn lỗi trên C3!</text>
+
+  <rect x="402" y="328" width="326" height="52" rx="6" fill="#ffffff" stroke="#b83b32" stroke-width="1.2"/>
+  <text x="414" y="344" font-size="9.6" font-weight="700" fill="#b83b32">Lưu ý ghép chung I²C (Chương 02 &amp; 14):</text>
+  <text x="414" y="359" font-size="9.2" fill="#202c31">• GPIO5/6 là MISO/MOSI mặc định — trùng cặp I²C thay thế Ch. 14.</text>
+  <text x="414" y="373" font-size="9.2" fill="#505e64">• Nếu dùng đồng thời cả SPI lẫn I²C: đổi I²C sang GPIO1/GPIO3.</text>
+
+  <!-- Footer -->
+  <rect x="18" y="404" width="724" height="40" rx="6" fill="#f2f5f6"/>
+  <text x="380" y="421" text-anchor="middle" font-size="10" font-weight="700" fill="#202c31">Tất cả chân SPI trong Arduino-ESP32 đi qua GPIO Matrix: chạy ổn định 1–10 MHz trên dây Dupont, tối đa ~26 MHz full-duplex trên PCB ngắn.</text>
+  <text x="380" y="436" text-anchor="middle" font-size="9.5" fill="#505e64">Tuyệt đối không dùng chân input-only (GPIO34–39 trên Classic) cho SCK, MOSI hoặc CS (nhưng vẫn có thể dùng cho MISO nếu cần).</text>
+</svg>

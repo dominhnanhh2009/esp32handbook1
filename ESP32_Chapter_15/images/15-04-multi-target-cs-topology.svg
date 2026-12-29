@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="385" viewBox="0 0 760 385" font-family="Arial, sans-serif">
+  <title>Topology 1 Controller chia sẻ bus SPI với nhiều Target bằng các chân CS riêng</title>
+  <rect width="760" height="385" fill="#ffffff"/>
+
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Chia sẻ bus SPI: dùng chung 3 đường dữ liệu + mỗi Target một chân CS riêng</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">Tại mỗi thời điểm chỉ kéo duy nhất MỘT chân CS xuống LOW; mọi Target còn lại giữ MISO ở trạng thái Hi-Z</text>
+
+  <!-- Controller -->
+  <rect x="24" y="72" width="186" height="236" rx="10" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.8"/>
+  <rect x="38" y="84" width="158" height="22" rx="11" fill="#b85d19"/>
+  <text x="117" y="99" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">ESP32 (CONTROLLER)</text>
+
+  <!-- Controller pin pills -->
+  <g font-family="Consolas, monospace" font-size="10" font-weight="700">
+    <rect x="132" y="122" width="68" height="22" rx="4" fill="#eff6ff" stroke="#1d4ed8"/>
+    <text x="166" y="137" text-anchor="middle" fill="#1d4ed8">SCK</text>
+
+    <rect x="132" y="152" width="68" height="22" rx="4" fill="#fef3c7" stroke="#b85d19"/>
+    <text x="166" y="167" text-anchor="middle" fill="#8c4411">MOSI</text>
+
+    <rect x="132" y="182" width="68" height="22" rx="4" fill="#e5efeb" stroke="#216956"/>
+    <text x="166" y="197" text-anchor="middle" fill="#216956">MISO</text>
+
+    <rect x="132" y="218" width="68" height="20" rx="4" fill="#fee2e2" stroke="#b83b32"/>
+    <text x="166" y="232" text-anchor="middle" fill="#b83b32">CS1 = L</text>
+
+    <rect x="132" y="246" width="68" height="20" rx="4" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="166" y="260" text-anchor="middle" fill="#475569">CS2 = H</text>
+
+    <rect x="132" y="274" width="68" height="20" rx="4" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="166" y="288" text-anchor="middle" fill="#475569">CS3 = H</text>
+  </g>
+  <text x="38" y="137" font-size="9.4" fill="#505e64">3 dây chung</text>
+  <text x="38" y="151" font-size="9.4" fill="#505e64">cho cả bus</text>
+  <text x="38" y="232" font-size="9.4" fill="#b83b32" font-weight="700">GPIO chọn</text>
+  <text x="38" y="246" font-size="9.2" fill="#505e64">riêng từng IC</text>
+  <text x="38" y="260" font-size="9.2" fill="#505e64">(tốn N chân)</text>
+
+  <!-- Shared 3 bus rails -->
+  <line x1="200" y1="133" x2="670" y2="133" stroke="#1d4ed8" stroke-width="2.2"/>
+  <line x1="200" y1="163" x2="670" y2="163" stroke="#b85d19" stroke-width="2.2"/>
+  <line x1="200" y1="193" x2="670" y2="193" stroke="#216956" stroke-width="2.2"/>
+
+  <!-- Target 1 (ACTIVE) -->
+  <g transform="translate(274,218)">
+    <rect x="0" y="0" width="136" height="90" rx="8" fill="#dcfce7" stroke="#216956" stroke-width="2"/>
+    <text x="68" y="20" text-anchor="middle" font-size="10.4" font-weight="700" fill="#216956">Target 1 · Cảm biến</text>
+    <text x="68" y="36" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b83b32">CS1 = LOW (Đang chọn)</text>
+    <text x="68" y="54" text-anchor="middle" font-size="9" fill="#202c31">Nhận MOSI · Lái MISO</text>
+    <text x="68" y="70" text-anchor="middle" font-size="8.6" font-family="Consolas, monospace" fill="#1d4ed8">Mode 0 · 4 MHz</text>
+  </g>
+  <!-- Taps to Target 1 -->
+  <circle cx="310" cy="133" r="3.5" fill="#1d4ed8"/><line x1="310" y1="133" x2="310" y2="218" stroke="#1d4ed8" stroke-width="1.6"/>
+  <circle cx="342" cy="163" r="3.5" fill="#b85d19"/><line x1="342" y1="163" x2="342" y2="218" stroke="#b85d19" stroke-width="1.6"/>
+  <circle cx="374" cy="193" r="3.5" fill="#216956"/><line x1="374" y1="193" x2="374" y2="218" stroke="#216956" stroke-width="1.8"/>
+  <!-- CS1 line -->
+  <line x1="200" y1="228" x2="274" y2="228" stroke="#b83b32" stroke-width="2"/>
+
+  <!-- Target 2 (IDLE) -->
+  <g transform="translate(438,218)">
+    <rect x="0" y="0" width="136" height="90" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="68" y="20" text-anchor="middle" font-size="10.4" font-weight="700" fill="#475569">Target 2 · Thẻ SD</text>
+    <text x="68" y="36" text-anchor="middle" font-size="9.2" font-weight="700" fill="#64748b">CS2 = HIGH (Nghỉ)</text>
+    <text x="68" y="54" text-anchor="middle" font-size="9" fill="#64748b">Bỏ qua SCK/MOSI</text>
+    <text x="68" y="70" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">MISO = Hi-Z</text>
+  </g>
+  <!-- Taps to Target 2 -->
+  <circle cx="474" cy="133" r="3.5" fill="#1d4ed8"/><line x1="474" y1="133" x2="474" y2="218" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <circle cx="506" cy="163" r="3.5" fill="#b85d19"/><line x1="506" y1="163" x2="506" y2="218" stroke="#b85d19" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <circle cx="538" cy="193" r="3.5" fill="#94a3b8"/><line x1="538" y1="193" x2="538" y2="218" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <!-- CS2 line routed under Target 1 -->
+  <path d="M 200 256 L 236 256 L 236 320 L 424 320 L 424 256 L 438 256" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 2"/>
+
+  <!-- Target 3 (IDLE) -->
+  <g transform="translate(602,218)">
+    <rect x="0" y="0" width="136" height="90" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="68" y="20" text-anchor="middle" font-size="10.4" font-weight="700" fill="#475569">Target 3 · Màn TFT</text>
+    <text x="68" y="36" text-anchor="middle" font-size="9.2" font-weight="700" fill="#64748b">CS3 = HIGH (Nghỉ)</text>
+    <text x="68" y="54" text-anchor="middle" font-size="9" fill="#64748b">Có thể dùng Mode 3</text>
+    <text x="68" y="70" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">MISO = Hi-Z (hoặc bỏ)</text>
+  </g>
+  <!-- Taps to Target 3 -->
+  <circle cx="638" cy="133" r="3.5" fill="#1d4ed8"/><line x1="638" y1="133" x2="638" y2="218" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <circle cx="670" cy="163" r="3.5" fill="#b85d19"/><line x1="670" y1="163" x2="670" y2="218" stroke="#b85d19" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <!-- CS3 line routed at bottom -->
+  <path d="M 200 284 L 222 284 L 222 332 L 588 332 L 588 284 L 602 284" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 2"/>
+
+  <!-- Top annotation -->
+  <rect x="274" y="72" width="464" height="44" rx="6" fill="#fffaf9" stroke="#b83b32" stroke-width="1.2"/>
+  <text x="288" y="89" font-size="9.5" font-weight="700" fill="#b83b32">Khóa an toàn chân CS cả khi ESP32 chưa kịp chạy setup():</text>
+  <text x="288" y="106" font-size="9" fill="#202c31">Gắn trở pull-up 10 kΩ lên 3,3 V trên mọi CS active-LOW + gọi digitalWrite(CS, HIGH) trước pinMode().</text>
+
+  <!-- Footer -->
+  <rect x="24" y="346" width="712" height="28" rx="6" fill="#eff6ff"/>
+  <text x="380" y="364" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1d4ed8">Không bao giờ bị trùng địa chỉ như I²C (gắn 3 cảm biến giống hệt nhau thoải mái) — nhưng cái giá là thêm 1 chân CS cho mỗi thiết bị.</text>
+</svg>

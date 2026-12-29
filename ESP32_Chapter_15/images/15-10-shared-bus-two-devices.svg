@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="310" viewBox="0 0 760 310" font-family="Arial, sans-serif">
+  <title>Chia sẻ một bus SPI giữa hai thiết bị khác SPI Mode và tốc độ clock</title>
+  <rect width="760" height="310" fill="#ffffff"/>
+
+  <text x="380" y="24" text-anchor="middle" font-size="15.2" font-weight="700" fill="#202c31">Một bus SPI phục vụ 2 thiết bị khác cấu hình (Mode 0 @ 4 MHz vs Mode 3 @ 1 MHz)</text>
+  <text x="380" y="42" text-anchor="middle" font-size="10.8" fill="#505e64">Cặp beginTransaction() / endTransaction() tự chuyển đổi tốc độ và CPOL an toàn ngay trong khoảng cả 2 chân CS đang HIGH</text>
+
+  <!-- Timeline Box -->
+  <rect x="20" y="56" width="720" height="202" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+
+  <!-- Phase headers -->
+  <rect x="92" y="66" width="240" height="22" rx="6" fill="#e5efeb" stroke="#216956"/>
+  <text x="212" y="81" text-anchor="middle" font-size="9.4" font-weight="700" fill="#216956">Lượt 1: Thiết bị A (CS1 · Mode 0 · 4 MHz)</text>
+
+  <rect x="342" y="66" width="112" height="22" rx="6" fill="#fef3c7" stroke="#b85d19"/>
+  <text x="398" y="81" text-anchor="middle" font-size="9" font-weight="700" fill="#8c4411">Vùng chuyển CPOL</text>
+
+  <rect x="464" y="66" width="260" height="22" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
+  <text x="594" y="81" text-anchor="middle" font-size="9.4" font-weight="700" fill="#1d4ed8">Lượt 2: Thiết bị B (CS2 · Mode 3 · 1 MHz)</text>
+
+  <!-- CS1 -->
+  <text x="34" y="114" font-size="9.4" font-weight="700" fill="#216956">CS1</text>
+  <path d="M 80 104 L 130 104 L 130 122 L 296 122 L 296 104 L 724 104" fill="none" stroke="#216956" stroke-width="2.2"/>
+  <text x="213" y="118" text-anchor="middle" font-size="8.4" font-weight="700" fill="#216956">LOW</text>
+
+  <!-- CS2 -->
+  <text x="34" y="152" font-size="9.4" font-weight="700" fill="#1d4ed8">CS2</text>
+  <path d="M 80 142 L 504 142 L 504 160 L 686 160 L 686 142 L 724 142" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+  <text x="595" y="156" text-anchor="middle" font-size="8.4" font-weight="700" fill="#1d4ed8">LOW</text>
+
+  <!-- SCK -->
+  <text x="34" y="196" font-size="9.4" font-weight="700" fill="#202c31">SCK</text>
+  <!-- Idle LOW -> fast pulses (4MHz) -> idle LOW -> transition to HIGH inside safe zone -> slow pulses (1MHz) -> idle HIGH -->
+  <path d="M 80 202 L 146 202
+           L 146 184 L 156 184 L 156 202 L 166 202 L 166 184 L 176 184 L 176 202
+           L 186 202 L 186 184 L 196 184 L 196 202 L 206 202 L 206 184 L 216 184 L 216 202
+           L 226 202 L 226 184 L 236 184 L 236 202 L 246 202 L 246 184 L 256 184 L 256 202
+           L 266 202 L 266 184 L 276 184 L 276 202 L 398 202
+           L 398 184 L 520 184
+           L 520 202 L 542 202 L 542 184 L 564 184 L 564 202 L 586 202 L 586 184
+           L 608 184 L 608 202 L 630 202 L 630 184 L 652 184 L 652 202 L 670 202 L 670 184 L 724 184"
+        fill="none" stroke="#202c31" stroke-width="1.8"/>
+
+  <!-- Highlight safe CPOL zone -->
+  <rect x="342" y="94" width="112" height="154" fill="#fde68a" fill-opacity="0.32" stroke="#b85d19" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="398" y="226" text-anchor="middle" font-size="8.6" font-weight="700" fill="#8c4411">SCK đổi từ L → H</text>
+  <text x="398" y="239" text-anchor="middle" font-size="8.2" fill="#505e64">khi cả CS1 &amp; CS2 = HIGH</text>
+
+  <!-- Call markers -->
+  <text x="110" y="238" text-anchor="middle" font-size="8.3" font-family="Consolas, monospace" fill="#216956">beginTrans(A)</text>
+  <text x="312" y="238" text-anchor="middle" font-size="8.3" font-family="Consolas, monospace" fill="#216956">endTrans()</text>
+  <text x="498" y="238" text-anchor="middle" font-size="8.3" font-family="Consolas, monospace" fill="#1d4ed8">beginTrans(B)</text>
+  <text x="702" y="238" text-anchor="middle" font-size="8.3" font-family="Consolas, monospace" fill="#1d4ed8">endTrans()</text>
+
+  <!-- Footer -->
+  <rect x="20" y="268" width="720" height="30" rx="6" fill="#f2f5f6"/>
+  <text x="380" y="287" text-anchor="middle" font-size="9.8" font-weight="700" fill="#202c31">Không dùng các hàm cũ setFrequency()/setDataMode() trên bus dùng chung — hãy đóng gói cấu hình vào từng hằng SPISettings riêng.</text>
+</svg>

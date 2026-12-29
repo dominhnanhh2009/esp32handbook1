@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" font-family="Arial, sans-serif">
+  <title>Đối chiếu tầng điện học I2C open-drain pull-up với SPI push-pull và Hi-Z trên MISO</title>
+  <rect width="760" height="390" fill="#ffffff"/>
+
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Vì sao SPI nhanh hơn I²C hàng chục lần? Push-Pull + Hi-Z vs Open-Drain</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">Nối lại kiến thức Chương 06 &amp; Chương 14: cách lái mức HIGH quyết định tốc độ cạnh xung và luật chia sẻ dây</text>
+
+  <!-- Left panel: I2C Open-Drain -->
+  <rect x="20" y="58" width="350" height="270" rx="9" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.6"/>
+  <rect x="34" y="68" width="198" height="22" rx="11" fill="#b85d19"/>
+  <text x="133" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">I²C (Chương 14) · OPEN-DRAIN</text>
+
+  <text x="34" y="108" font-size="10.4" font-weight="700" fill="#202c31">• Kéo LOW bằng MOSFET, kéo HIGH bằng R_pullup</text>
+  <text x="34" y="124" font-size="9.6" fill="#505e64">Tụ ký sinh C_bus nạp chậm qua điện trở → cạnh lên cong (RC)</text>
+
+  <!-- I2C rounded rising edge waveform -->
+  <rect x="34" y="136" width="322" height="92" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="44" y="152" font-size="9" font-weight="700" fill="#8c4411">Dạng sóng thực tế trên SDA / SCL:</text>
+  <line x1="48" y1="168" x2="342" y2="168" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="48" y1="210" x2="342" y2="210" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="42" y="171" text-anchor="end" font-size="8" fill="#64748b">H</text>
+  <text x="42" y="213" text-anchor="end" font-size="8" fill="#64748b">L</text>
+  <path d="M 52 210 L 82 210 C 90 178, 110 169, 138 168 L 154 168 L 156 210 L 194 210 C 202 178, 222 169, 250 168 L 266 168 L 268 210 L 332 210"
+        fill="none" stroke="#b85d19" stroke-width="2.4"/>
+  <text x="115" y="162" text-anchor="middle" font-size="8.6" font-weight="700" fill="#b83b32">Cạnh lên bị kéo cong (RC)</text>
+  <text x="250" y="223" text-anchor="middle" font-size="8.8" fill="#505e64">Trần thực tế phổ biến: 100 kHz – 400 kHz</text>
+
+  <rect x="34" y="238" width="322" height="78" rx="6" fill="#ffffff" stroke="#b85d19" stroke-width="1.1"/>
+  <text x="46" y="256" font-size="9.8" font-weight="700" fill="#8c4411">Đánh đổi của I²C:</text>
+  <text x="46" y="272" font-size="9.3" fill="#202c31">+ Chỉ cần 2 dây, không sợ chập nguồn khi 2 bên cùng nói.</text>
+  <text x="46" y="288" font-size="9.3" fill="#202c31">− Half-duplex theo lượt trên SDA, tốc độ kìm bởi pull-up.</text>
+  <text x="46" y="304" font-size="9.3" fill="#202c31">− Mỗi giao dịch tốn khung địa chỉ 7-bit + bit ACK thứ 9.</text>
+
+  <!-- Right panel: SPI Push-Pull + Hi-Z -->
+  <rect x="390" y="58" width="350" height="270" rx="9" fill="#e5efeb" stroke="#216956" stroke-width="1.6"/>
+  <rect x="404" y="68" width="222" height="22" rx="11" fill="#216956"/>
+  <text x="515" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">SPI (Chương 15) · PUSH-PULL + HI-Z</text>
+
+  <text x="404" y="108" font-size="10.4" font-weight="700" fill="#202c31">• Cả HIGH lẫn LOW đều có MOSFET đẩy/kéo chủ động</text>
+  <text x="404" y="124" font-size="9.6" fill="#505e64">Cạnh lên và cạnh xuống đều vuông sắc → chạy hàng chục MHz</text>
+
+  <!-- SPI sharp square waveform -->
+  <rect x="404" y="136" width="322" height="92" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="414" y="152" font-size="9" font-weight="700" fill="#216956">Dạng sóng vuông sắc trên SCK / MOSI / MISO:</text>
+  <line x1="418" y1="168" x2="712" y2="168" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="418" y1="210" x2="712" y2="210" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="412" y="171" text-anchor="end" font-size="8" fill="#64748b">H</text>
+  <text x="412" y="213" text-anchor="end" font-size="8" fill="#64748b">L</text>
+  <path d="M 422 210 L 444 210 L 445 168 L 474 168 L 475 210 L 504 210 L 505 168 L 534 168 L 535 210 L 564 210 L 565 168 L 594 168 L 595 210 L 624 210 L 625 168 L 654 168 L 655 210 L 704 210"
+        fill="none" stroke="#216956" stroke-width="2.4"/>
+  <text x="565" y="162" text-anchor="middle" font-size="8.6" font-weight="700" fill="#216956">Đẩy chủ động lên 3,3 V — không cần R_pullup</text>
+  <text x="565" y="223" text-anchor="middle" font-size="8.8" fill="#505e64">Thực tế ESP32: 1–10 MHz (Dupont) · tới 26–40 MHz (PCB)</text>
+
+  <rect x="404" y="238" width="322" height="78" rx="6" fill="#ffffff" stroke="#216956" stroke-width="1.1"/>
+  <text x="416" y="256" font-size="9.8" font-weight="700" fill="#216956">Quy tắc sống còn khi dùng chung MISO:</text>
+  <text x="416" y="272" font-size="9.3" fill="#202c31">• Target được chọn (CS = LOW): bật push-pull lái MISO.</text>
+  <text x="416" y="288" font-size="9.3" fill="#202c31">• Target không chọn (CS = HIGH): thả MISO về <tspan font-weight="700" fill="#1d4ed8">Hi-Z</tspan>.</text>
+  <text x="416" y="304" font-size="9.3" fill="#b83b32" font-weight="700">! Nếu 2 CS cùng LOW → 2 push-pull đối đầu, hỏng dữ liệu/chân!</text>
+
+  <!-- Footer -->
+  <rect x="20" y="340" width="720" height="36" rx="6" fill="#f2f5f6"/>
+  <text x="380" y="362" text-anchor="middle" font-size="10.4" font-weight="700" fill="#202c31">Không giao thức nào "thắng tuyệt đối": I²C tối ưu số dây và địa chỉ; SPI tối ưu băng thông, đơn giản hóa phần cứng và full-duplex.</text>
+</svg>

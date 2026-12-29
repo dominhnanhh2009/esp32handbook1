@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" font-family="Arial, sans-serif">
+  <title>Các biến thể độ rộng đường dữ liệu SPI: Half-duplex 3 dây, Standard, Dual, Quad và Octal SPI</title>
+  <rect width="760" height="330" fill="#ffffff"/>
+
+  <text x="380" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Họ hàng nhà SPI: từ 3 dây half-duplex đến Quad / Octal SPI của Flash &amp; PSRAM</text>
+  <text x="380" y="42" text-anchor="middle" font-size="11" fill="#505e64">Cùng nền tảng đồng bộ theo SCK + chọn bằng CS — nhưng đánh đổi giữa số chân và số bit mỗi nhịp clock</text>
+
+  <!-- 5 vertical cards -->
+  <!-- Card 1: 3-wire Half-Duplex -->
+  <rect x="18" y="60" width="136" height="206" rx="8" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.5"/>
+  <rect x="28" y="70" width="116" height="20" rx="10" fill="#b85d19"/>
+  <text x="86" y="84" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">3-WIRE (HALF-DUPLEX)</text>
+  <text x="86" y="108" text-anchor="middle" font-size="9.2" font-weight="700" fill="#202c31">1 đường dữ liệu</text>
+  <text x="86" y="123" text-anchor="middle" font-family="Consolas, monospace" font-size="8.8" fill="#8c4411">SCK, CS, SDIO</text>
+  <line x1="34" y1="142" x2="138" y2="142" stroke="#b85d19" stroke-width="2.4"/>
+  <text x="86" y="158" text-anchor="middle" font-size="8.6" fill="#505e64">1 bit / nhịp SCK</text>
+  <text x="86" y="173" text-anchor="middle" font-size="8.6" font-weight="700" fill="#b83b32">Half-duplex</text>
+  <text x="86" y="196" text-anchor="middle" font-size="8.4" fill="#505e64">Gộp MOSI+MISO</text>
+  <text x="86" y="210" text-anchor="middle" font-size="8.4" fill="#505e64">để tiết kiệm 1 chân</text>
+  <text x="86" y="232" text-anchor="middle" font-size="8.4" fill="#202c31">(vd. 1 số cảm biến,</text>
+  <text x="86" y="246" text-anchor="middle" font-size="8.4" fill="#202c31">màn hình nhỏ)</text>
+
+  <!-- Card 2: Standard 4-wire SPI -->
+  <rect x="164" y="60" width="138" height="206" rx="8" fill="#e5efeb" stroke="#216956" stroke-width="2"/>
+  <rect x="174" y="70" width="118" height="20" rx="10" fill="#216956"/>
+  <text x="233" y="84" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">STANDARD SPI (CH. 15)</text>
+  <text x="233" y="108" text-anchor="middle" font-size="9.2" font-weight="700" fill="#202c31">2 làn riêng biệt</text>
+  <text x="233" y="123" text-anchor="middle" font-family="Consolas, monospace" font-size="8.6" fill="#216956">SCK, CS, MOSI, MISO</text>
+  <line x1="180" y1="138" x2="286" y2="138" stroke="#b85d19" stroke-width="2.2"/>
+  <line x1="180" y1="147" x2="286" y2="147" stroke="#216956" stroke-width="2.2"/>
+  <text x="233" y="164" text-anchor="middle" font-size="8.6" fill="#505e64">1 bit gửi + 1 bit nhận</text>
+  <text x="233" y="179" text-anchor="middle" font-size="8.6" font-weight="700" fill="#216956">Full-duplex</text>
+  <text x="233" y="200" text-anchor="middle" font-size="8.4" fill="#505e64">Mặc định của &lt;SPI.h&gt;</text>
+  <text x="233" y="214" text-anchor="middle" font-size="8.4" fill="#505e64">phổ biến nhất cho</text>
+  <text x="233" y="232" text-anchor="middle" font-size="8.4" fill="#202c31">cảm biến, thẻ SD,</text>
+  <text x="233" y="246" text-anchor="middle" font-size="8.4" fill="#202c31">DAC/ADC, TFT</text>
+
+  <!-- Card 3: Dual SPI -->
+  <rect x="312" y="60" width="136" height="206" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="322" y="70" width="116" height="20" rx="10" fill="#475569"/>
+  <text x="380" y="84" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">DUAL SPI (DSPI)</text>
+  <text x="380" y="108" text-anchor="middle" font-size="9.2" font-weight="700" fill="#202c31">2 đường hai chiều</text>
+  <text x="380" y="123" text-anchor="middle" font-family="Consolas, monospace" font-size="8.6" fill="#475569">IO0, IO1 (từ MOSI/MISO)</text>
+  <line x1="328" y1="138" x2="432" y2="138" stroke="#475569" stroke-width="2.2"/>
+  <line x1="328" y1="147" x2="432" y2="147" stroke="#475569" stroke-width="2.2"/>
+  <text x="380" y="164" text-anchor="middle" font-size="8.6" fill="#505e64">2 bit / nhịp SCK</text>
+  <text x="380" y="179" text-anchor="middle" font-size="8.6" font-weight="700" fill="#8c4411">Half-duplex (×2)</text>
+  <text x="380" y="200" text-anchor="middle" font-size="8.4" fill="#505e64">Tận dụng lại chính</text>
+  <text x="380" y="214" text-anchor="middle" font-size="8.4" fill="#505e64">2 dây MOSI &amp; MISO</text>
+  <text x="380" y="232" text-anchor="middle" font-size="8.4" fill="#202c31">để đẩy cùng chiều</text>
+  <text x="380" y="246" text-anchor="middle" font-size="8.4" fill="#202c31">(chế độ DIO Flash)</text>
+
+  <!-- Card 4: Quad SPI -->
+  <rect x="458" y="60" width="136" height="206" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <rect x="468" y="70" width="116" height="20" rx="10" fill="#1d4ed8"/>
+  <text x="526" y="84" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">QUAD SPI (QSPI)</text>
+  <text x="526" y="108" text-anchor="middle" font-size="9.2" font-weight="700" fill="#202c31">4 đường hai chiều</text>
+  <text x="526" y="123" text-anchor="middle" font-family="Consolas, monospace" font-size="8.6" fill="#1d4ed8">IO0, IO1, IO2, IO3</text>
+  <line x1="474" y1="134" x2="578" y2="134" stroke="#1d4ed8" stroke-width="1.8"/>
+  <line x1="474" y1="140" x2="578" y2="140" stroke="#1d4ed8" stroke-width="1.8"/>
+  <line x1="474" y1="146" x2="578" y2="146" stroke="#1d4ed8" stroke-width="1.8"/>
+  <line x1="474" y1="152" x2="578" y2="152" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="526" y="168" text-anchor="middle" font-size="8.6" fill="#505e64">4 bit / nhịp SCK</text>
+  <text x="526" y="183" text-anchor="middle" font-size="8.6" font-weight="700" fill="#1d4ed8">Half-duplex (×4)</text>
+  <text x="526" y="204" text-anchor="middle" font-size="8.4" fill="#202c31" font-weight="700">Flash cả 4 board</text>
+  <text x="526" y="218" text-anchor="middle" font-size="8.4" fill="#202c31">&amp; PSRAM S3 N4R2</text>
+  <text x="526" y="236" text-anchor="middle" font-size="8.4" fill="#505e64">(Ch. 02 &amp; Ch. 04:</text>
+  <text x="526" y="250" text-anchor="middle" font-size="8.4" fill="#505e64">qio_qspi)</text>
+
+  <!-- Card 5: Octal SPI -->
+  <rect x="604" y="60" width="138" height="206" rx="8" fill="#fffaf9" stroke="#b83b32" stroke-width="1.6"/>
+  <rect x="614" y="70" width="118" height="20" rx="10" fill="#b83b32"/>
+  <text x="673" y="84" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">OCTAL SPI (OPI)</text>
+  <text x="673" y="108" text-anchor="middle" font-size="9.2" font-weight="700" fill="#202c31">8 đường hai chiều</text>
+  <text x="673" y="123" text-anchor="middle" font-family="Consolas, monospace" font-size="8.6" fill="#b83b32">IO0 .. IO7 (+ DQS)</text>
+  <g stroke="#b83b32" stroke-width="1.2">
+    <line x1="620" y1="131" x2="726" y2="131"/>
+    <line x1="620" y1="134.5" x2="726" y2="134.5"/>
+    <line x1="620" y1="138" x2="726" y2="138"/>
+    <line x1="620" y1="141.5" x2="726" y2="141.5"/>
+    <line x1="620" y1="145" x2="726" y2="145"/>
+    <line x1="620" y1="148.5" x2="726" y2="148.5"/>
+    <line x1="620" y1="152" x2="726" y2="152"/>
+    <line x1="620" y1="155.5" x2="726" y2="155.5"/>
+  </g>
+  <text x="673" y="170" text-anchor="middle" font-size="8.6" fill="#505e64">8 bit / nhịp (16 DDR)</text>
+  <text x="673" y="185" text-anchor="middle" font-size="8.6" font-weight="700" fill="#b83b32">Half-duplex (×8)</text>
+  <text x="673" y="206" text-anchor="middle" font-size="8.4" fill="#202c31" font-weight="700">PSRAM S3 N16R8</text>
+  <text x="673" y="220" text-anchor="middle" font-size="8.4" fill="#b83b32">chiếm GPIO33–37!</text>
+  <text x="673" y="238" text-anchor="middle" font-size="8.4" fill="#505e64">(Ch. 02 &amp; Ch. 04:</text>
+  <text x="673" y="252" text-anchor="middle" font-size="8.4" fill="#505e64">qio_opi)</text>
+
+  <!-- Footer -->
+  <rect x="18" y="280" width="724" height="38" rx="6" fill="#f2f5f6"/>
+  <text x="380" y="296" text-anchor="middle" font-size="9.8" font-weight="700" fill="#202c31">Lưu ý quan trọng: Dual/Quad/Octal SPI đều bỏ full-duplex để dồn toàn bộ các chân dữ liệu đẩy song song theo một chiều (half-duplex).</text>
+  <text x="380" y="311" text-anchor="middle" font-size="9.4" fill="#505e64">Thư viện Arduino &lt;SPI.h&gt; dùng Standard SPI 4 dây; khi cần Quad/Octal hoặc DMA không chặn CPU, dùng driver ESP-IDF (driver/spi_master.h).</text>
+</svg>

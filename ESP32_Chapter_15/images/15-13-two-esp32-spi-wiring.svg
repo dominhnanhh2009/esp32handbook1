@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="365" viewBox="0 0 760 365" font-family="Arial, sans-serif">
+  <title>Sơ đồ nối dây hai ESP32 giao tiếp SPI thẳng chân (không bắt chéo)</title>
+  <rect width="760" height="365" fill="#ffffff"/>
+
+  <text x="380" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Ví dụ 2: nối hai ESP32 qua 5 dây thẳng hàng (KHÔNG bắt chéo như UART)</text>
+  <text x="380" y="42" text-anchor="middle" font-size="11" fill="#505e64">Nạp đúng code A và B TRƯỚC khi cắm dây · Mọi tổ hợp từ 4 board mục tiêu đều ghép đôi được với nhau</text>
+
+  <!-- Warning banner -->
+  <rect x="20" y="54" width="720" height="28" rx="6" fill="#fffaf9" stroke="#b83b32" stroke-width="1.4"/>
+  <text x="380" y="72" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b83b32">AN TOÀN PHẦN CỨNG: Không nối dây 3V3/5V giữa hai board khi cắm hai cáp USB riêng — chỉ nối chung GND + 4 dây SPI!</text>
+
+  <!-- Board A -->
+  <rect x="24" y="96" width="218" height="218" rx="10" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.8"/>
+  <rect x="38" y="106" width="190" height="22" rx="11" fill="#b85d19"/>
+  <text x="133" y="121" text-anchor="middle" font-size="9.8" font-weight="700" fill="#ffffff">BOARD A · CONTROLLER (&lt;SPI.h&gt;)</text>
+
+  <g font-family="Consolas, monospace" font-size="9.6" font-weight="700">
+    <rect x="150" y="142" width="80" height="22" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="190" y="157" text-anchor="middle" fill="#1d4ed8">SCK (OUT)</text>
+    <rect x="150" y="172" width="80" height="22" rx="4" fill="#fef3c7" stroke="#b85d19"/><text x="190" y="187" text-anchor="middle" fill="#8c4411">MOSI (OUT)</text>
+    <rect x="150" y="202" width="80" height="22" rx="4" fill="#e5efeb" stroke="#216956"/><text x="190" y="217" text-anchor="middle" fill="#216956">MISO (IN)</text>
+    <rect x="150" y="232" width="80" height="22" rx="4" fill="#fee2e2" stroke="#b83b32"/><text x="190" y="247" text-anchor="middle" fill="#b83b32">CS (OUT)</text>
+    <rect x="150" y="266" width="80" height="22" rx="4" fill="#e2e8f0" stroke="#334155"/><text x="190" y="281" text-anchor="middle" fill="#202c31">GND</text>
+  </g>
+  <text x="36" y="157" font-size="8.8" fill="#505e64">Classic: 18/23/19/5</text>
+  <text x="36" y="176" font-size="8.8" fill="#505e64">S3 (2 b): 12/11/13/10</text>
+  <text x="36" y="195" font-size="8.8" fill="#505e64">C3 Mini: 4/6/5/7</text>
+  <text x="36" y="226" font-size="8.8" font-weight="700" fill="#8c4411">Phát clock 1 MHz</text>
+  <text x="36" y="242" font-size="8.6" fill="#505e64">Chủ động kéo CS↓</text>
+  <text x="36" y="299" font-size="8.6" fill="#505e64">USB cắm PC xem log</text>
+
+  <!-- Board B -->
+  <rect x="518" y="96" width="218" height="218" rx="10" fill="#e5efeb" stroke="#216956" stroke-width="1.8"/>
+  <rect x="532" y="106" width="190" height="22" rx="11" fill="#216956"/>
+  <text x="627" y="121" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">BOARD B · TARGET (MiniFlash-15)</text>
+
+  <g font-family="Consolas, monospace" font-size="9.6" font-weight="700">
+    <rect x="530" y="142" width="80" height="22" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="570" y="157" text-anchor="middle" fill="#1d4ed8">SCK (IN)</text>
+    <rect x="530" y="172" width="80" height="22" rx="4" fill="#fef3c7" stroke="#b85d19"/><text x="570" y="187" text-anchor="middle" fill="#8c4411">MOSI (IN)</text>
+    <rect x="530" y="202" width="80" height="22" rx="4" fill="#e5efeb" stroke="#216956"/><text x="570" y="217" text-anchor="middle" fill="#216956">MISO (OUT)</text>
+    <rect x="530" y="232" width="80" height="22" rx="4" fill="#fee2e2" stroke="#b83b32"/><text x="570" y="247" text-anchor="middle" fill="#b83b32">CS (IN)</text>
+    <rect x="530" y="266" width="80" height="22" rx="4" fill="#e2e8f0" stroke="#334155"/><text x="570" y="281" text-anchor="middle" fill="#202c31">GND</text>
+  </g>
+  <text x="618" y="157" font-size="8.6" fill="#505e64">Dùng SPI2_HOST</text>
+  <text x="618" y="176" font-size="8.6" fill="#505e64">cùng bảng chân</text>
+  <text x="618" y="195" font-size="8.6" fill="#505e64">chuẩn của board</text>
+  <text x="618" y="226" font-size="8.6" font-weight="700" fill="#216956">spi_slave.h</text>
+  <text x="618" y="242" font-size="8.4" fill="#505e64">Bật pull-up nội</text>
+  <text x="618" y="256" font-size="8.4" fill="#505e64">trên CS/SCK/MOSI</text>
+  <text x="618" y="299" font-size="8.6" fill="#505e64">USB cắm PC/nguồn</text>
+
+  <!-- 5 Straight Wires -->
+  <line x1="230" y1="153" x2="530" y2="153" stroke="#1d4ed8" stroke-width="2.4"/>
+  <rect x="330" y="143" width="100" height="18" rx="4" fill="#eff6ff" stroke="#1d4ed8"/>
+  <text x="380" y="156" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">SCK ──► SCK</text>
+
+  <line x1="230" y1="183" x2="530" y2="183" stroke="#b85d19" stroke-width="2.4"/>
+  <rect x="326" y="173" width="108" height="18" rx="4" fill="#fef3c7" stroke="#b85d19"/>
+  <text x="380" y="186" text-anchor="middle" font-size="9" font-weight="700" fill="#8c4411">MOSI ──► MOSI</text>
+
+  <line x1="230" y1="213" x2="530" y2="213" stroke="#216956" stroke-width="2.4"/>
+  <rect x="326" y="203" width="108" height="18" rx="4" fill="#e5efeb" stroke="#216956"/>
+  <text x="380" y="216" text-anchor="middle" font-size="9" font-weight="700" fill="#216956">MISO ◄── MISO</text>
+
+  <line x1="230" y1="243" x2="530" y2="243" stroke="#b83b32" stroke-width="2.2" stroke-dasharray="6 3"/>
+  <rect x="332" y="233" width="96" height="18" rx="4" fill="#fee2e2" stroke="#b83b32"/>
+  <text x="380" y="246" text-anchor="middle" font-size="9" font-weight="700" fill="#b83b32">CS ──► CS</text>
+
+  <line x1="230" y1="277" x2="530" y2="277" stroke="#202c31" stroke-width="2.8"/>
+  <rect x="332" y="267" width="96" height="18" rx="4" fill="#e2e8f0" stroke="#334155"/>
+  <text x="380" y="280" text-anchor="middle" font-size="9" font-weight="700" fill="#202c31">GND ─── GND</text>
+
+  <!-- Footer -->
+  <rect x="24" y="324" width="712" height="28" rx="6" fill="#f2f5f6"/>
+  <text x="380" y="342" text-anchor="middle" font-size="9.8" font-weight="700" fill="#202c31">Mẹo nhớ nhanh: tên MOSI (Master Out Slave In) và MISO (Master In Slave Out) đã tự chỉ rõ hướng — cứ nối trùng tên dây!</text>
+</svg>

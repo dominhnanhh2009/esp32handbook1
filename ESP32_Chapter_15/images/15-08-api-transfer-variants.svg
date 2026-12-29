@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" font-family="Arial, sans-serif">
+  <title>So sánh bốn nhóm hàm truyền của SPIClass và bẫy ghi đè bộ đệm</title>
+  <rect width="760" height="340" fill="#ffffff"/>
+
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Chọn đúng hàm truyền trong &lt;SPI.h&gt; và tránh bẫy ghi đè bộ đệm</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">Mọi hàm đều đồng bộ (blocking) qua FIFO 64 byte — khác nhau ở kích thước, thứ tự byte và cách dùng bộ đệm RAM</text>
+
+  <!-- Card 1: transfer(u8) -->
+  <rect x="20" y="58" width="350" height="122" rx="8" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.5"/>
+  <text x="34" y="80" font-size="11.2" font-weight="700" font-family="Consolas, monospace" fill="#8c4411">uint8_t rx = SPI.transfer(tx);</text>
+  <text x="34" y="99" font-size="9.8" fill="#202c31">• Trao đổi đúng <tspan font-weight="700">1 byte</tspan> song công (8 xung SCK).</text>
+  <text x="34" y="116" font-size="9.6" fill="#505e64">• Dùng để gửi 1 byte lệnh / địa chỉ thanh ghi, hoặc đọc 1 byte bằng</text>
+  <text x="42" y="131" font-size="9.6" font-family="Consolas, monospace" fill="#1d4ed8">SPI.transfer(0x00) / SPI.transfer(0xFF)</text>
+  <text x="34" y="151" font-size="9.4" font-weight="700" fill="#216956">✓ Gọn nhất cho các thao tác lẻ 1–2 byte.</text>
+  <text x="34" y="167" font-size="9.2" fill="#505e64">Chi phí gọi hàm lặp lại nếu dùng trong vòng for hàng trăm byte.</text>
+
+  <!-- Card 2: transfer16 / transfer32 -->
+  <rect x="390" y="58" width="350" height="122" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="404" y="80" font-size="11.2" font-weight="700" font-family="Consolas, monospace" fill="#1d4ed8">uint16_t rx = SPI.transfer16(tx16);</text>
+  <text x="404" y="99" font-size="9.8" fill="#202c31">• Trao đổi <tspan font-weight="700">16 bit</tspan> (tương tự <tspan font-family="Consolas, monospace">transfer32</tspan> cho 32 bit).</text>
+  <text x="404" y="116" font-size="9.6" fill="#505e64">• Khi <tspan font-family="Consolas, monospace" fill="#202c31">SPI_MSBFIRST</tspan>: hàm tự gửi <tspan font-weight="700">byte cao trước</tspan> (bit 15→0),</text>
+  <text x="412" y="131" font-size="9.6" fill="#505e64">dù ESP32 lưu số nguyên kiểu little-endian trong RAM!</text>
+  <text x="404" y="151" font-size="9.4" font-weight="700" fill="#216956">✓ Cực tiện cho IC khung 16-bit như DAC MCP4921.</text>
+  <text x="404" y="167" font-size="9.2" fill="#b83b32">! Đừng nhầm với transferBytes() (không đảo byte).</text>
+
+  <!-- Card 3: transferBytes (RECOMMENDED FOR BUFFERS) -->
+  <rect x="20" y="194" width="350" height="130" rx="8" fill="#e5efeb" stroke="#216956" stroke-width="2"/>
+  <rect x="242" y="201" width="118" height="18" rx="9" fill="#216956"/>
+  <text x="301" y="214" text-anchor="middle" font-size="8.8" font-weight="700" fill="#ffffff">KHUYẾN NGHỊ CHO MẢNG</text>
+  <text x="34" y="216" font-size="10.4" font-weight="700" font-family="Consolas, monospace" fill="#216956">SPI.transferBytes(tx, rx, len);</text>
+  <text x="34" y="236" font-size="9.6" fill="#202c31">• Tách sạch mảng gửi <tspan font-family="Consolas, monospace" font-weight="700">const uint8_t *tx</tspan> và mảng nhận <tspan font-family="Consolas, monospace" font-weight="700">uint8_t *rx</tspan>.</text>
+  <text x="34" y="253" font-size="9.6" fill="#202c31">• <tspan font-family="Consolas, monospace" fill="#1d4ed8">tx == nullptr</tspan>: chỉ đọc (phần cứng tự phát <tspan font-family="Consolas, monospace" font-weight="700">0xFF</tspan> trên MOSI).</text>
+  <text x="34" y="270" font-size="9.6" fill="#202c31">• <tspan font-family="Consolas, monospace" fill="#1d4ed8">rx == nullptr</tspan>: chỉ ghi (bỏ qua MISO; giống <tspan font-family="Consolas, monospace">writeBytes</tspan>).</text>
+  <text x="34" y="290" font-size="9.4" fill="#505e64">Truyền đúng thứ tự byte bộ nhớ buf[0], buf[1]... theo từng khối 64 B.</text>
+  <text x="34" y="309" font-size="9.4" font-weight="700" fill="#216956">✓ Bảo toàn nguyên vẹn mảng tx để dùng lại nhiều lần.</text>
+
+  <!-- Card 4: transfer(buf, len) TRAP -->
+  <rect x="390" y="194" width="350" height="130" rx="8" fill="#fffaf9" stroke="#b83b32" stroke-width="1.8"/>
+  <rect x="640" y="201" width="90" height="18" rx="9" fill="#b83b32"/>
+  <text x="685" y="214" text-anchor="middle" font-size="8.8" font-weight="700" fill="#ffffff">BẪY GHI ĐÈ!</text>
+  <text x="404" y="216" font-size="10.4" font-weight="700" font-family="Consolas, monospace" fill="#b83b32">SPI.transfer(buf, len);</text>
+  <text x="404" y="236" font-size="9.6" fill="#202c31">• Bản chất bên trong gọi <tspan font-family="Consolas, monospace">transferBytes(buf, buf, len)</tspan>!</text>
+  <text x="404" y="254" font-size="9.6" font-weight="700" fill="#b83b32">• Toàn bộ nội dung cũ trong buf bị GHI ĐÈ bằng byte từ MISO!</text>
+  <text x="404" y="272" font-size="9.5" fill="#505e64">Ví dụ: truyền mảng lệnh {0x9F, 0x00, 0x00} trong vòng lặp mà không</text>
+  <text x="404" y="287" font-size="9.5" fill="#505e64">nạp lại → lượt 1 chạy đúng, lượt 2 trở đi gửi toàn dữ liệu rác vừa đọc!</text>
+  <text x="404" y="309" font-size="9.4" font-weight="700" fill="#8c4411">→ Khi chỉ muốn gửi, dùng writeBytes() hoặc transferBytes(tx, nullptr, n).</text>
+</svg>

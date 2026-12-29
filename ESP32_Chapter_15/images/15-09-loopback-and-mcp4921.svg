@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350" font-family="Arial, sans-serif">
+  <title>Sơ đồ Ví dụ 1 (SPI Loopback 1 board) và cấu trúc khung 16-bit DAC MCP4921</title>
+  <rect width="760" height="350" fill="#ffffff"/>
+
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Ví dụ 1: tự kiểm SPI Loopback (1 dây) và khung lệnh 16-bit DAC MCP4921</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">Kiểm chứng full-duplex trên chính 1 board mà không cần IC ngoài · Kèm khung lệnh DAC SPI đã hẹn ở Chương 09</text>
+
+  <!-- Left: Loopback 1 board -->
+  <rect x="20" y="58" width="338" height="274" rx="9" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.6"/>
+  <rect x="34" y="68" width="194" height="22" rx="11" fill="#b85d19"/>
+  <text x="131" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">VÍ DỤ 1 · LOOPBACK 1 BOARD</text>
+
+  <rect x="44" y="106" width="176" height="146" rx="8" fill="#ffffff" stroke="#202c31" stroke-width="1.6"/>
+  <text x="132" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#202c31">ESP32 (1 trong 4 board)</text>
+  <text x="132" y="144" text-anchor="middle" font-size="9" fill="#505e64">USB nối PC (Serial Monitor)</text>
+
+  <!-- Pin boxes -->
+  <rect x="148" y="156" width="66" height="20" rx="4" fill="#eff6ff" stroke="#1d4ed8"/>
+  <text x="181" y="170" text-anchor="middle" font-size="9.5" font-weight="700" font-family="Consolas, monospace" fill="#1d4ed8">SCK</text>
+
+  <rect x="148" y="182" width="66" height="20" rx="4" fill="#fef3c7" stroke="#b85d19"/>
+  <text x="181" y="196" text-anchor="middle" font-size="9.5" font-weight="700" font-family="Consolas, monospace" fill="#8c4411">MOSI</text>
+
+  <rect x="148" y="208" width="66" height="20" rx="4" fill="#e5efeb" stroke="#216956"/>
+  <text x="181" y="222" text-anchor="middle" font-size="9.5" font-weight="700" font-family="Consolas, monospace" fill="#216956">MISO</text>
+
+  <text x="56" y="170" font-size="8.6" fill="#64748b">(để trống)</text>
+  <text x="56" y="204" font-size="8.8" font-weight="700" fill="#b83b32">Nối tắt 1 dây</text>
+  <text x="56" y="218" font-size="8.6" fill="#505e64">MOSI ↔ MISO</text>
+
+  <!-- Loopback wire -->
+  <path d="M 214 192 L 266 192 L 266 218 L 214 218" fill="none" stroke="#b83b32" stroke-width="3"/>
+  <circle cx="214" cy="192" r="3.5" fill="#b83b32"/>
+  <circle cx="214" cy="218" r="3.5" fill="#b83b32"/>
+  <text x="274" y="202" font-size="9.2" font-weight="700" fill="#b83b32">1 dây</text>
+  <text x="274" y="215" font-size="9.2" font-weight="700" fill="#b83b32">Dupont</text>
+
+  <!-- Board pin table inside left panel -->
+  <rect x="34" y="264" width="310" height="58" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="44" y="279" font-size="9" font-weight="700" fill="#202c31">Cặp chân MOSI ↔ MISO nối tắt theo board:</text>
+  <text x="44" y="294" font-size="8.8" font-family="Consolas, monospace" fill="#505e64">Classic: GPIO23 ↔ 19   |  S3 (2 board): GPIO11 ↔ 13</text>
+  <text x="44" y="309" font-size="8.8" font-family="Consolas, monospace" fill="#505e64">C3 Mini: GPIO6  ↔ 5    |  Tháo dây ⇒ đọc toàn 0x00/0xFF</text>
+
+  <!-- Right: MCP4921 16-bit frame -->
+  <rect x="374" y="58" width="366" height="274" rx="9" fill="#e5efeb" stroke="#216956" stroke-width="1.6"/>
+  <rect x="388" y="68" width="234" height="22" rx="11" fill="#216956"/>
+  <text x="505" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">DAC 12-BIT SPI · MCP4921 (CHƯƠNG 09)</text>
+
+  <text x="388" y="108" font-size="10" font-weight="700" fill="#202c31">Khung ghi 16-bit (SPI_MODE0 · MSB trước · tối đa 20 MHz):</text>
+
+  <!-- 16-bit register diagram -->
+  <g transform="translate(388,120)" text-anchor="middle">
+    <!-- Control nibble -->
+    <rect x="0" y="0" width="34" height="36" fill="#fee2e2" stroke="#b83b32" stroke-width="1.4"/>
+    <text x="17" y="15" font-size="8.5" font-weight="700" fill="#b83b32">b15</text>
+    <text x="17" y="29" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#202c31">0</text>
+
+    <rect x="34" y="0" width="34" height="36" fill="#fef3c7" stroke="#b85d19" stroke-width="1.4"/>
+    <text x="51" y="15" font-size="8.5" font-weight="700" fill="#8c4411">BUF</text>
+    <text x="51" y="29" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#202c31">0</text>
+
+    <rect x="68" y="0" width="34" height="36" fill="#fef3c7" stroke="#b85d19" stroke-width="1.4"/>
+    <text x="85" y="15" font-size="8.5" font-weight="700" fill="#8c4411">/GA</text>
+    <text x="85" y="29" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#202c31">1</text>
+
+    <rect x="102" y="0" width="38" height="36" fill="#fef3c7" stroke="#b85d19" stroke-width="1.4"/>
+    <text x="121" y="15" font-size="8.5" font-weight="700" fill="#8c4411">/SHDN</text>
+    <text x="121" y="29" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#202c31">1</text>
+
+    <!-- 12-bit Data -->
+    <rect x="140" y="0" width="198" height="36" fill="#ffffff" stroke="#216956" stroke-width="1.6"/>
+    <text x="239" y="15" font-size="8.8" font-weight="700" fill="#216956">D11  ·  D10  ·  ...  ·  D1  ·  D0</text>
+    <text x="239" y="30" font-family="Consolas, monospace" font-size="9.5" fill="#202c31">12-bit giá trị DAC (0 .. 4095)</text>
+
+    <text x="70" y="52" font-size="9" font-weight="700" fill="#8c4411">4 bit điều khiển = 0b0011 = 0x3</text>
+    <text x="239" y="52" font-size="9" font-weight="700" fill="#216956">12 bit dữ liệu = value &amp; 0x0FFF</text>
+  </g>
+
+  <!-- Code box inside right panel -->
+  <rect x="388" y="182" width="338" height="140" rx="6" fill="#ffffff" stroke="#216956" stroke-width="1.2"/>
+  <text x="400" y="200" font-size="9.4" font-weight="700" fill="#216956">Đóng gói 1 lệnh gửi bằng SPI.transfer16():</text>
+  <text x="400" y="218" font-size="9.4" font-family="Consolas, monospace" fill="#1d4ed8">uint16_t cmd = 0x3000U | (val &amp; 0x0FFFU);</text>
+  <text x="400" y="234" font-size="9.4" font-family="Consolas, monospace" fill="#202c31">SPI.beginTransaction(SPISettings(4000000,</text>
+  <text x="400" y="248" font-size="9.4" font-family="Consolas, monospace" fill="#202c31">                     SPI_MSBFIRST, SPI_MODE0));</text>
+  <text x="400" y="264" font-size="9.4" font-family="Consolas, monospace" fill="#b83b32">digitalWrite(csPin, LOW);</text>
+  <text x="400" y="278" font-size="9.4" font-family="Consolas, monospace" fill="#202c31">SPI.transfer16(cmd);</text>
+  <text x="400" y="292" font-size="9.4" font-family="Consolas, monospace" fill="#216956">digitalWrite(csPin, HIGH);</text>
+  <text x="400" y="308" font-size="8.6" fill="#505e64">Lưu ý phần cứng: nối chân /LDAC của MCP4921 xuống GND để chốt ngay khi CS↑.</text>
+</svg>
