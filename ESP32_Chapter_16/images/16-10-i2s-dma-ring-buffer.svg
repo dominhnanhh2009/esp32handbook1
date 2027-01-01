@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="405" viewBox="0 0 760 405" font-family="Arial, sans-serif">
+  <title>DMA là cơ chế truy cập RAM dùng chung của hệ thống và cách I2S dùng bộ đệm vòng DMA</title>
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b85d19"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#216956"/>
+    </marker>
+  </defs>
+  <rect width="760" height="405" fill="#ffffff"/>
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">DMA không thuộc riêng về I²S — nó là "xe nâng RAM" chung của cả hệ thống</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">Bất kỳ ngoại vi nào hỗ trợ giao thức bắt tay DMA đều đọc/ghi thẳng SRAM mà không làm phiền CPU từng byte</text>
+
+  <!-- Top panel: System-level DMA / GDMA -->
+  <rect x="24" y="58" width="712" height="150" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+  <rect x="38" y="68" width="332" height="20" rx="10" fill="#475569"/>
+  <text x="204" y="82" text-anchor="middle" font-size="9.4" font-weight="700" fill="#ffffff">A. KIẾN TRÚC HỆ THỐNG: DMA DÙNG CHUNG (GDMA TRÊN S3/C3)</text>
+
+  <!-- CPU -->
+  <rect x="38" y="102" width="114" height="90" rx="8" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.5"/>
+  <text x="95" y="126" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9a3412">CPU</text>
+  <text x="95" y="144" text-anchor="middle" font-size="8.6" fill="#505e64">Thiết lập địa chỉ</text>
+  <text x="95" y="157" text-anchor="middle" font-size="8.6" fill="#505e64">buffer rồi rảnh tay</text>
+  <text x="95" y="172" text-anchor="middle" font-size="8.4" font-weight="700" fill="#166534">Không copy từng byte!</text>
+
+  <!-- SRAM -->
+  <rect x="180" y="102" width="134" height="90" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="247" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">SRAM nội</text>
+  <text x="247" y="142" text-anchor="middle" font-size="8.6" fill="#4c1d95">DMA Descriptors</text>
+  <text x="247" y="156" text-anchor="middle" font-size="8.6" fill="#4c1d95">+ Bộ đệm dữ liệu</text>
+  <text x="247" y="176" text-anchor="middle" font-size="8.2" fill="#6d28d9">(Nối Chương 04)</text>
+
+  <!-- DMA Engine -->
+  <rect x="348" y="102" width="128" height="90" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="412" y="126" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4c1d95">Bộ điều khiển</text>
+  <text x="412" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#4c1d95">DMA / GDMA</text>
+  <text x="412" y="162" text-anchor="middle" font-size="8.5" fill="#5b21b6">Bắt tay Req / Ack</text>
+  <text x="412" y="176" text-anchor="middle" font-size="8.5" fill="#5b21b6">bơm thẳng RAM ↔ Bus</text>
+
+  <!-- Peripherals list -->
+  <g font-size="8.8" font-weight="700" text-anchor="middle">
+    <rect x="514" y="96" width="98" height="24" rx="5" fill="#dcfce7" stroke="#216956" stroke-width="1.6"/>
+    <text x="563" y="112" fill="#065f46">I²S (Ch. 16)</text>
+
+    <rect x="620" y="96" width="102" height="24" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+    <text x="671" y="112" fill="#334155">SPI / LCD</text>
+
+    <rect x="514" y="128" width="98" height="24" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+    <text x="563" y="144" fill="#334155">ADC Cont. (7.1)</text>
+
+    <rect x="620" y="128" width="102" height="24" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+    <text x="671" y="144" fill="#334155">UART / USB OTG</text>
+
+    <rect x="514" y="160" width="208" height="28" rx="5" fill="#fefce8" stroke="#ca8a04" stroke-dasharray="3,2" stroke-width="1.2"/>
+    <text x="618" y="178" fill="#854d0e">Cả phần cứng tự chế (nếu đúng giao thức DMA)</text>
+  </g>
+
+  <line x1="152" y1="147" x2="177" y2="147" stroke="#b85d19" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arr-o)"/>
+  <line x1="318" y1="147" x2="344" y2="147" stroke="#7c3aed" stroke-width="2.2" marker-start="url(#arr-p)" marker-end="url(#arr-p)"/>
+  <line x1="480" y1="147" x2="510" y2="147" stroke="#7c3aed" stroke-width="2.2" marker-start="url(#arr-p)" marker-end="url(#arr-p)"/>
+
+  <!-- Bottom panel: Zoom into I2S Ring Buffer -->
+  <rect x="24" y="224" width="712" height="166" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <rect x="38" y="234" width="388" height="20" rx="10" fill="#7c3aed"/>
+  <text x="232" y="248" text-anchor="middle" font-size="9.4" font-weight="700" fill="#ffffff">B. PHÓNG TO: BỘ ĐỆM VÒNG DMA CỦA I2SClass (6 × 240 FRAME)</text>
+  <text x="440" y="248" font-size="9.4" font-weight="700" fill="#5b21b6">16 kHz / 16-bit Stereo = 5 760 B (90 ms)</text>
+
+  <!-- CPU write box -->
+  <rect x="38" y="270" width="136" height="74" rx="7" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.5"/>
+  <text x="106" y="294" text-anchor="middle" font-size="9.8" font-weight="700" fill="#9a3412">CPU · loop()</text>
+  <text x="106" y="311" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#202c31">i2s.write(buf)</text>
+  <text x="106" y="328" text-anchor="middle" font-size="8.4" fill="#505e64">Nạp từng khối 512 B</text>
+
+  <!-- 6 descriptor boxes -->
+  <g transform="translate(206,278)" font-family="Consolas, monospace" text-anchor="middle">
+    <rect x="0" y="0" width="48" height="52" rx="5" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.6"/>
+    <text x="24" y="21" font-size="9.5" font-weight="700" fill="#4c1d95">D0</text>
+    <text x="24" y="36" font-size="7.8" fill="#4c1d95">15 ms</text>
+    <text x="24" y="46" font-size="7.4" fill="#4c1d95">đang ra</text>
+
+    <rect x="54" y="0" width="48" height="52" rx="5" fill="#ddd6fe" stroke="#7c3aed" stroke-width="1.3"/>
+    <text x="78" y="21" font-size="9.5" font-weight="700" fill="#5b21b6">D1</text>
+    <text x="78" y="36" font-size="7.8" fill="#5b21b6">960 B</text>
+    <text x="78" y="46" font-size="7.4" fill="#5b21b6">chờ phát</text>
+
+    <rect x="108" y="0" width="48" height="52" rx="5" fill="#ddd6fe" stroke="#7c3aed" stroke-width="1.3"/>
+    <text x="132" y="21" font-size="9.5" font-weight="700" fill="#5b21b6">D2</text>
+    <text x="132" y="36" font-size="7.8" fill="#5b21b6">960 B</text>
+    <text x="132" y="46" font-size="7.4" fill="#5b21b6">chờ phát</text>
+
+    <rect x="162" y="0" width="48" height="52" rx="5" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.3"/>
+    <text x="186" y="21" font-size="9.5" font-weight="700" fill="#6d28d9">D3</text>
+    <text x="186" y="36" font-size="7.8" fill="#6d28d9">960 B</text>
+    <text x="186" y="46" font-size="7.4" fill="#6d28d9">chờ phát</text>
+
+    <rect x="216" y="0" width="48" height="52" rx="5" fill="#ffffff" stroke="#a78bfa" stroke-dasharray="3,2" stroke-width="1.3"/>
+    <text x="240" y="21" font-size="9.5" font-weight="700" fill="#64748b">D4</text>
+    <text x="240" y="38" font-size="7.8" fill="#64748b">trống</text>
+
+    <rect x="270" y="0" width="48" height="52" rx="5" fill="#ffffff" stroke="#a78bfa" stroke-dasharray="3,2" stroke-width="1.3"/>
+    <text x="294" y="21" font-size="9.5" font-weight="700" fill="#64748b">D5</text>
+    <text x="294" y="38" font-size="7.8" fill="#64748b">trống</text>
+  </g>
+
+  <!-- I2S HW box -->
+  <rect x="556" y="270" width="164" height="74" rx="7" fill="#ecfdf5" stroke="#216956" stroke-width="1.5"/>
+  <text x="638" y="293" text-anchor="middle" font-size="9.8" font-weight="700" fill="#065f46">Phần cứng I²S</text>
+  <text x="638" y="310" text-anchor="middle" font-size="8.6" fill="#166534">Shift Register + BCLK/WS</text>
+  <text x="638" y="327" text-anchor="middle" font-family="Consolas, monospace" font-size="8.8" font-weight="700" fill="#065f46">DOUT → DAC / DIN ← Mic</text>
+
+  <line x1="174" y1="305" x2="202" y2="305" stroke="#b85d19" stroke-width="2.1" marker-end="url(#arr-o)"/>
+  <line x1="528" y1="305" x2="552" y2="305" stroke="#216956" stroke-width="2.1" marker-end="url(#arr-g)"/>
+
+  <text x="380" y="368" text-anchor="middle" font-size="9.4" fill="#4c1d95">Vòng lặp danh sách liên kết D0 → D1 → ... → D5 → quay lại D0 · Phát xong mỗi khối, <tspan font-family="Consolas, monospace" font-weight="700">auto_clear = true</tspan> tự xóa về 0.</text>
+</svg>

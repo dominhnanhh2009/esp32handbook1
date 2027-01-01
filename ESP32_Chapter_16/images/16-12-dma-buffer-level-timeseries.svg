@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" font-family="Arial, sans-serif">
+  <title>Biểu đồ mực đệm DMA theo thời gian cho trạng thái ổn định, TX Underrun và RX Overrun</title>
+  <rect width="760" height="390" fill="#ffffff"/>
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Nhìn mực đệm DMA (0 → 6 descriptor) lên xuống theo trục thời gian</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">So sánh nhịp hoạt động khỏe mạnh với khoảnh khắc chạm đáy 0 (TX Underrun) và chạm trần 6 (RX Overrun)</text>
+
+  <!-- Graph 1: Healthy TX -->
+  <rect x="24" y="60" width="712" height="96" rx="9" fill="#f0fdf4" stroke="#15803d" stroke-width="1.4"/>
+  <rect x="36" y="69" width="244" height="19" rx="9" fill="#216956"/>
+  <text x="158" y="82" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffffff">1. KHỎE MẠNH · CPU NẠP / ĐỌC ĐỀU</text>
+  <text x="294" y="82" font-size="9.3" fill="#166534">Mực đệm dao động an toàn giữa 1..6 (TX nhờ write() tự điều tốc)</text>
+
+  <!-- Axes G1: x=96..712, y=144 (0) to y=96 (6) -->
+  <line x1="96" y1="96" x2="712" y2="96" stroke="#86efac" stroke-dasharray="3,2"/>
+  <line x1="96" y1="144" x2="712" y2="144" stroke="#475569" stroke-width="1.2"/>
+  <line x1="96" y1="94" x2="96" y2="144" stroke="#475569" stroke-width="1.2"/>
+  <text x="88" y="100" text-anchor="end" font-size="8.4" fill="#166534">6 (100%)</text>
+  <text x="88" y="146" text-anchor="end" font-size="8.4" fill="#475569">0 (0%)</text>
+  <!-- Sawtooth hugging 4..6 (healthy backpressure TX) -->
+  <polyline points="96,144 128,100 176,112 184,98 232,112 240,98 288,112 296,98 344,112 352,98 400,112 408,98 456,112 464,98 512,112 520,98 568,112 576,98 624,112 632,98 680,112 708,102"
+            fill="none" stroke="#15803d" stroke-width="2.2"/>
+  <text x="410" y="135" text-anchor="middle" font-size="9" fill="#166534">Luôn còn sẵn dữ liệu dự phòng → đầu ra liên tục 100%, không hề bị đứt sóng</text>
+
+  <!-- Graph 2: TX Underrun -->
+  <rect x="24" y="168" width="712" height="100" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+  <rect x="36" y="177" width="234" height="19" rx="9" fill="#b91c1c"/>
+  <text x="153" y="190" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffffff">2. TX UNDERRUN · CPU BỊ CHẶN &gt; 90 ms</text>
+  <text x="284" y="190" font-size="9.3" fill="#991b1b">Mực đệm tụt dần về 0 → I²S hết mẫu phát, auto_clear chèn số 0!</text>
+
+  <!-- Highlight underrun zone -->
+  <rect x="380" y="204" width="136" height="50" fill="#fecaca" opacity="0.65"/>
+  <line x1="96" y1="204" x2="712" y2="204" stroke="#fca5a5" stroke-dasharray="3,2"/>
+  <line x1="96" y1="254" x2="712" y2="254" stroke="#475569" stroke-width="1.2"/>
+  <line x1="96" y1="202" x2="96" y2="254" stroke="#475569" stroke-width="1.2"/>
+  <text x="88" y="208" text-anchor="end" font-size="8.4" fill="#991b1b">6 (90ms)</text>
+  <text x="88" y="256" text-anchor="end" font-size="8.4" font-weight="700" fill="#b91c1c">0 (CẠN!)</text>
+
+  <polyline points="96,208 156,220 164,206 224,220 232,206 380,254 516,254 528,220 584,232 592,208 652,220 660,208 708,218"
+            fill="none" stroke="#b91c1c" stroke-width="2.3"/>
+  <text x="330" y="218" text-anchor="middle" font-size="8.6" font-weight="700" fill="#991b1b">CPU bị delay(150)</text>
+  <text x="448" y="242" text-anchor="middle" font-size="8.8" font-weight="700" fill="#7f1d1d">UNDERRUN · phát 0 (tạch!)</text>
+
+  <!-- Graph 3: RX Overrun -->
+  <rect x="24" y="280" width="712" height="100" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <rect x="36" y="289" width="234" height="19" rx="9" fill="#b45309"/>
+  <text x="153" y="302" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffffff">3. RX OVERRUN · CPU QUAY LẠI TRỄ</text>
+  <text x="284" y="302" font-size="9.3" fill="#92400e">Mực đệm dâng chạm trần 6 → dữ liệu mới từ micro/Master bị rơi mất!</text>
+
+  <!-- Highlight overrun zone -->
+  <rect x="380" y="316" width="136" height="50" fill="#fde68a" opacity="0.65"/>
+  <line x1="96" y1="316" x2="712" y2="316" stroke="#d97706" stroke-dasharray="3,2"/>
+  <line x1="96" y1="366" x2="712" y2="366" stroke="#475569" stroke-width="1.2"/>
+  <line x1="96" y1="314" x2="96" y2="366" stroke="#475569" stroke-width="1.2"/>
+  <text x="88" y="320" text-anchor="end" font-size="8.4" font-weight="700" fill="#b45309">6 (TRÀN!)</text>
+  <text x="88" y="368" text-anchor="end" font-size="8.4" fill="#475569">0 (trống)</text>
+
+  <polyline points="96,364 156,350 164,364 224,350 232,364 380,316 516,316 528,350 584,338 592,364 652,350 660,364 708,352"
+            fill="none" stroke="#b45309" stroke-width="2.3"/>
+  <text x="330" y="361" text-anchor="middle" font-size="8.6" font-weight="700" fill="#92400e">CPU bận in nặng</text>
+  <text x="448" y="334" text-anchor="middle" font-size="8.8" font-weight="700" fill="#78350f">OVERRUN · rơi mất mẫu!</text>
+</svg>

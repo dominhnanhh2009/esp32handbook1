@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="Arial, sans-serif">
+  <title>Sơ đồ nối 4 dây Ví dụ 2: ESP32 A Master TX truyền dòng mẫu sang ESP32 B Slave RX</title>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b85d19"/>
+    </marker>
+  </defs>
+  <rect width="760" height="360" fill="#ffffff"/>
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Ví dụ 2: Nối 4 dây I²S giữa hai ESP32 bất kỳ (Master TX → Slave RX)</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">Không cần module âm thanh ngoài — 100% dùng chung thư viện &lt;ESP_I2S.h&gt; trên cả 4 board</text>
+
+  <!-- Board A -->
+  <rect x="28" y="64" width="228" height="226" rx="10" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.8"/>
+  <rect x="42" y="75" width="200" height="22" rx="11" fill="#b85d19"/>
+  <text x="142" y="90" text-anchor="middle" font-size="9.8" font-weight="700" fill="#ffffff">ESP32 A · I2S_ROLE_MASTER</text>
+  <text x="142" y="112" text-anchor="middle" font-size="9.6" fill="#505e64">Sinh sóng sin Stereo 16 kHz / 16-bit</text>
+  <text x="142" y="126" text-anchor="middle" font-size="9.2" fill="#9a3412">Serial A: '1' · '2' · 'm' (mute) · 's' (stop)</text>
+
+  <g font-family="Consolas, monospace" font-size="10.2" font-weight="700">
+    <rect x="134" y="140" width="110" height="24" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.3"/>
+    <text x="189" y="156" text-anchor="middle" fill="#1d4ed8">BCLK (26/4)</text>
+    <rect x="134" y="174" width="110" height="24" rx="4" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+    <text x="189" y="190" text-anchor="middle" fill="#7c3aed">WS   (25/5)</text>
+    <rect x="134" y="208" width="110" height="24" rx="4" fill="#fff7ed" stroke="#b85d19" stroke-width="1.3"/>
+    <text x="189" y="224" text-anchor="middle" fill="#b85d19">DOUT (27/6)</text>
+    <rect x="134" y="248" width="110" height="24" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.4"/>
+    <text x="189" y="264" text-anchor="middle" fill="#1e293b">GND</text>
+  </g>
+  <g font-size="9.2" fill="#64748b">
+    <text x="42" y="156">Xuất clock</text>
+    <text x="42" y="190">Xuất L / R</text>
+    <text x="42" y="224">Xuất mẫu</text>
+    <text x="42" y="264">Mass chung</text>
+  </g>
+
+  <!-- Board B -->
+  <rect x="504" y="64" width="228" height="226" rx="10" fill="#f0fdf4" stroke="#216956" stroke-width="1.8"/>
+  <rect x="518" y="75" width="200" height="22" rx="11" fill="#216956"/>
+  <text x="618" y="90" text-anchor="middle" font-size="9.8" font-weight="700" fill="#ffffff">ESP32 B · I2S_ROLE_SLAVE</text>
+  <text x="618" y="112" text-anchor="middle" font-size="9.6" fill="#505e64">Thu thụ động theo clock của A</text>
+  <text x="618" y="126" text-anchor="middle" font-size="9.2" fill="#166534">Đo biên độ đỉnh &amp; tần số từng kênh L/R</text>
+
+  <g font-family="Consolas, monospace" font-size="10.2" font-weight="700">
+    <rect x="516" y="140" width="110" height="24" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.3"/>
+    <text x="571" y="156" text-anchor="middle" fill="#1d4ed8">BCLK (26/4)</text>
+    <rect x="516" y="174" width="110" height="24" rx="4" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+    <text x="571" y="190" text-anchor="middle" fill="#7c3aed">WS   (25/5)</text>
+    <rect x="516" y="208" width="110" height="24" rx="4" fill="#ecfdf5" stroke="#216956" stroke-width="1.3"/>
+    <text x="571" y="224" text-anchor="middle" fill="#216956">DIN  (33/7)</text>
+    <rect x="516" y="248" width="110" height="24" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.4"/>
+    <text x="571" y="264" text-anchor="middle" fill="#1e293b">GND</text>
+  </g>
+  <g font-size="9.2" fill="#64748b">
+    <text x="634" y="156">Nhận clock</text>
+    <text x="634" y="190">Nhận L / R</text>
+    <text x="634" y="224">Nhận mẫu</text>
+    <text x="634" y="264">Mass chung</text>
+  </g>
+
+  <!-- Wires -->
+  <line x1="256" y1="152" x2="502" y2="152" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <text x="380" y="146" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">BCLK (512 kHz)</text>
+
+  <line x1="256" y1="186" x2="502" y2="186" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arr-p)"/>
+  <text x="380" y="180" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7c3aed">WS (16 kHz)</text>
+
+  <line x1="256" y1="220" x2="502" y2="220" stroke="#b85d19" stroke-width="2.2" marker-end="url(#arr-o)"/>
+  <text x="380" y="214" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b85d19">DOUT (A) → DIN (B)</text>
+
+  <line x1="256" y1="260" x2="504" y2="260" stroke="#334155" stroke-width="2.4"/>
+  <text x="380" y="254" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">GND ↔ GND (Nối trước, giữ dây ngắn &lt; 20 cm)</text>
+
+  <!-- Safety banner -->
+  <rect x="28" y="304" width="704" height="44" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+  <text x="380" y="322" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">AN TOÀN: Nạp đúng code A (Master) và B (Slave) TRƯỚC khi cắm 3 dây tín hiệu (BCLK, WS, DOUT→DIN)</text>
+  <text x="380" y="338" text-anchor="middle" font-size="9.4" fill="#7f1d1d">Không nối chung 3V3 hay 5V giữa hai board khi cả hai đang cắm USB; chỉ nối chung duy nhất dây GND.</text>
+</svg>

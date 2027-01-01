@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" font-family="Arial, sans-serif">
+  <title>Khả năng ngoại vi I2S và bộ chân sạch đề xuất trên bốn board ESP32 mục tiêu</title>
+  <rect width="760" height="390" fill="#ffffff"/>
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Ngoại vi I²S trên 3 họ chip &amp; bộ 4 chân sạch cho 4 board mục tiêu</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">I²S không có chân mặc định cố định — toàn bộ đi qua GPIO Matrix, nhưng cần né strapping, input-only và MCLK Classic</text>
+
+  <!-- Card 1: Classic -->
+  <rect x="24" y="60" width="228" height="240" rx="10" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.6"/>
+  <rect x="36" y="70" width="204" height="22" rx="11" fill="#b85d19"/>
+  <text x="138" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">ESP32 CLASSIC (HW v1)</text>
+  <text x="38" y="110" font-size="10" font-weight="700" fill="#202c31">2 bộ: I2S_NUM_0, I2S_NUM_1</text>
+  <text x="38" y="126" font-size="9.3" fill="#475569">• TX/RX cùng bộ dùng chung clock</text>
+  <text x="38" y="141" font-size="9.3" fill="#475569">• Có APLL · Không hỗ trợ TDM</text>
+  <text x="38" y="156" font-size="9.3" fill="#b91c1c" font-weight="700">• MCLK chỉ ra GPIO0 / 1 / 3!</text>
+  <text x="38" y="171" font-size="9.1" fill="#505e64">• Mono 8/16-bit dùng workaround</text>
+
+  <rect x="36" y="184" width="204" height="104" rx="7" fill="#ffffff" stroke="#fdba74" stroke-width="1.3"/>
+  <text x="138" y="201" text-anchor="middle" font-size="9.6" font-weight="700" fill="#9a3412">Chân sạch Classic 30P</text>
+  <text x="48" y="220" font-family="Consolas, monospace" font-size="10.2" fill="#1d4ed8">BCLK = GPIO26</text>
+  <text x="48" y="236" font-family="Consolas, monospace" font-size="10.2" fill="#7c3aed">WS   = GPIO25</text>
+  <text x="48" y="252" font-family="Consolas, monospace" font-size="10.2" fill="#b85d19">DOUT = GPIO27</text>
+  <text x="48" y="268" font-family="Consolas, monospace" font-size="10.2" fill="#216956">DIN  = GPIO33</text>
+  <text x="48" y="282" font-size="8.6" fill="#64748b">Tránh 34–39 (in-only) cho BCLK/WS/DOUT</text>
+
+  <!-- Card 2: S3 DevKit & S3 SuperMini -->
+  <rect x="266" y="60" width="228" height="240" rx="10" fill="#f0fdf4" stroke="#216956" stroke-width="1.6"/>
+  <rect x="278" y="70" width="204" height="22" rx="11" fill="#216956"/>
+  <text x="380" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">ESP32-S3 (DevKit &amp; Mini · HW v2)</text>
+  <text x="280" y="110" font-size="10" font-weight="700" fill="#202c31">2 bộ: I2S_NUM_0, I2S_NUM_1</text>
+  <text x="280" y="126" font-size="9.3" fill="#475569">• TX/RX độc lập hoặc full-duplex</text>
+  <text x="280" y="141" font-size="9.3" fill="#475569">• Hỗ trợ STD, PDM (tới 4 DIN), TDM</text>
+  <text x="280" y="156" font-size="9.3" fill="#166534" font-weight="700">• MCLK định tuyến mọi GPIO sạch</text>
+  <text x="280" y="171" font-size="9.1" fill="#505e64">• Mono &amp; 8/16/32-bit chạy thẳng HW</text>
+
+  <rect x="278" y="184" width="204" height="104" rx="7" fill="#ffffff" stroke="#86efac" stroke-width="1.3"/>
+  <text x="380" y="201" text-anchor="middle" font-size="9.6" font-weight="700" fill="#166534">Chân chung cả 2 board S3</text>
+  <text x="290" y="220" font-family="Consolas, monospace" font-size="10.2" fill="#1d4ed8">BCLK = GPIO4</text>
+  <text x="290" y="236" font-family="Consolas, monospace" font-size="10.2" fill="#7c3aed">WS   = GPIO5</text>
+  <text x="290" y="252" font-family="Consolas, monospace" font-size="10.2" fill="#b85d19">DOUT = GPIO6</text>
+  <text x="290" y="268" font-family="Consolas, monospace" font-size="10.2" fill="#216956">DIN  = GPIO7</text>
+  <text x="290" y="282" font-size="8.6" fill="#64748b">Header trước · Tránh 35–37 &amp; 19/20</text>
+
+  <!-- Card 3: C3 SuperMini -->
+  <rect x="508" y="60" width="228" height="240" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <rect x="520" y="70" width="204" height="22" rx="11" fill="#1d4ed8"/>
+  <text x="622" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">ESP32-C3 SuperMini (HW v2)</text>
+  <text x="522" y="110" font-size="10" font-weight="700" fill="#b91c1c">Chỉ 1 bộ duy nhất: I2S_NUM_0</text>
+  <text x="522" y="126" font-size="9.3" fill="#475569">• TX/RX độc lập hoặc full-duplex</text>
+  <text x="522" y="141" font-size="9.3" fill="#475569">• Hỗ trợ STD, PDM (1 DIN), TDM</text>
+  <text x="522" y="156" font-size="9.3" fill="#1d4ed8" font-weight="700">• MCLK định tuyến mọi GPIO sạch</text>
+  <text x="522" y="171" font-size="9.1" fill="#505e64">• Không gọi setPort(I2S_NUM_1)!</text>
+
+  <rect x="520" y="184" width="204" height="104" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="622" y="201" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1e40af">Chân sạch C3 SuperMini</text>
+  <text x="532" y="220" font-family="Consolas, monospace" font-size="10.2" fill="#1d4ed8">BCLK = GPIO4</text>
+  <text x="532" y="236" font-family="Consolas, monospace" font-size="10.2" fill="#7c3aed">WS   = GPIO5</text>
+  <text x="532" y="252" font-family="Consolas, monospace" font-size="10.2" fill="#b85d19">DOUT = GPIO6</text>
+  <text x="532" y="268" font-family="Consolas, monospace" font-size="10.2" fill="#216956">DIN  = GPIO7</text>
+  <text x="532" y="282" font-size="8.6" fill="#64748b">Tránh 2/8/9 · Ghép I²C→dời 0/1/3/10</text>
+
+  <!-- Bottom note -->
+  <rect x="24" y="314" width="712" height="62" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.3"/>
+  <text x="40" y="335" font-size="10.4" font-weight="700" fill="#854d0e">Lưu ý thực chiến khi chọn chân I²S:</text>
+  <text x="40" y="352" font-size="9.6" fill="#713f12">1. <tspan font-weight="700">MCLK trên Classic:</tspan> bị khóa vào GPIO0 (BOOT), GPIO1 (TX0) hoặc GPIO3 (RX0) — nên chọn DAC/Mic tự tạo clock nội như MAX98357A, PCM5102A, INMP441.</text>
+  <text x="40" y="368" font-size="9.6" fill="#713f12">2. <tspan font-weight="700">Gọi setPins() trước begin():</tspan> mọi chân mặc định đều là -1; bỏ qua setPins() sẽ khiến cả TX lẫn RX không được cấp phát kênh nào.</text>
+</svg>

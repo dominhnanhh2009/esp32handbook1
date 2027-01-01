@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="415" viewBox="0 0 760 415" font-family="Arial, sans-serif">
+  <title>So sánh ba định dạng I2S chuẩn và bố cục mảng mẫu stereo trong bộ nhớ RAM</title>
+  <rect width="760" height="415" fill="#ffffff"/>
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Ba biến thể định dạng I²S chuẩn &amp; cách xếp mẫu trong mảng RAM</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">Lệch 1 bit giữa Philips và MSB-justified làm dữ liệu bị dịch nhân đôi hoặc méo dấu âm</text>
+
+  <!-- Panel 1: Philips -->
+  <rect x="24" y="60" width="230" height="196" rx="9" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.6"/>
+  <rect x="36" y="70" width="206" height="21" rx="10" fill="#b85d19"/>
+  <text x="139" y="84" text-anchor="middle" font-size="9.8" font-weight="700" fill="#ffffff">1. PHILIPS (Mặc định ESP_I2S)</text>
+  <text x="36" y="108" font-size="9.4" font-weight="700" fill="#7c3aed">WS</text>
+  <path d="M 64 98 L 88 98 L 88 114 L 184 114 L 184 98 L 242 98" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="136" y="110" text-anchor="middle" font-size="8.4" fill="#6d28d9">Left (0)</text>
+  <text x="36" y="144" font-size="9.4" font-weight="700" fill="#b85d19">SD</text>
+  <rect x="88" y="128" width="18" height="22" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="97" y="142" text-anchor="middle" font-size="7.8" fill="#92400e">1c</text>
+  <rect x="106" y="128" width="96" height="22" fill="#ffedd5" stroke="#b85d19" stroke-width="1.4"/>
+  <text x="154" y="142" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#9a3412">MSB ... LSB</text>
+  <rect x="202" y="128" width="40" height="22" fill="#d1fae5" stroke="#216956" stroke-width="1.3"/>
+  <text x="222" y="142" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" fill="#065f46">MSB..</text>
+  <text x="36" y="172" font-size="9.3" fill="#334155">• Trễ <tspan font-weight="700">1 chu kỳ BCLK</tspan> sau cạnh WS.</text>
+  <text x="36" y="188" font-size="9.3" fill="#334155">• WS vuông 50% (0=Trái, 1=Phải).</text>
+  <text x="36" y="204" font-size="9.3" fill="#334155">• Dùng trên <tspan font-weight="700">MAX98357A, PCM5102A,</tspan></text>
+  <text x="44" y="218" font-size="9.3" font-weight="700" fill="#334155">INMP441</text>
+  <text x="36" y="242" font-size="9" font-weight="700" fill="#b85d19">I2S_MODE_STD dùng chuẩn này.</text>
+
+  <!-- Panel 2: MSB-justified -->
+  <rect x="265" y="60" width="230" height="196" rx="9" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <rect x="277" y="70" width="206" height="21" rx="10" fill="#475569"/>
+  <text x="380" y="84" text-anchor="middle" font-size="9.8" font-weight="700" fill="#ffffff">2. MSB / LEFT-JUSTIFIED</text>
+  <text x="277" y="108" font-size="9.4" font-weight="700" fill="#7c3aed">WS</text>
+  <path d="M 305 114 L 329 114 L 329 98 L 425 98 L 425 114 L 483 114" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="377" y="110" text-anchor="middle" font-size="8.4" fill="#6d28d9">Left (thường 1)</text>
+  <text x="277" y="144" font-size="9.4" font-weight="700" fill="#334155">SD</text>
+  <rect x="329" y="128" width="96" height="22" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+  <text x="377" y="142" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#1e293b">MSB ... LSB</text>
+  <rect x="425" y="128" width="58" height="22" fill="#cbd5e1" stroke="#475569" stroke-width="1.3"/>
+  <text x="454" y="142" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" fill="#1e293b">MSB ...</text>
+  <text x="277" y="172" font-size="9.3" fill="#334155">• <tspan font-weight="700">Không trễ:</tspan> MSB ra ngay tại cạnh WS.</text>
+  <text x="277" y="188" font-size="9.3" fill="#334155">• Cực WS đôi khi ngược Philips.</text>
+  <text x="277" y="204" font-size="9.3" fill="#334155">• Gặp ở vài DAC/ADC công nghiệp</text>
+  <text x="285" y="218" font-size="9.3" fill="#334155">hoặc IC cài nhầm chân format.</text>
+  <text x="277" y="242" font-size="9" fill="#64748b">Cần driver/i2s_std.h nếu đổi chuẩn.</text>
+
+  <!-- Panel 3: PCM Short -->
+  <rect x="506" y="60" width="230" height="196" rx="9" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <rect x="518" y="70" width="206" height="21" rx="10" fill="#475569"/>
+  <text x="621" y="84" text-anchor="middle" font-size="9.8" font-weight="700" fill="#ffffff">3. PCM SHORT (DSP MODE)</text>
+  <text x="518" y="114" font-size="9.4" font-weight="700" fill="#7c3aed">WS</text>
+  <path d="M 546 118 L 566 118 L 566 102 L 584 102 L 584 118 L 724 118" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="615" y="112" text-anchor="middle" font-size="8.2" font-weight="700" fill="#6d28d9">← 1 BCLK</text>
+  <text x="518" y="144" font-size="9.4" font-weight="700" fill="#334155">SD</text>
+  <rect x="584" y="128" width="68" height="22" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+  <text x="618" y="142" text-anchor="middle" font-family="Consolas, monospace" font-size="8.8" font-weight="700" fill="#1e293b">Kênh 1</text>
+  <rect x="652" y="128" width="68" height="22" fill="#cbd5e1" stroke="#475569" stroke-width="1.3"/>
+  <text x="686" y="142" text-anchor="middle" font-family="Consolas, monospace" font-size="8.8" fill="#1e293b">Kênh 2</text>
+  <text x="518" y="172" font-size="9.3" fill="#334155">• WS chỉ là <tspan font-weight="700">1 xung nhọn 1 BCLK</tspan></text>
+  <text x="526" y="186" font-size="9.3" fill="#334155">đánh dấu đầu khung (Frame Sync).</text>
+  <text x="518" y="204" font-size="9.3" fill="#334155">• Thường dùng trong chip DSP,</text>
+  <text x="526" y="218" font-size="9.3" fill="#334155">modem thoại và nền tảng TDM.</text>
+  <text x="518" y="242" font-size="9" fill="#64748b">Cần driver/i2s_std.h hoặc TDM.</text>
+
+  <!-- Bottom panel: Interleaved stereo memory layout -->
+  <rect x="24" y="272" width="712" height="128" rx="10" fill="#f0fdf4" stroke="#216956" stroke-width="1.5"/>
+  <text x="40" y="294" font-size="11.2" font-weight="700" fill="#14532d">Cách mảng int16_t buf[] ánh xạ ra dây I²S ở chế độ 16-bit Stereo (Interleaved)</text>
+
+  <g transform="translate(40,308)" font-family="Consolas, monospace" text-anchor="middle">
+    <rect x="0" y="0" width="84" height="36" rx="4" fill="#ffedd5" stroke="#b85d19" stroke-width="1.5"/>
+    <text x="42" y="15" font-size="9.5" font-weight="700" fill="#9a3412">buf[0] · L0</text>
+    <text x="42" y="29" font-size="8.4" fill="#7c2d12">2 byte (WS=0)</text>
+
+    <rect x="88" y="0" width="84" height="36" rx="4" fill="#d1fae5" stroke="#216956" stroke-width="1.5"/>
+    <text x="130" y="15" font-size="9.5" font-weight="700" fill="#065f46">buf[1] · R0</text>
+    <text x="130" y="29" font-size="8.4" fill="#14532d">2 byte (WS=1)</text>
+
+    <rect x="176" y="0" width="84" height="36" rx="4" fill="#ffedd5" stroke="#b85d19" stroke-width="1.5"/>
+    <text x="218" y="15" font-size="9.5" font-weight="700" fill="#9a3412">buf[2] · L1</text>
+    <text x="218" y="29" font-size="8.4" fill="#7c2d12">2 byte (WS=0)</text>
+
+    <rect x="264" y="0" width="84" height="36" rx="4" fill="#d1fae5" stroke="#216956" stroke-width="1.5"/>
+    <text x="306" y="15" font-size="9.5" font-weight="700" fill="#065f46">buf[3] · R1</text>
+    <text x="306" y="29" font-size="8.4" fill="#14532d">2 byte (WS=1)</text>
+
+    <rect x="352" y="0" width="84" height="36" rx="4" fill="#ffedd5" stroke="#b85d19" stroke-width="1.5"/>
+    <text x="394" y="15" font-size="9.5" font-weight="700" fill="#9a3412">buf[4] · L2</text>
+    <text x="394" y="29" font-size="8.4" fill="#7c2d12">2 byte (WS=0)</text>
+
+    <rect x="440" y="0" width="84" height="36" rx="4" fill="#d1fae5" stroke="#216956" stroke-width="1.5"/>
+    <text x="482" y="15" font-size="9.5" font-weight="700" fill="#065f46">buf[5] · R2</text>
+    <text x="482" y="29" font-size="8.4" fill="#14532d">2 byte (WS=1)</text>
+
+    <rect x="528" y="0" width="150" height="36" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="3,2" stroke-width="1.2"/>
+    <text x="603" y="22" font-size="9.5" fill="#475569">... N frame = 2N phần tử</text>
+  </g>
+
+  <!-- Frame brackets -->
+  <line x1="40" y1="352" x2="212" y2="352" stroke="#202c31" stroke-width="1.3"/>
+  <text x="126" y="366" text-anchor="middle" font-size="9.3" font-weight="700" fill="#202c31">Frame 0 = 4 byte</text>
+  <line x1="216" y1="352" x2="388" y2="352" stroke="#202c31" stroke-width="1.3"/>
+  <text x="302" y="366" text-anchor="middle" font-size="9.3" font-weight="700" fill="#202c31">Frame 1 = 4 byte</text>
+  <line x1="392" y1="352" x2="564" y2="352" stroke="#202c31" stroke-width="1.3"/>
+  <text x="478" y="366" text-anchor="middle" font-size="9.3" font-weight="700" fill="#202c31">Frame 2 = 4 byte</text>
+
+  <text x="40" y="388" font-size="9.6" fill="#166534">Công thức tốc độ byte: <tspan font-family="Consolas, monospace" font-weight="700">bytes/s = fs × channels × (bits / 8)</tspan> → 16 kHz × 2 × 2 = <tspan font-weight="700">64 000 byte/s</tspan> (128 frame = 512 byte = 8 ms).</text>
+</svg>

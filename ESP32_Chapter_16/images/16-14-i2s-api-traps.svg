@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="Arial, sans-serif">
+  <title>Bốn bẫy âm thầm trong ESP_I2S.cpp của arduino-esp32 3.3.12</title>
+  <rect width="760" height="360" fill="#ffffff"/>
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Bốn "cạm bẫy âm thầm" khi soi mã nguồn ESP_I2S.cpp (3.3.12)</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">I2SClass kế thừa Stream nhưng không hành xử giống Serial — tránh 4 lỗi này để tiết kiệm hàng giờ gỡ rối</text>
+
+  <!-- Trap 1 -->
+  <rect x="24" y="60" width="348" height="134" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <rect x="38" y="71" width="194" height="21" rx="10" fill="#b91c1c"/>
+  <text x="135" y="85" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffffff">BẪY 1 · available() LÀ HÀM GIẢ</text>
+  <text x="38" y="110" font-family="Consolas, monospace" font-size="9.6" fill="#991b1b">while (i2s.available()) { ... } // TREO!</text>
+  <text x="38" y="130" font-size="9.4" fill="#334155">Mã nguồn trả cứng <tspan font-family="Consolas, monospace" font-weight="700">1920</tspan> nếu RX đã mở (không</text>
+  <text x="38" y="145" font-size="9.4" fill="#334155">hề kiểm số byte thật đang có trong DMA).</text>
+  <text x="38" y="170" font-size="9.5" font-weight="700" fill="#166534">→ Đúng: bỏ available(), gọi thẳng readBytes(buf, N).</text>
+
+  <!-- Trap 2 -->
+  <rect x="388" y="60" width="348" height="134" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <rect x="402" y="71" width="236" height="21" rx="10" fill="#b91c1c"/>
+  <text x="520" y="85" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffffff">BẪY 2 · write(uint8_t) BỊ NUỐT ÂM THẦM</text>
+  <text x="402" y="110" font-family="Consolas, monospace" font-size="9.6" fill="#991b1b">i2s.write(0x55); // Trả 0, lastError=OK!</text>
+  <text x="402" y="130" font-size="9.4" fill="#334155">Khi dùng 16-bit/32-bit, gửi ít hơn 2/4 byte sẽ</text>
+  <text x="402" y="145" font-size="9.4" fill="#334155">bị bỏ qua mà vẫn báo <tspan font-family="Consolas, monospace" font-weight="700">ESP_OK</tspan>!</text>
+  <text x="402" y="170" font-size="9.5" font-weight="700" fill="#166534">→ Đúng: luôn gửi theo mảng khối write(buf, sizeof(buf)).</text>
+
+  <!-- Trap 3 -->
+  <rect x="24" y="210" width="348" height="134" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="38" y="221" width="230" height="21" rx="10" fill="#b45309"/>
+  <text x="153" y="235" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffffff">BẪY 3 · 24-BIT LỆCH NHỊP DO MCLK 256×</text>
+  <text x="38" y="260" font-family="Consolas, monospace" font-size="9.5" fill="#92400e">I2S_DATA_BIT_WIDTH_24BIT  // 256 % 3 != 0</text>
+  <text x="38" y="280" font-size="9.4" fill="#334155">Macro mặc định khóa <tspan font-family="Consolas, monospace" font-weight="700">mclk_multiple = 256</tspan>,</text>
+  <text x="38" y="295" font-size="9.4" fill="#334155">không chia hết cho 3 → sai tần số WS / lệch cao độ.</text>
+  <text x="38" y="320" font-size="9.5" font-weight="700" fill="#166534">→ Đúng: dùng 16-bit (nhẹ) hoặc 32-bit (cho mic 24-bit).</text>
+
+  <!-- Trap 4 -->
+  <rect x="388" y="210" width="348" height="134" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="402" y="221" width="248" height="21" rx="10" fill="#b45309"/>
+  <text x="526" y="235" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffffff">BẪY 4 · readBytes() TRẢ 0 KHI TIMEOUT</text>
+  <text x="402" y="260" font-family="Consolas, monospace" font-size="9.5" fill="#92400e">if (got == sizeof(buf)) { /* mới hợp lệ */ }</text>
+  <text x="402" y="280" font-size="9.4" fill="#334155">Nếu quá hạn giữa chừng vòng đọc, <tspan font-family="Consolas, monospace">readBytes()</tspan></text>
+  <text x="402" y="295" font-size="9.4" fill="#334155">thoát sớm và trả thẳng <tspan font-weight="700">0</tspan> (dù đã ghi một phần buf).</text>
+  <text x="402" y="320" font-size="9.5" font-weight="700" fill="#166534">→ Đúng: kiểm got == sizeof(buf) và i2s.lastError().</text>
+</svg>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" font-family="Arial, sans-serif">
+  <title>Sơ đồ nối dây Ví dụ 1 Full-Duplex Loopback và hai module thực tế MAX98357A, INMP441</title>
+  <defs>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b85d19"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#216956"/>
+    </marker>
+  </defs>
+  <rect width="760" height="390" fill="#ffffff"/>
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Ví dụ 1 (1 dây Loopback) &amp; sơ đồ ghép nhanh DAC MAX98357A / Mic INMP441</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">Cùng một bộ chân I²S sạch (Classic: 26/25/27/33 · S3 &amp; C3: 4/5/6/7) dùng xuyên suốt</text>
+
+  <!-- Panel A: Loopback -->
+  <rect x="24" y="60" width="224" height="308" rx="10" fill="#fdf8f3" stroke="#b85d19" stroke-width="1.6"/>
+  <rect x="36" y="71" width="200" height="22" rx="11" fill="#b85d19"/>
+  <text x="136" y="86" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffffff">A. VÍ DỤ 1 · LOOPBACK 1 BOARD</text>
+
+  <rect x="44" y="108" width="136" height="148" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="112" y="127" text-anchor="middle" font-size="10.2" font-weight="700" fill="#202c31">ESP32 (1 board)</text>
+  <text x="54" y="150" font-family="Consolas, monospace" font-size="10" fill="#1d4ed8">BCLK  (26 / 4)</text>
+  <text x="54" y="172" font-family="Consolas, monospace" font-size="10" fill="#7c3aed">WS    (25 / 5)</text>
+  <text x="54" y="198" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#b85d19">DOUT  (27 / 6)</text>
+  <text x="54" y="232" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#216956">DIN   (33 / 7)</text>
+  <!-- Loopback wire -->
+  <path d="M 180 194 L 214 194 L 214 228 L 184 228" fill="none" stroke="#b85d19" stroke-width="2.5" marker-end="url(#arr-o)"/>
+  <text x="218" y="214" font-size="8.6" font-weight="700" fill="#b85d19" transform="rotate(90 218 214)" text-anchor="middle">1 DÂY NỐI</text>
+
+  <text x="38" y="280" font-size="9.3" fill="#334155">• TX và RX chạy full-duplex</text>
+  <text x="46" y="294" font-size="9.3" fill="#334155">trên cùng 1 bộ I²S.</text>
+  <text x="38" y="312" font-size="9.3" fill="#334155">• Chỉ cần 1 dây cắm nối</text>
+  <text x="46" y="326" font-size="9.3" fill="#334155"><tspan font-weight="700">DOUT → DIN</tspan> để tự kiểm.</text>
+  <text x="38" y="346" font-size="9" fill="#64748b">BCLK &amp; WS chia sẻ nội bộ.</text>
+
+  <!-- Panel B: MAX98357A -->
+  <rect x="264" y="60" width="232" height="308" rx="10" fill="#f0fdf4" stroke="#216956" stroke-width="1.6"/>
+  <rect x="276" y="71" width="208" height="22" rx="11" fill="#216956"/>
+  <text x="380" y="86" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffffff">B. SNIPPET A · DAC MAX98357A</text>
+
+  <rect x="276" y="108" width="90" height="148" rx="7" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="321" y="126" text-anchor="middle" font-size="9.6" font-weight="700" fill="#202c31">ESP32 TX</text>
+  <g font-family="Consolas, monospace" font-size="9.5" text-anchor="end">
+    <text x="360" y="150" fill="#1d4ed8">BCLK</text>
+    <text x="360" y="172" fill="#7c3aed">WS</text>
+    <text x="360" y="194" fill="#b85d19">DOUT</text>
+    <text x="360" y="216" fill="#dc2626">3V3/5V</text>
+    <text x="360" y="238" fill="#334155">GND</text>
+  </g>
+
+  <rect x="396" y="108" width="88" height="148" rx="7" fill="#ecfdf5" stroke="#216956" stroke-width="1.4"/>
+  <text x="440" y="126" text-anchor="middle" font-size="9.4" font-weight="700" fill="#065f46">MAX98357A</text>
+  <g font-family="Consolas, monospace" font-size="9.5">
+    <text x="404" y="150" fill="#1d4ed8">BCLK</text>
+    <text x="404" y="172" fill="#7c3aed">LRC</text>
+    <text x="404" y="194" fill="#b85d19">DIN</text>
+    <text x="404" y="216" fill="#dc2626">VIN</text>
+    <text x="404" y="238" fill="#334155">GND</text>
+  </g>
+
+  <line x1="366" y1="146" x2="394" y2="146" stroke="#1d4ed8" stroke-width="1.8"/>
+  <line x1="366" y1="168" x2="394" y2="168" stroke="#7c3aed" stroke-width="1.8"/>
+  <line x1="366" y1="190" x2="394" y2="190" stroke="#b85d19" stroke-width="1.8"/>
+  <line x1="366" y1="212" x2="394" y2="212" stroke="#dc2626" stroke-width="1.8"/>
+  <line x1="366" y1="234" x2="394" y2="234" stroke="#334155" stroke-width="1.8"/>
+
+  <text x="278" y="278" font-size="9.2" fill="#334155">• <tspan font-weight="700">Không cần MCLK</tspan> (tự khóa PLL).</text>
+  <text x="278" y="294" font-size="9.2" fill="#334155">• Đầu ra nối loa 4–8 Ω (lớp D).</text>
+  <text x="278" y="310" font-size="9.2" fill="#334155">• PCM5102A nối tương tự:</text>
+  <text x="286" y="324" font-size="9.2" fill="#334155">BCK, LCK, DIN và <tspan font-weight="700">SCK → GND</tspan>.</text>
+  <text x="278" y="346" font-size="9" font-weight="700" fill="#b91c1c">Giữ biên độ nhỏ (&lt;= 6000) khi thử!</text>
+
+  <!-- Panel C: INMP441 -->
+  <rect x="512" y="60" width="224" height="308" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <rect x="524" y="71" width="200" height="22" rx="11" fill="#1d4ed8"/>
+  <text x="624" y="86" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffffff">C. SNIPPET B · MIC INMP441</text>
+
+  <rect x="524" y="108" width="84" height="148" rx="7" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="566" y="126" text-anchor="middle" font-size="9.6" font-weight="700" fill="#202c31">ESP32 RX</text>
+  <g font-family="Consolas, monospace" font-size="9.5" text-anchor="end">
+    <text x="602" y="150" fill="#1d4ed8">BCLK</text>
+    <text x="602" y="172" fill="#7c3aed">WS</text>
+    <text x="602" y="194" fill="#216956">DIN</text>
+    <text x="602" y="216" fill="#dc2626">3V3</text>
+    <text x="602" y="238" fill="#334155">GND</text>
+  </g>
+
+  <rect x="638" y="108" width="86" height="148" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="681" y="126" text-anchor="middle" font-size="9.4" font-weight="700" fill="#1e3a8a">INMP441</text>
+  <g font-family="Consolas, monospace" font-size="9.5">
+    <text x="646" y="150" fill="#1d4ed8">SCK</text>
+    <text x="646" y="172" fill="#7c3aed">WS</text>
+    <text x="646" y="194" fill="#216956">SD</text>
+    <text x="646" y="216" fill="#dc2626">VDD</text>
+    <text x="646" y="234" fill="#334155">GND</text>
+    <text x="646" y="249" fill="#b45309" font-weight="700">L/R→GND</text>
+  </g>
+
+  <line x1="608" y1="146" x2="636" y2="146" stroke="#1d4ed8" stroke-width="1.8"/>
+  <line x1="608" y1="168" x2="636" y2="168" stroke="#7c3aed" stroke-width="1.8"/>
+  <line x1="608" y1="190" x2="636" y2="190" stroke="#216956" stroke-width="1.8"/>
+  <line x1="608" y1="212" x2="636" y2="212" stroke="#dc2626" stroke-width="1.8"/>
+  <line x1="608" y1="234" x2="636" y2="234" stroke="#334155" stroke-width="1.8"/>
+
+  <text x="524" y="278" font-size="9.2" fill="#334155">• <tspan font-weight="700" fill="#b91c1c">Chỉ cấp 3,3 V</tspan> (tối đa 3,6 V).</text>
+  <text x="524" y="294" font-size="9.2" fill="#334155">• <tspan font-weight="700">Bắt buộc nối L/R:</tspan></text>
+  <text x="532" y="308" font-size="9.2" fill="#334155">GND = khe Trái (SLOT_LEFT)</text>
+  <text x="532" y="322" font-size="9.2" fill="#334155">3V3 = khe Phải (SLOT_RIGHT)</text>
+  <text x="524" y="344" font-size="9" font-weight="700" fill="#1e40af">Đọc bằng 32-bit slot → dịch &gt;&gt; 16.</text>
+</svg>

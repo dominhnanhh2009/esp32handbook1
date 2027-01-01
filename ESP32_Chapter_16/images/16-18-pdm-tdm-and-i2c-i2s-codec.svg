@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" font-family="Arial, sans-serif">
+  <title>Mở rộng I2S: PDM, TDM và kiến trúc I2C Control Plane kết hợp I2S Data Plane của Audio Codec</title>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b85d19"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#216956"/>
+    </marker>
+  </defs>
+  <rect width="760" height="390" fill="#ffffff"/>
+  <text x="380" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="#202c31">Hệ sinh thái mở rộng của I²S: PDM, TDM và cặp bài trùng I²C + I²S</text>
+  <text x="380" y="43" text-anchor="middle" font-size="11" fill="#505e64">Cách các thiết bị âm thanh thật ngoài đời mở rộng số kênh hoặc điều khiển thanh ghi chip codec</text>
+
+  <!-- Top Left: PDM -->
+  <rect x="24" y="60" width="348" height="148" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="38" y="70" width="214" height="21" rx="10" fill="#1d4ed8"/>
+  <text x="145" y="84" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffffff">PDM · MẬT ĐỘ XUNG 1-BIT (2 DÂY)</text>
+  <text x="38" y="108" font-size="9.5" fill="#1e3a8a">Bỏ đường WS — chỉ cần <tspan font-weight="700">CLK + DATA</tspan> (1–3 MHz):</text>
+  <!-- PDM pulse train -->
+  <path d="M 40 144 L 56 144 L 56 122 L 64 122 L 64 144 L 92 144 L 92 122 L 102 122 L 102 144 L 114 144 L 114 122 L 126 122 L 126 144 L 134 144 L 134 122 L 146 122 L 146 144 L 154 144 L 154 122 L 170 122 L 170 144 L 176 144 L 176 122 L 194 122 L 194 144 L 204 144 L 204 122 L 216 122 L 216 144 L 238 144 L 238 122 L 248 122 L 248 144 L 284 144 L 284 122 L 292 122 L 292 144 L 352 144"
+        fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="80" y="159" text-anchor="middle" font-size="8.6" fill="#475569">Thưa → biên độ thấp</text>
+  <text x="184" y="159" text-anchor="middle" font-size="8.6" font-weight="700" fill="#1d4ed8">Dày → đỉnh dương</text>
+  <text x="305" y="159" text-anchor="middle" font-size="8.6" fill="#475569">Thưa → âm</text>
+  <text x="38" y="182" font-size="9.2" fill="#334155">• Bộ lọc phần cứng trên <tspan font-weight="700">I2S0</tspan> đổi thẳng PDM ↔ PCM 16-bit.</text>
+  <text x="38" y="197" font-size="9.2" fill="#334155">• Rất phổ biến ở micro MEMS nhỏ gọn (S3 thu tới 8 mic).</text>
+
+  <!-- Top Right: TDM -->
+  <rect x="388" y="60" width="348" height="148" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <rect x="402" y="70" width="236" height="21" rx="10" fill="#7c3aed"/>
+  <text x="520" y="84" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffffff">TDM · GHÉP NHIỀU KÊNH (S3 &amp; C3)</text>
+  <text x="402" y="108" font-size="9.5" fill="#4c1d95">Một khung WS chứa <tspan font-weight="700">4, 8 hoặc tới 16 khe (slot)</tspan>:</text>
+  <g transform="translate(402,118)" font-family="Consolas, monospace" text-anchor="middle">
+    <rect x="0" y="0" width="76" height="32" rx="4" fill="#ddd6fe" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="38" y="20" font-size="9.5" font-weight="700" fill="#4c1d95">Slot 0</text>
+    <rect x="80" y="0" width="76" height="32" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="118" y="20" font-size="9.5" font-weight="700" fill="#5b21b6">Slot 1</text>
+    <rect x="160" y="0" width="76" height="32" rx="4" fill="#ddd6fe" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="198" y="20" font-size="9.5" font-weight="700" fill="#4c1d95">Slot 2</text>
+    <rect x="240" y="0" width="78" height="32" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="279" y="20" font-size="9.5" font-weight="700" fill="#5b21b6">Slot 3..</text>
+  </g>
+  <text x="402" y="168" font-size="9.2" fill="#334155">• Đưa 4–8 micro hoặc âm thanh đa kênh qua 1 đường dây.</text>
+  <text x="402" y="183" font-size="9.2" fill="#334155">• Có trên <tspan font-weight="700">ESP32-S3 và ESP32-C3</tspan> (HW v2).</text>
+  <text x="402" y="198" font-size="9.2" fill="#b91c1c">• ESP32 Classic (HW v1) không có phần cứng TDM.</text>
+
+  <!-- Bottom: Control Plane (I2C) + Data Plane (I2S) -->
+  <rect x="24" y="224" width="712" height="150" rx="10" fill="#f0fdf4" stroke="#216956" stroke-width="1.6"/>
+  <rect x="38" y="234" width="380" height="22" rx="11" fill="#216956"/>
+  <text x="228" y="249" text-anchor="middle" font-size="9.8" font-weight="700" fill="#ffffff">KIẾN TRÚC AUDIO CODEC THỰC TẾ: I²C + I²S (NỐI CHƯƠNG 14)</text>
+
+  <rect x="44" y="272" width="166" height="84" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="127" y="298" text-anchor="middle" font-size="11" font-weight="700" fill="#202c31">SoC / ESP32</text>
+  <text x="127" y="316" text-anchor="middle" font-size="9.4" fill="#1d4ed8">I²C Controller (Wire)</text>
+  <text x="127" y="334" text-anchor="middle" font-size="9.4" fill="#b85d19">I²S Master (ESP_I2S)</text>
+
+  <rect x="520" y="272" width="196" height="84" rx="8" fill="#ecfdf5" stroke="#216956" stroke-width="1.5"/>
+  <text x="618" y="296" text-anchor="middle" font-size="10.8" font-weight="700" fill="#065f46">Audio Codec IC</text>
+  <text x="618" y="313" text-anchor="middle" font-size="9.2" fill="#334155">vd. TI TLV320AIC3x (Nokia N900)</text>
+  <text x="618" y="328" text-anchor="middle" font-size="9.2" fill="#334155">Wolfson WM1811 / ES8311</text>
+  <text x="618" y="344" text-anchor="middle" font-size="8.8" fill="#166534">ADC (Mic) + DAC (Loa/Tai nghe)</text>
+
+  <!-- I2C Control Plane arrow -->
+  <line x1="212" y1="294" x2="516" y2="294" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-b)"/>
+  <text x="364" y="286" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Control Plane · I²C (SDA/SCL — 100 kHz)</text>
+  <text x="364" y="307" text-anchor="middle" font-size="8.7" fill="#334155">Chỉnh âm lượng, bật/tắt mic, chọn gain, đặt sample rate</text>
+
+  <!-- I2S Data Plane arrow -->
+  <line x1="216" y1="334" x2="514" y2="334" stroke="#b85d19" stroke-width="2.4" marker-start="url(#arr-o)" marker-end="url(#arr-o)"/>
+  <text x="364" y="327" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b85d19">Data Plane · I²S (MCLK/BCLK/WS/DOUT/DIN — MHz)</text>
+  <text x="364" y="348" text-anchor="middle" font-size="8.7" fill="#334155">Chở dòng mẫu PCM số hai chiều liên tục không ngừng nghỉ</text>
+</svg>
